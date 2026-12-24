@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { CAUSES, cause, causeColor, forCause, HOW_SHORT, HOWS, openOnly, PROJECTS, setMark, useLive, useMarks, type How, type Live, type Project } from "../lib/projects";
+import { setCountry, useCountry } from "../lib/places";
+import { canJoin, CAUSES, cause, causeColor, forCause, HOW_SHORT, HOWS, openOnly, PROJECTS, setMark, useLive, useMarks, type How, type Live, type Project } from "../lib/projects";
 import { SKOOL_URL } from "../lib/site";
 import "./projects.css";
 
@@ -75,13 +76,13 @@ export function ProjectCard({ p, live, onOpen, big }: { p: Project; live: Live |
 
 /** One line that turns a fact into something to do. */
 export function HelpLine({ causeId, skip = 0 }: { causeId: string; skip?: number }) {
-  const [show, sheet, live] = useSheet(), p = openOnly(forCause(causeId), live)[skip]; if (!p) return null;
+  const [show, sheet, live] = useSheet(), country = useCountry(), p = canJoin(openOnly(forCause(causeId), live), country)[skip]; if (!p) return null;
   return <><button className="pj-line" onClick={() => show(p)}><span>You can help with {cause(causeId).label}</span><b>{p.action}</b></button>{sheet}</>;
 }
 
 /** Cards for one problem, used on problem pages, in the brief and while a brief is being written. */
-export function ProjectsFor({ causeId, max = 4 }: { causeId: string; max?: number }) {
-  const [show, sheet, live] = useSheet(), list = openOnly(forCause(causeId), live).slice(0, max);
+export function ProjectsFor({ causeId, max = 4, from }: { causeId: string; max?: number; from?: string }) {
+  const [show, sheet, live] = useSheet(), saved = useCountry(), country = from ?? saved, list = canJoin(openOnly(forCause(causeId), live), country).slice(0, max);
   if (!list.length) return null;
   return <><ul className="pj-grid">{list.map((p) => <ProjectCard key={p.id} p={p} live={live} onOpen={show} />)}</ul>{sheet}</>;
 }
@@ -89,8 +90,8 @@ export function ProjectsFor({ causeId, max = 4 }: { causeId: string; max?: numbe
 /** The finder: finish a sentence, get projects. */
 export function ProjectFinder({ start = "" }: { start?: string }) {
   const [about, setAbout] = useState(start), [how, setHow] = useState<How | "">(""), [mine, setMine] = useState(false), [all, setAll] = useState(false);
-  const [show, sheet, live] = useSheet(), marks = useMarks(), count = Object.keys(marks).length;
-  const open = openOnly(PROJECTS, live), base = mine ? PROJECTS.filter((p) => marks[p.id]) : about ? forCause(about, open) : mix(open), list = mine ? base : base.filter((p) => !how || p.how === how);
+  const [show, sheet, live] = useSheet(), country = useCountry(), marks = useMarks(), count = Object.keys(marks).length;
+  const open = canJoin(openOnly(PROJECTS, live), country), base = mine ? PROJECTS.filter((p) => marks[p.id]) : about ? forCause(about, open) : mix(open), list = mine ? base : base.filter((p) => !how || p.how === how);
   const seen = all || mine ? list : list.slice(0, innerWidth < 760 ? 5 : 9);
   return (
     <div className="pj">
@@ -101,6 +102,8 @@ export function ProjectFinder({ start = "" }: { start?: string }) {
           <optgroup label="More of the planet">{CAUSES.filter((c) => !c.theme).map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</optgroup>
         </select> <label htmlFor="pj-how" className="pj-sr">How</label><select id="pj-how" value={how} onChange={(e) => { setHow(e.target.value as How | ""); setMine(false); setAll(false); }}>
           <option value="">any way I can</option>{Object.entries(HOWS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        </select>. <label htmlFor="pj-where">I live in</label> <select id="pj-where" value={country === "USA" || country === "GBR" ? country : country ? "other" : ""} onChange={(e) => { setCountry(e.target.value); setMine(false); }}>
+          <option value="">any country</option><option value="USA">the United States</option><option value="GBR">the United Kingdom</option><option value="other">another country</option>
         </select></p>
         <div className="pj-row"><button className="pj-quiet" onClick={() => { const from = list.length && !mine ? list : open; show(from[Math.floor(Math.random() * from.length)]); }}>Pick one for me</button>
           {count > 0 && <button className="pj-quiet" aria-pressed={mine} onClick={() => setMine(!mine)}>My list ({count})</button>}</div>
@@ -116,6 +119,12 @@ export function ProjectFinder({ start = "" }: { start?: string }) {
 /** Mixes causes, so the first cards are not all about one thing. */
 function mix(list: Project[]): Project[] {
   const seen = new Set<string>(), a: Project[] = [], b: Project[] = [];
-  for (const p of list) { if (seen.has(p.problems[0])) b.push(p); else { seen.add(p.problems[0]); a.push(p); } }
+  for (const p of [...list].sort((x, y) => +!!x.only - +!!y.only)) { if (seen.has(p.problems[0])) b.push(p); else { seen.add(p.problems[0]); a.push(p); } }
   return [...a, ...b];
+}
+
+/** Projects this person saved or joined. Kept in their browser. */
+export function MyProjects() {
+  const [show, sheet, live] = useSheet(), marks = useMarks(), list = PROJECTS.filter((p) => marks[p.id]);
+  return <section className="brief-projects"><h2>My projects</h2>{list.length ? <><p>This list stays in this browser.</p><ul className="pj-grid">{list.map((p) => <ProjectCard key={p.id} p={p} live={live} onOpen={show} />)}</ul></> : <p>Nothing saved yet. <a href="/explore/#projects">Find a project to join</a></p>}{sheet}</section>;
 }

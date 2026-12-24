@@ -27,6 +27,12 @@ interface BriefViewProps {
   onReset: () => void;
   onRefine: (problem: string) => void;
   briefId?: string | null;
+  suggestions: string;
+  shared: boolean;
+  saved: boolean;
+  signedIn: boolean;
+  onShare: () => Promise<void>;
+  onSignIn: () => void;
 }
 
 export const BriefView: React.FC<BriefViewProps> = ({
@@ -35,7 +41,14 @@ export const BriefView: React.FC<BriefViewProps> = ({
   onReset,
   onRefine,
   briefId,
+  suggestions,
+  shared,
+  saved,
+  signedIn,
+  onShare,
+  onSignIn,
 }) => {
+  const [sharing, setSharing] = useState<"" | "ask" | "busy" | "failed">("");
   const causeId = causeOf(originalProblem);
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
   const [copiedSection, setCopiedSection] = useState<string | null>(null);
@@ -66,14 +79,13 @@ export const BriefView: React.FC<BriefViewProps> = ({
     }, 1800);
   };
 
-  const handleShareUrl = () => {
-    if (!briefId) return;
-    const shareableUrl = `${window.location.origin}/brief/${briefId}`;
-    navigator.clipboard.writeText(shareableUrl);
-    setCopiedSection("share");
-    setTimeout(() => {
-      setCopiedSection(null);
-    }, 2500);
+  const link = `${window.location.origin}/brief/${briefId}`;
+  const copyLink = async () => {
+    try { await navigator.clipboard.writeText(link); setCopiedSection("share"); setTimeout(() => setCopiedSection(null), 2500); } catch { /* the link is on screen to copy by hand */ }
+  };
+  const makeLink = async () => {
+    setSharing("busy");
+    try { await onShare(); setSharing("ask"); await copyLink(); } catch { setSharing("failed"); }
   };
 
   const handleCopyFullBrief = () => {
@@ -194,7 +206,8 @@ ${brief.pathways
           {briefId && (
             <button
               id="btn-share-brief"
-              onClick={handleShareUrl}
+              onClick={() => setSharing(sharing ? "" : "ask")}
+              aria-expanded={!!sharing}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--foam)] bg-[var(--foam)]/10 border border-[var(--foam)]/40 hover:bg-[var(--foam)]/20 transition shadow-xs"
             >
               {copiedSection === "share" ? (
@@ -238,6 +251,21 @@ ${brief.pathways
             <span>Edit my problem</span>
           </button>
         </div>
+      </div>
+
+      {sharing && (
+        <div className="brief-note" role="status">
+          {shared ? <><p><b>{copiedSection === "share" ? "Link copied." : "This brief has a link."}</b> Anyone who has it can read the brief and the words you typed.</p><p className="break-all"><a href={link}>{link}</a></p><button onClick={copyLink}>Copy link</button></>
+            : <><p><b>Make a link to share?</b> Anyone who has it can read this brief and the words you typed. Check there are no names or private details first.{!signedIn && " Sign in first if you want to be able to delete it later."}</p>
+              {sharing === "failed" && <p className="bad">The link was not made. Check your connection and try again.</p>}
+              <button onClick={makeLink} disabled={sharing === "busy"}>{sharing === "busy" ? "Making the link" : "Make a link"}</button></>}
+        </div>
+      )}
+      <div className="brief-note quiet-note">
+        {saved ? <p>Saved to My Journey. Only you can see it{shared ? ", plus anyone with the link" : ""}.</p>
+          : shared && !signedIn ? <p>This is a shared brief. <a href="/app">Write your own</a>.</p>
+          : signedIn ? <p>Only in this browser for now.</p>
+          : <><p>This brief is private and lives only in this browser.</p><button onClick={onSignIn}>Sign in with Google to keep it</button></>}
       </div>
 
       {/* Grid of the 6 Cards */}
@@ -598,6 +626,11 @@ ${brief.pathways
           </div>
         </section>
       </div>
+
+      {suggestions && (
+        <section className="brief-projects"><h2>Search further</h2><p>Google's own suggestions from the search behind this brief.</p>
+          <iframe title="Google search suggestions" srcDoc={suggestions} sandbox="allow-popups allow-popups-to-escape-sandbox" className="w-full h-24 rounded-xl border-0" /></section>
+      )}
 
       {/* Bottom return bar */}
       <div className="pt-6 pb-12 flex justify-center">

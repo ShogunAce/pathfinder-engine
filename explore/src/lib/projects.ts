@@ -7,6 +7,7 @@ import type { Theme } from "./schema";
 export interface Project {
   id: string; action: string; name: string; org: string; url: string; problems: string[]; how: How; where: string; helps: string; steps: string[];
   time: string | null; needs: string | null; note: string | null; live: { zooniverse?: string; hot?: number } | null; source: string; checked: string;
+  /** Set when only people in these countries can take part. */ only: string[] | null;
 }
 export type How = "browser" | "home" | "outside" | "team";
 export const HOWS: Record<How, string> = { browser: "in my browser", home: "from home", outside: "outside", team: "with a team" };
@@ -33,7 +34,9 @@ export const cause = (id: string) => CAUSES.find((c) => c.id === id)!;
 export const causeColor = (id: string) => { const t = cause(id).theme; return t ? THEMES[t].color : null; };
 export const PROJECTS = raw as Project[];
 export const project = (id: string) => PROJECTS.find((p) => p.id === id);
-export const forCause = (id: string, list = PROJECTS) => list.filter((p) => p.problems.includes(id)).sort((a, b) => a.problems.indexOf(id) - b.problems.indexOf(id));
+export const forCause = (id: string, list = PROJECTS) => list.filter((p) => p.problems.includes(id)).sort((a, b) => a.problems.indexOf(id) - b.problems.indexOf(id) || +!!a.only - +!!b.only);
+/** Projects someone in this country can join. With no country chosen, everything stays in. */
+export const canJoin = (list: Project[], country: string) => (country ? list.filter((p) => !p.only || p.only.includes(country)) : list);
 /** Best guess at which cause a sentence is about: the one it names most, earliest first. */
 export function causeOf(text: string): string | null {
   const hits = CAUSES.map((c) => { const all = text.match(new RegExp(c.words.source, "gi")); return { id: c.id, n: all?.length ?? 0, at: text.search(c.words) }; }).filter((h) => h.n);

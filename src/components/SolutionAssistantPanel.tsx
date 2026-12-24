@@ -50,8 +50,8 @@ export const SolutionAssistantPanel: React.FC<SolutionAssistantPanelProps> = ({
           prompt: `Help me write a concise, professional message or proposal to reach out to one of the organizations or teams working on this.`,
         },
         {
-          label: "Brainstorm 3 MVP concepts",
-          prompt: `Given the gaps identified in this brief, what are 3 simple, low-cost MVP projects I could build or prototype in a weekend?`,
+          label: "Three small things to build",
+          prompt: `Given the gaps identified in this brief, what are 3 simple, low-cost projects I could build or prototype in a weekend?`,
         },
         {
           label: "Explore a pathway",
@@ -147,10 +147,10 @@ export const SolutionAssistantPanel: React.FC<SolutionAssistantPanelProps> = ({
         }),
       });
 
-      const data: ChatResponse = await res.json();
+      const data: ChatResponse = await res.json().catch(() => ({}));
 
       if (!res.ok || data.error || !data.reply) {
-        throw new Error(data.error || "Failed to receive a response from Gemini.");
+        throw new Error(data.error || "The reply did not arrive. Please try again.");
       }
 
       const modelMessage: ChatMessage = {
@@ -163,7 +163,9 @@ export const SolutionAssistantPanel: React.FC<SolutionAssistantPanelProps> = ({
       setMessages((prev) => [...prev, modelMessage]);
     } catch (err: any) {
       console.error("Chat error:", err);
-      setError(err?.message || "Something went wrong. Please try again.");
+      setMessages(messages);
+      setInputMessage(text);
+      setError(err instanceof TypeError ? "We could not reach the server. Check your connection." : err?.message || "Something went wrong. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -305,7 +307,7 @@ export const SolutionAssistantPanel: React.FC<SolutionAssistantPanelProps> = ({
               <button
                 key={idx}
                 onClick={() => handleSendMessage(starter.prompt)}
-                className="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border border-[var(--hair)] hover:border-[var(--foam)]/50 hover:bg-[var(--foam)]/10 hover:text-[var(--foam)] text-[var(--mute)] transition text-left flex items-center gap-1 cursor-pointer"
+                className="text-[13px] min-h-10 px-3 py-1.5 rounded-lg bg-white/5 border border-[var(--hair)] hover:border-[var(--foam)]/50 hover:bg-[var(--foam)]/10 hover:text-[var(--foam)] text-[var(--mute)] transition text-left flex items-center gap-1 cursor-pointer"
               >
                 <span>{starter.label}</span>
                 <ArrowRight className="w-2.5 h-2.5 opacity-60" />
@@ -330,7 +332,7 @@ export const SolutionAssistantPanel: React.FC<SolutionAssistantPanelProps> = ({
             value={inputMessage}
             onChange={(e) => setInputMessage(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Ask about breaking down the problem, planning an MVP, outreach..."
+            placeholder="Ask how to start, who to write to, or what to build"
             className="w-full bg-transparent text-xs sm:text-sm text-[var(--ink)] placeholder-[var(--faint)] resize-none focus:outline-none px-2 py-1 max-h-28"
             disabled={isLoading}
           />
@@ -349,7 +351,7 @@ export const SolutionAssistantPanel: React.FC<SolutionAssistantPanelProps> = ({
         </form>
         <div className="mt-1.5 px-1 flex items-center justify-between text-[10px] text-[var(--faint)] font-mono">
           <span>Press Enter to send, Shift+Enter for new line</span>
-          <span>Powered by Gemini</span>
+          <span>AI can be wrong. Check before you act.</span>
         </div>
       </div>
     </aside>

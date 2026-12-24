@@ -5,6 +5,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { buildDataset } from "./build-problems";
+import { buildPlaces } from "./build-places";
 import { bigJumps, checkLicense, wbMetaUrl } from "./guards";
 import { compactCrs, compactWorldBank, crsUrl, WB_PLAN, wbUrl } from "./raw";
 
@@ -55,6 +56,10 @@ if (process.argv.includes("--live") && existsSync(out)) {
 mkdirSync("../public/explore/data", { recursive: true });
 writeFileSync("../public/explore/data/problems.json", JSON.stringify(data, null, 1) + "\n");
 
+const places = buildPlaces({ txt: read("data/raw/places.txt"), shapes: read("data/raw/shapes.txt"), measures: JSON.parse(read("data/measures.json")), licenses: data.licenses, tbWorld: data.problems.find((p) => p.id === "tb")!.people });
+writeFileSync("../public/explore/data/places.json", JSON.stringify(places) + "\n");
+console.table(places.measures.map((m) => ({ measure: m.name, countries: Object.keys(m.values).length, highest: Object.entries(m.values).sort((a, b) => b[1][0] - a[1][0]).slice(0, 2).map(([c, v]) => `${places.names[c]} ${v[0]} (${v[1]})`).join(", "), gate: "PASS" })));
+console.log(`Cross-check TB countries added up: ${places.tbDiffPct.toFixed(2)}%`);
 console.table(data.problems.map((p) => ({
   problem: p.name, people: `${(p.people / 1e6).toFixed(1)}M (${p.peopleYear})`,
   "aid per person": p.aid ? `$${p.aid.perPerson.toFixed(2)} (${p.aid.from} to ${p.aid.to})` : "no match",

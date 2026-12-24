@@ -10,9 +10,12 @@ export const Footer: React.FC = () => {
             Pathfinder Engine
           </span>
         </div>
-        <div className="font-mono text-[11px] text-[var(--faint)]">
-          Built for the innovators of tomorrow
-        </div>
+        <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-5 gap-y-1">
+          <a className="py-2 hover:text-white" href="/explore/#projects">Projects</a>
+          <a className="py-2 hover:text-white" href="/explore/#country">Your country</a>
+          <a className="py-2 hover:text-white" href="/explore/#sources">Sources</a>
+          <a className="py-2 hover:text-white" href="/explore/#privacy">Privacy and rules</a>
+        </nav>
       </div>
     </footer>
   );

@@ -70,7 +70,7 @@ export const Header: React.FC<HeaderProps> = ({
           </a>
           <a
             href="/explore/"
-            className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium text-[var(--mute)] hover:text-[var(--ink)] hover:bg-white/5 transition-colors border border-[var(--hair)]"
+            className={`${showReset ? "hidden sm:inline-flex" : "inline-flex"} items-center px-3 py-1.5 rounded-full text-xs font-medium text-[var(--mute)] hover:text-[var(--ink)] hover:bg-white/5 transition-colors border border-[var(--hair)]`}
           >
             Explore
           </a>

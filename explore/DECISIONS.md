@@ -73,3 +73,14 @@ CRS now lives at `sdmx.oecd.org/dcd-public/`, not `/public/`. Query: donor ALLD 
 - The landing page shows one axis label at a time, so a label cannot cross a pillar.
 - Removed sample results such as "3 openings found near you", because no real search produced them.
 - "Open source" became "Open-source investigation", which is what the brief builder actually searches.
+
+## Launch upgrade (24 December 2026)
+
+- **Datasets picked from awesome-public-datasets:** Gapminder (country figures for six problems), Our World in Data (CO2) and Natural Earth (country shapes). All allow commercial use with credit or are public domain.
+- **Looked at and left out:** HIV by country from Gapminder stops at 2011. Electricity for each person has a producer whose commercial terms we could not confirm. Food supply in calories is not a measure of hunger. No vaccine series was there. Country maps for those four problems need the World Bank's country files.
+- **Country figures are the newest since 2019**, with the year shown. "Stands out" means a place in line. It never says what matters most.
+- **Independent check:** every country's TB cases added up match the World Bank total used on the 3D map within 1%. The build stops past 5%.
+- **Water and sanitation use a different measure by country** ("at least basic") than the 3D map ("safely managed"). Both pages say so.
+- **Climate has a page but no pillar**, because we found no honest count of people affected.
+- **Briefs are private until shared.** Before, every brief was saved to a database anyone with the link could read, without saying so.
+- **AI features are for adults.** Google's Gemini API terms say the service may not be used in apps aimed at, or likely to be used by, people under 18. A tick box is not legal advice. Ace should decide if that is enough.

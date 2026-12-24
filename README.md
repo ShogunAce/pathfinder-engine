@@ -121,3 +121,11 @@ Built for the AI Builders Hackathon 2026.
 `explore/data/projects.json` lists real projects run by other groups (Zooniverse, SciStarter, Missing Maps and more). A person opened and read each page on its `checked` date. The server asks Zooniverse and the Humanitarian OpenStreetMap Team for progress every six hours at `/api/projects/status`, and the site hides any project they report as finished. Other links have no such check, so reopen them by hand now and then.
 
 Saved projects and the draft problem stay in the visitor's browser. No login or database is used for them.
+
+## Country figures
+
+`npm run explore:places:live` downloads country figures and shapes. `npm run explore:data` builds them into `public/explore/data/places.json`. Measures are listed in `explore/data/measures.json`.
+
+## Going live
+
+See `LAUNCH.md`.

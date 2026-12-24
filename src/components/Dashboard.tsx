@@ -3,6 +3,7 @@ import type { User } from "firebase/auth";
 import type { UserBriefRecord, PathwayStatus } from "../types.ts";
 import {
   getUserBriefs,
+  deleteBrief,
   updateUserPathwayStatus,
 } from "../lib/firebase.ts";
 import {
@@ -16,6 +17,7 @@ import {
   Plus,
   Bot,
 } from "lucide-react";
+import { MyProjects } from "../../explore/src/projects/Projects";
 import { SolutionAssistantPanel } from "./SolutionAssistantPanel.tsx";
 
 interface DashboardProps {
@@ -32,6 +34,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
   const [briefs, setBriefs] = useState<UserBriefRecord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [asking, setAsking] = useState<string | null>(null);
+  const [problem, setProblem] = useState<string | null>(null);
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
   const [selectedBriefForAssistant, setSelectedBriefForAssistant] = useState<UserBriefRecord | null>(null);
 
@@ -84,8 +88,15 @@ export const Dashboard: React.FC<DashboardProps> = ({
     try {
       await updateUserPathwayStatus(user.uid, briefId, updatedStatuses);
     } catch (err) {
-      console.error("Failed to update status:", err);
+      // Put the old status back, so the screen never claims something that was not saved.
+      setBriefs((prev) => prev.map((b) => (b.briefId === briefId ? { ...b, pathwayStatuses: currentBrief?.pathwayStatuses ?? {} } : b)));
+      setProblem("That change was not saved. Please try again.");
     }
+  };
+
+  const remove = async (id: string) => {
+    setAsking(null); setProblem(null);
+    try { await deleteBrief(user.uid, id); setBriefs((prev) => prev.filter((b) => b.briefId !== id)); } catch { setProblem("That brief was not deleted. Please try again."); }
   };
 
   // Calculate total active commitments across all briefs
@@ -168,13 +179,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
         <div>
           <span className="eyebrow py-0.5 px-2.5 text-[10px]">
             <span className="dot" />
-            <span>Personal Dashboard</span>
+            <span>Private to you</span>
           </span>
           <h1 className="text-2xl sm:text-4xl font-display font-light text-[var(--ink)] tracking-tight mt-3">
-            My Involvement Journey
+            My Journey
           </h1>
           <p className="text-sm text-[var(--mute)] mt-1 max-w-xl font-light">
-            Track your exploration, direct pathways, and active commitments across all your analyzed briefs.
+            Your briefs and the projects you chose. Mark what you started, so you can pick it up again.
           </p>
         </div>
 
@@ -195,7 +206,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <span className="text-xs font-mono uppercase text-[var(--foam)]">active</span>
               </div>
               <span className="text-xs font-mono tracking-wider uppercase text-[var(--mute)] block">
-                Commitments
+                under way
               </span>
             </div>
           </div>
@@ -206,7 +217,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
       {isLoading ? (
         <div className="py-20 flex flex-col items-center justify-center gap-4 text-center">
           <div className="w-8 h-8 border-2 border-[var(--foam)] border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm text-[var(--mute)] font-mono">Loading your involvement journey...</p>
+          <p className="text-sm text-[var(--mute)] font-mono">Loading your briefs</p>
         </div>
       ) : error ? (
         <div className="p-6 rounded-2xl bg-rose-950/40 border border-rose-500/30 text-rose-200 text-sm">
@@ -225,7 +236,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               No saved briefs yet
             </h2>
             <p className="text-sm text-[var(--mute)] max-w-md mx-auto font-light leading-relaxed">
-              Whenever you generate a Pathfinder brief while signed in, it will automatically appear here with pathways you can track.
+              Write a problem and your brief lands here, with every way in ready to track.
             </p>
             <div className="pt-3">
               <button
@@ -233,7 +244,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 onClick={onNavigateHome}
                 className="btn btn-primary text-sm"
               >
-                <span>Analyze your first problem</span>
+                <span>Write my first problem</span>
                 <span className="pip">
                   <svg viewBox="0 0 24 24">
                     <path d="M6 18 18 6M9 6h9v9" />
@@ -245,9 +256,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
       ) : (
         <div className="space-y-6">
+          {problem && <p role="alert" className="text-rose-200">{problem}</p>}
           <div className="flex items-center justify-between">
             <h2 className="tag m-0 text-xs">
-              Analyzed Briefs ({briefs.length})
+              My briefs ({briefs.length})
             </h2>
             <button
               id="btn-dashboard-new-brief"
@@ -255,7 +267,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[var(--foam)] hover:underline"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>New Problem Brief</span>
+              <span>New brief</span>
             </button>
           </div>
 
@@ -290,7 +302,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--void)] bg-[var(--foam)] hover:bg-[#b0ecd0] transition shadow-xs cursor-pointer"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
-                      <span>Solve with AI</span>
+                      <span>Plan it with AI</span>
                     </button>
 
                     <button
@@ -298,9 +310,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
                       onClick={() => onSelectBrief(record.briefId)}
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--foam)] bg-[var(--foam)]/10 hover:bg-[var(--foam)]/20 border border-[var(--foam)]/40 transition cursor-pointer"
                     >
-                      <span>View Full Brief</span>
+                      <span>Open</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
+                    {asking === record.briefId ? (
+                      <span className="inline-flex items-center gap-2 text-xs text-[var(--ink)]">Delete it and its link?
+                        <button onClick={() => remove(record.briefId)} className="min-h-9 px-3 rounded-full border border-rose-400/60 text-rose-200">Delete</button>
+                        <button onClick={() => setAsking(null)} className="min-h-9 px-3 rounded-full border border-[var(--hair)]">Keep</button></span>
+                    ) : <button onClick={() => setAsking(record.briefId)} className="min-h-9 px-3 text-xs text-[var(--mute)] underline underline-offset-4 hover:text-white">Delete</button>}
                   </div>
                 </div>
 
@@ -308,10 +325,10 @@ export const Dashboard: React.FC<DashboardProps> = ({
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
                     <h4 className="font-mono text-xs text-[var(--mute)] uppercase tracking-wider">
-                      Pathway Commitments
+                      Ways in
                     </h4>
                     <span className="text-xs font-mono text-[var(--faint)]">
-                      Click status to update immediately
+                      Tap where you are
                     </span>
                   </div>
 
@@ -393,6 +410,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
       )}
 
+      <MyProjects />
+
       {/* Floating Bottom-Right Assistant Widget Trigger for Dashboard */}
       {!isAssistantOpen && (
         <aside
@@ -420,7 +439,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               <Sparkles className="w-3.5 h-3.5" />
             </div>
             <span className="text-xs font-semibold text-white tracking-wide pr-1">
-              AI Solution Assistant
+              Plan with AI
             </span>
           </button>
         </aside>

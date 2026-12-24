@@ -21,31 +21,10 @@
   "note": null,
   "live": null,
   "source": "https://scistarter.org/crowd-the-tap",
-  "checked": "2026-12-24"
- },
- {
-  "id": "freshwater-watch",
-  "action": "Test a river or pond near you",
-  "name": "FreshWater Watch",
-  "org": "Earthwatch Europe",
-  "url": "https://www.freshwaterwatch.org/pages/get-involved",
-  "problems": [
-   "water"
-  ],
-  "how": "outside",
-  "where": "Groups worldwide, single people in the UK",
-  "helps": "Your readings join an open set of water quality data that is used to protect and restore rivers and lakes.",
-  "steps": [
-   "Open the Get involved page and choose community or individual.",
-   "Follow the steps for a test kit, or look for a WaterBlitz event.",
-   "Test the same spot each month."
-  ],
-  "time": "About half an hour a month",
-  "needs": "A test kit from the project",
-  "note": "Groups get their kits through a paid package. WaterBlitz events are one-time.",
-  "live": null,
-  "source": "https://scistarter.org/freshwater-watch-1",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": [
+   "USA"
+  ]
  },
  {
   "id": "crowdwater",
@@ -70,7 +49,8 @@
   "note": null,
   "live": null,
   "source": "https://crowdwater.ch/en/start/",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "eyeonwater",
@@ -95,7 +75,33 @@
   "note": null,
   "live": null,
   "source": "https://www.eyeonwater.org/",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
+ },
+ {
+  "id": "freshwater-watch",
+  "action": "Test a river or pond near you",
+  "name": "FreshWater Watch",
+  "org": "Earthwatch Europe",
+  "url": "https://www.freshwaterwatch.org/pages/get-involved",
+  "problems": [
+   "water"
+  ],
+  "how": "outside",
+  "where": "Groups worldwide, single people in the UK",
+  "helps": "Your readings join an open set of water quality data that is used to protect and restore rivers and lakes.",
+  "steps": [
+   "Open the Get involved page and choose community or individual.",
+   "Follow the steps for a test kit, or look for a WaterBlitz event.",
+   "Test the same spot each month."
+  ],
+  "time": "About half an hour a month",
+  "needs": "A test kit from the project",
+  "note": "Groups get their kits through a paid package. WaterBlitz events are one-time.",
+  "live": null,
+  "source": "https://scistarter.org/freshwater-watch-1",
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "missing-maps",
@@ -121,7 +127,8 @@
   "note": null,
   "live": null,
   "source": "https://www.missingmaps.org/blog",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "toilet-map",
@@ -145,7 +152,10 @@
   "note": "This one covers the UK, not the low and middle income countries counted on our map.",
   "live": null,
   "source": "https://www.toiletmap.org.uk/about",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": [
+   "GBR"
+  ]
  },
  {
   "id": "chad-mapping",
@@ -171,7 +181,8 @@
    "hot": 71220
   },
   "source": "https://tasks.hotosm.org/projects/71220",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "madagascar-roads",
@@ -198,7 +209,8 @@
    "hot": 70923
   },
   "source": "https://tasks.hotosm.org/projects/70923",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "freerice",
@@ -222,7 +234,8 @@
   "note": null,
   "live": null,
   "source": "https://www.wfpusa.org/freerice/",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "africa-rainfall",
@@ -247,7 +260,8 @@
   "note": null,
   "live": null,
   "source": "https://www.worldcommunitygrid.org/research/arp1/overview.s",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "mapyourgrid",
@@ -271,7 +285,8 @@
   "note": null,
   "live": null,
   "source": "https://mapyourgrid.org/starter-kit/",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "mapswipe",
@@ -296,7 +311,8 @@
   "note": null,
   "live": null,
   "source": "https://mapswipe.org/en/data/",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "noma-nigeria",
@@ -322,7 +338,8 @@
    "hot": 11612
   },
   "source": "https://tasks.hotosm.org/projects/11612",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "kano-nigeria",
@@ -348,7 +365,8 @@
    "hot": 57856
   },
   "source": "https://tasks.hotosm.org/projects/57856",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "results",
@@ -375,7 +393,10 @@
   "note": "This is a group that takes positions on laws. Read its views and decide if you agree.",
   "live": null,
   "source": "https://results.org/issues/",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": [
+   "USA"
+  ]
  },
  {
   "id": "twb",
@@ -401,7 +422,8 @@
   "note": "Health is one of several topics. You may not get an HIV or TB task.",
   "live": null,
   "source": "https://translatorswithoutborders.org/meet-the-twb-community/",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "eterna",
@@ -425,7 +447,8 @@
   "note": "The lab challenge changes. The current one may not be about vaccines.",
   "live": null,
   "source": "https://eternagame.org/",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "storyweaver",
@@ -449,7 +472,8 @@
   "note": null,
   "live": null,
   "source": "https://storyweaver.org.in/v0/blog_posts/438",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "oppia",
@@ -473,7 +497,8 @@
   "note": "This is a real commitment, with team meetings.",
   "live": null,
   "source": "https://www.oppia.org/volunteer",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "mlab",
@@ -497,7 +522,8 @@
   "note": "Your IP address is published with the result.",
   "live": null,
   "source": "https://speed.measurementlab.net/",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "ooni",
@@ -521,7 +547,8 @@
   "note": "In some countries this can be risky. Results are public. Read the risks first.",
   "live": null,
   "source": "https://ooni.org/install/",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "weather-africa",
@@ -547,7 +574,8 @@
    "zooniverse": "healion90/weather-archive-africa"
   },
   "source": "https://www.zooniverse.org/projects/healion90/weather-archive-africa",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "redata",
@@ -573,7 +601,8 @@
    "zooniverse": "meteonetwork/redata"
   },
   "source": "https://www.zooniverse.org/projects/meteonetwork/redata",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "plankton",
@@ -599,7 +628,8 @@
    "zooniverse": "kelseyswieca/plankton-portal"
   },
   "source": "https://www.zooniverse.org/projects/kelseyswieca/plankton-portal",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "oceaneyes",
@@ -625,7 +655,8 @@
    "zooniverse": "benjamin-dot-richards/oceaneyes"
   },
   "source": "https://www.zooniverse.org/projects/benjamin-dot-richards/oceaneyes",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "beluga",
@@ -652,7 +683,8 @@
    "zooniverse": "stephenresearch/beluga-bits"
   },
   "source": "https://www.zooniverse.org/projects/stephenresearch/beluga-bits",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "chimp-and-see",
@@ -678,7 +710,8 @@
    "zooniverse": "sassydumbledore/chimp-and-see"
   },
   "source": "https://www.zooniverse.org/projects/sassydumbledore/chimp-and-see",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "penguin-watch",
@@ -705,7 +738,8 @@
    "zooniverse": "penguintom79/penguin-watch"
   },
   "source": "https://www.zooniverse.org/projects/penguintom79/penguin-watch",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "wildlife-recovery",
@@ -732,7 +766,8 @@
    "zooniverse": "drkellie/wildlife-recovery-count"
   },
   "source": "https://www.zooniverse.org/projects/drkellie/wildlife-recovery-count",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "ghana-trees",
@@ -759,7 +794,8 @@
    "zooniverse": "bofosubamfo/ghanaphenopulse"
   },
   "source": "https://www.zooniverse.org/projects/bofosubamfo/ghanaphenopulse",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  },
  {
   "id": "minor-planet",
@@ -785,6 +821,7 @@
    "zooniverse": "fulsdavid/the-daily-minor-planet"
   },
   "source": "https://www.zooniverse.org/projects/fulsdavid/the-daily-minor-planet",
-  "checked": "2026-12-24"
+  "checked": "2026-12-24",
+  "only": null
  }
 ]

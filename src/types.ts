@@ -49,6 +49,7 @@ export interface GenerateBriefRequest {
 
 export interface GenerateBriefResponse {
   brief?: InnovationBrief;
+  suggestions?: string;
   error?: string;
 }
 

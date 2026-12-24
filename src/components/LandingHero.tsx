@@ -11,7 +11,8 @@ interface LandingHeroProps {
   errorMessage?: string | null;
 }
 
-const DRAFT = "pathfinder-draft";
+const DRAFT = "pathfinder-draft", ADULT = "pathfinder-adult";
+const readAdult = () => { try { return localStorage.getItem(ADULT) === "yes"; } catch { return false; } };
 const readDraft = () => { try { return localStorage.getItem(DRAFT) ?? ""; } catch { return ""; } };
 
 const EXAMPLE_PROBLEMS = [
@@ -29,6 +30,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
   errorMessage,
 }) => {
   const [problem, setProblem] = useState(() => initialValue || readDraft());
+  const [adult, setAdult] = useState(readAdult), [askAge, setAskAge] = useState(false);
   const about = causeOf(useDeferredValue(problem));
   // A refresh or a wrong turn should not lose what someone wrote.
   useEffect(() => { try { localStorage.setItem(DRAFT, problem); } catch { /* private mode */ } }, [problem]);
@@ -41,6 +43,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
       textarea?.focus();
       return;
     }
+    if (!adult) { setAskAge(true); document.getElementById("age-check")?.focus(); return; }
     onSubmit(problem.trim());
   };
 
@@ -80,7 +83,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
             <div className="flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
               <div>
-                <p className="font-semibold text-rose-200">Unable to generate brief</p>
+                <p className="font-semibold text-rose-200">The brief was not written</p>
                 <p className="text-rose-300/80 text-xs sm:text-sm mt-0.5 leading-relaxed">{errorMessage}</p>
               </div>
             </div>
@@ -88,7 +91,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
               <button
                 id="btn-retry-brief"
                 type="button"
-                onClick={() => onSubmit(problem.trim())}
+                onClick={handleSubmit}
                 disabled={isLoading}
                 className="self-end sm:self-center inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-100 bg-rose-900/60 hover:bg-rose-800/80 border border-rose-600/40 transition-all shrink-0 cursor-pointer disabled:opacity-50"
               >
@@ -117,6 +120,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
                 aria-label="Your problem"
                 onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) handleSubmit(e); }}
                 style={{ color: "#F4F7FA" }}
+                maxLength={5000}
                 className="w-full resize-none text-base sm:text-lg text-[#F4F7FA] placeholder:text-zinc-500 bg-transparent border-none focus:outline-none focus:ring-0 leading-relaxed font-light"
                 required
               />
@@ -146,6 +150,16 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
           </div>
         </form>
 
+        <div className="w-full max-w-2xl text-left text-sm text-[var(--mute)] space-y-2">
+          <label className="flex items-start gap-3 py-2 text-[var(--ink)] cursor-pointer">
+            <input id="age-check" type="checkbox" checked={adult} aria-describedby="age-why" className="mt-0.5 w-5 h-5 shrink-0 accent-[#A9E7CD]"
+              onChange={(e) => { setAdult(e.target.checked); setAskAge(false); try { if (e.target.checked) localStorage.setItem(ADULT, "yes"); else localStorage.removeItem(ADULT); } catch { /* asks again next time */ } }} />
+            <span>I am 18 or older</span>
+          </label>
+          <p id="age-why" className={askAge ? "text-[#ffd9a8]" : ""}>{askAge && <b>Please tick the box first. </b>}Google's Gemini AI writes the brief, and Google asks for adults only. Younger? <a href="/explore/#projects" className="underline underline-offset-4 text-[var(--sky)]">Join a project</a> or <a href="/explore/" className="underline underline-offset-4 text-[var(--sky)]">explore the map</a>, no AI needed.</p>
+          <p>Leave out names and private details. Nobody else sees your brief unless you share it. <a href="/explore/#privacy" className="underline underline-offset-4 text-[var(--sky)]">Privacy and rules</a></p>
+        </div>
+
         {about && (
           <section className="load-projects w-full pt-4 text-left">
             <h2>Already open: projects about {cause(about).label}</h2>
@@ -153,6 +167,8 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
             <ProjectsFor causeId={about} max={3} />
           </section>
         )}
+
+        
 
         <MapPicks onPick={(text) => { setProblem(text); document.getElementById("problem-input-field")?.scrollIntoView({ block: "center", behavior: "smooth" }); }} disabled={isLoading} />
 

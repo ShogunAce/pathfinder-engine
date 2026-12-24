@@ -1651,6 +1651,71 @@
    "dateChecked": "2026-12-23",
    "status": "fail",
    "note": "License as recorded in the Our World in Data metadata for this WHO series."
+  },
+  {
+   "id": "GAP.SG",
+   "name": "Systema Globalis: country figures for poverty, basic water, basic sanitation, tuberculosis, school and internet use",
+   "publisher": "Gapminder",
+   "originalProducer": "World Bank (poverty, internet), WHO and UNICEF (water, sanitation), WHO (tuberculosis), UNESCO Institute for Statistics (school)",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "dataUrl": "https://github.com/open-numbers/ddf--gapminder--systema_globalis",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-24",
+   "status": "pass",
+   "note": "FREE DATA FROM GAPMINDER.ORG, CC-BY LICENSE. We keep the newest year for each country since 2019 and subtract from 100 to get people who go without."
+  },
+  {
+   "id": "OWID.CO2",
+   "name": "CO2 emissions for each person",
+   "publisher": "Our World in Data",
+   "originalProducer": "Global Carbon Project, Global Carbon Budget 2026",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "dataUrl": "https://github.com/owid/co2-data",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-24",
+   "status": "pass",
+   "note": "Our World in Data says it no longer updates this download, so a later refresh needs its newer file."
+  },
+  {
+   "id": "NE.110M",
+   "name": "Country shapes, 1:110m",
+   "publisher": "Natural Earth",
+   "originalProducer": "Natural Earth",
+   "license": "Public domain",
+   "licenseUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+   "dataUrl": "https://www.naturalearthdata.com/downloads/",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-24",
+   "status": "pass",
+   "note": "Borders follow Natural Earth. They are not a position on any dispute."
+  },
+  {
+   "id": "GAP.HIV",
+   "name": "People living with HIV, by country",
+   "publisher": "Gapminder",
+   "originalProducer": "WHO and UNAIDS",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "dataUrl": "https://github.com/open-numbers/ddf--gapminder--systema_globalis",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-24",
+   "status": "pass",
+   "note": "Not used. It stops at 2011, which is too old to show as today."
+  },
+  {
+   "id": "OWID.ELEC",
+   "name": "Electricity made for each person, by country",
+   "publisher": "Our World in Data",
+   "originalProducer": "Ember and the Energy Institute",
+   "license": "Mixed: each producer sets its own terms",
+   "licenseUrl": "https://github.com/owid/energy-data#license",
+   "dataUrl": "https://github.com/owid/energy-data",
+   "commercialUse": "unclear",
+   "dateChecked": "2026-12-24",
+   "status": "fail",
+   "note": "Not used. Part of it comes from a producer whose terms for commercial use we could not confirm."
   }
  ],
  "crossChecks": [

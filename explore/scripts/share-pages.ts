@@ -17,6 +17,6 @@ for (const p of problems) {
 <body><h1>${esc(p.name)}</h1><p>${esc(p.definition)}</p><p><a href="/explore/#${p.id}">Open it in Pathfinder Engine</a></p></body></html>
 `);
 }
-writeFileSync("../dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[`${HOST}/`, `${SITE}/`, ...problems.map((p) => `${SITE}/p/${p.id}/`)].map((u) => `<url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
-writeFileSync("../dist/robots.txt", `User-agent: *\nAllow: /\nSitemap: ${HOST}/sitemap.xml\n`);
+writeFileSync("../dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[`${HOST}/`, `${HOST}/app`, `${SITE}/`, ...problems.map((p) => `${SITE}/p/${p.id}/`)].map((u) => `<url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+writeFileSync("../dist/robots.txt", `User-agent: *\nDisallow: /brief/\nDisallow: /dashboard\nDisallow: /api/\nSitemap: ${HOST}/sitemap.xml\n`);
 console.log(`Wrote ${problems.length} share pages`);

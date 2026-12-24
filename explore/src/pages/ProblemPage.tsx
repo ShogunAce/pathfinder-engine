@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { Footer } from "../panels/Chrome";
 import { CopyButton, Go, Rise } from "../panels/Ui";
 import { forCause } from "../lib/projects";
+import { WhereItIs } from "../places/Places";
 import { ProjectsFor } from "../projects/Projects";
 import { MissionCard } from "./MissionsPage";
 
@@ -65,6 +66,7 @@ export function ProblemPage({ p, data, onPick, onCompare }: { p: Problem; data: 
         <Rise><h2>Is it getting better?</h2><p>{change(p)}, from {p.trend.find((t) => t.year === p.change.from)!.share.toFixed(p.sharePct < 2 ? 2 : 1)}% of {p.scope === "world" ? "people worldwide" : p.id === "vaccines" ? "babies" : p.id === "school" ? "children" : "people"} in {p.change.from} to {p.sharePct.toFixed(p.sharePct < 2 ? 2 : 1)}% in {p.change.to}.</p><Trend p={p} /></Rise>
         <Rise><h2>Where it stands</h2><Place p={p} all={list} open={(id) => { location.hash = id; }} /></Rise>
       </section>
+      <WhereItIs problem={p.id} />
       {p.aid && <Rise as="section" className="flow"><div><h2>Where the aid goes</h2><p>About {bigMoney(p.aid.yearlyUsd)} a year, or {money(p.aid.perPerson)} for each person affected. {p.aidNote}</p>
         {p.sharedAid.length > 0 && <p className="flag">{p.sharedAid.map((s) => `Code ${s.code}`).join(" and ")} also count under <a href={`#${list.find((q) => q.name === p.sharedAid[0].with)?.id}`}>{p.sharedAid[0].with}</a>. We do not split shared aid by guessing.</p>}
         <ul className="bars">{[...p.aid.codes].sort((a, c) => c.yearlyUsd - a.yearlyUsd).map((c) => <li key={c.code}><span>{c.name}</span><b>{bigMoney(c.yearlyUsd)}</b><i style={{ "--w": c.yearlyUsd / max } as React.CSSProperties} /></li>)}</ul>

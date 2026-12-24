@@ -30,7 +30,7 @@ export function Nav({ here }: { here: string }) {
 export const Footer = () => (
   <footer className="foot">
     <p>Built by <Skool>Innovators of Tomorrow</Skool>, a think tank for people who want to work on big problems.</p>
-    <p>Data from the World Bank and the OECD. They do not endorse this site.</p>
-    <p className="links"><a href="/">Pathfinder Engine home</a><a href="#sources">Sources and formulas</a><a href="#privacy">Privacy and wall rules</a></p>
+    <p>Data from the World Bank, the OECD, Gapminder and Our World in Data. They do not endorse this site.</p>
+    <p className="links"><a href="/">Pathfinder Engine home</a><a href="#sources">Sources and formulas</a><a href="#climate">Climate</a><a href="#privacy">Privacy and rules</a></p>
   </footer>
 );

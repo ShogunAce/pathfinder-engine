@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { onAuthStateChanged, type User } from "firebase/auth";
 import { Header } from "./components/Header.tsx";
 import { LandingPage } from "./components/LandingPage.tsx";
@@ -16,12 +16,18 @@ import {
   auth,
   signInWithGoogle,
   logOut,
-  saveBrief,
-  getBriefById,
+  findBrief,
+  keepLast,
+  newBriefId,
+  readLast,
+  saveToJourney,
+  shareBrief,
+  signInProblem,
 } from "./lib/firebase.ts";
 import { DATA_URL } from "../explore/src/lib/site";
 import { problemPrompt } from "../explore/src/lib/handoff";
 import type { Problem } from "../explore/src/lib/schema";
+import { shapeBrief } from "./lib/brief.ts";
 import type { BriefResponse, GenerateBriefResponse } from "./types.ts";
 import { Compass, RotateCcw } from "lucide-react";
 
@@ -32,6 +38,9 @@ export default function App() {
   const [problemText, setProblemText] = useState("");
   const [brief, setBrief] = useState<BriefResponse | null>(null);
   const [briefId, setBriefId] = useState<string | null>(null);
+  const [copies, setCopies] = useState({ shared: false, saved: false });
+  const [suggestions, setSuggestions] = useState("");
+  const [notice, setNotice] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -69,21 +78,19 @@ export default function App() {
           return;
         }
 
-        setView("fetching-brief");
-        try {
-          const docData = await getBriefById(id);
-          if (docData && docData.brief) {
-            setBrief(docData.brief);
-            setProblemText(docData.originalProblem || "");
-            setBriefId(id);
-            setView("result");
-          } else {
-            setView("not-found");
-          }
-        } catch (err) {
-          console.error("Error fetching brief by ID:", err);
-          setView("not-found");
+        // This browser's own copy first, then the person's saved copy, then a shared one.
+        const last = readLast();
+        if (last?.id === id) {
+          setBrief(last.brief); setProblemText(last.problem); setBriefId(id); setCopies({ shared: last.shared, saved: last.saved }); setView("result");
+          return;
         }
+        setView("fetching-brief");
+        if (!isAuthDetermined) return;
+        try {
+          const found = await Promise.race([findBrief(id, currentUser ?? null), new Promise<never>((_, no) => setTimeout(() => no(new Error("slow")), 12000))]);
+          if (found) { setBrief(found.brief); setProblemText(found.problem); setBriefId(id); setCopies({ shared: found.shared, saved: found.saved }); setView("result"); }
+          else setView("not-found");
+        } catch { setNotice("We could not reach our database. Check your connection, then refresh this page."); setView("not-found"); }
       } else if (pathname === "/dashboard") {
         if (!isAuthDetermined) {
           return;
@@ -110,16 +117,18 @@ export default function App() {
     [brief, briefId, view]
   );
 
-  // Subscribe to Firebase Auth changes
+  // Listen for sign-in once. Listening again on every view change made a missing brief load over and over.
+  const route = useRef(handleRouteChange);
+  route.current = handleRouteChange;
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       setAuthLoading(false);
-      handleRouteChange(window.location.pathname, currentUser, true);
+      route.current(window.location.pathname, currentUser, true);
     });
 
     return () => unsubscribe();
-  }, [handleRouteChange]);
+  }, []);
 
   // Arriving from the map: /app?explore=water fills the box with that problem. The visitor still presses the button.
   useEffect(() => {
@@ -135,6 +144,28 @@ export default function App() {
       .catch(() => {});
     return () => { on = false; };
   }, []);
+
+  // Signed in with a brief on screen that only lives in this browser: add it to their list, so signing in never loses work.
+  useEffect(() => {
+    const last = readLast();
+    if (!user || view !== "result" || !brief || !briefId || last?.id !== briefId || last.saved) return;
+    let on = true;
+    saveToJourney(user, briefId, problemText, brief)
+      .then(() => { keepLast({ ...last, saved: true }); if (on) setCopies((c) => ({ ...c, saved: true })); })
+      .catch(() => { if (on) setNotice("We could not save this brief to your list. It is still in this browser. Refresh the page to try again."); });
+    return () => { on = false; };
+  }, [user, view, briefId]);
+
+  useEffect(() => { if (!notice) return; const t = setTimeout(() => setNotice(null), 9000); return () => clearTimeout(t); }, [notice]);
+
+  const handleShare = async () => {
+    if (!brief || !briefId) return;
+    if (!copies.shared) {
+      await Promise.race([shareBrief(briefId, problemText, brief, user), new Promise((_, no) => setTimeout(() => no(new Error("slow")), 9000))]);
+      const last = readLast(); if (last?.id === briefId) keepLast({ ...last, shared: true });
+      setCopies((c) => ({ ...c, shared: true }));
+    }
+  };
 
   // Handle browser back / forward navigation
   useEffect(() => {
@@ -165,63 +196,23 @@ export default function App() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ problem: problemInput }),
+        body: JSON.stringify({ problem: problemInput, adult: true }),
       });
 
-      const data: GenerateBriefResponse = await response.json();
+      const data: GenerateBriefResponse = await response.json().catch(() => ({}));
+      const made = shapeBrief(data.brief);
+      if (!response.ok || !made) throw new Error(data.error || "The brief did not arrive. Your words are still in the box. Please try again.");
 
-      if (!response.ok || data.error || !data.brief) {
-        throw new Error(
-          data.error || "Failed to generate your innovation brief. Please try again."
-        );
-      }
-
-      // Persist to Firestore (available to ALL users, linked to UID if signed in)
-      let savedId = "";
-      try {
-        // A blocked or slow database must never hide a finished brief.
-        savedId = await Promise.race([
-          saveBrief(problemInput, data.brief, user),
-          new Promise<string>((_, no) => setTimeout(() => no(new Error("Saving took too long")), 6000)),
-        ]);
-      } catch (saveErr) {
-        console.warn("Could not persist brief to Firestore:", saveErr);
-      }
-
-      setBrief(data.brief);
-      setBriefId(savedId || null);
-
-      if (savedId) {
-        window.history.pushState({}, "", `/brief/${savedId}`);
-        setCurrentRoute(`/brief/${savedId}`);
-      }
+      setSuggestions(typeof data.suggestions === "string" ? data.suggestions : "");
+      const id = newBriefId();
+      keepLast({ id, problem: problemInput, brief: made, shared: false, saved: false });
+      setBrief(made); setBriefId(id); setCopies({ shared: false, saved: false });
+      window.history.pushState({}, "", `/brief/${id}`);
+      setCurrentRoute(`/brief/${id}`);
+      window.scrollTo(0, 0);
       setView("result");
     } catch (err: unknown) {
-      console.error("Generate brief error:", err);
-      let msg =
-        err instanceof Error
-          ? err.message
-          : "Something went wrong while analyzing the problem.";
-
-      // Sanitize any raw ApiError or JSON strings
-      if (msg.includes("503") || msg.toLowerCase().includes("high demand") || msg.includes("UNAVAILABLE")) {
-        msg = "The AI engine is temporarily experiencing high demand. Please try again in a moment.";
-      } else if (msg.includes("429") || msg.toLowerCase().includes("rate limit") || msg.includes("RESOURCE_EXHAUSTED")) {
-        msg = "The AI service is momentarily rate-limited. Please wait a few seconds and try again.";
-      } else {
-        try {
-          const jsonMatch = msg.match(/\{[\s\S]*\}/);
-          if (jsonMatch) {
-            const parsed = JSON.parse(jsonMatch[0]);
-            if (parsed.error?.message) {
-              msg = parsed.error.message;
-            }
-          }
-        } catch {
-          // ignore
-        }
-      }
-
+      const msg = err instanceof TypeError ? "We could not reach the server. Check your connection. Your words are still in the box." : err instanceof Error ? err.message : "Something went wrong. Please try again.";
       setErrorMessage(msg);
       setView("workspace");
     } finally {
@@ -233,6 +224,7 @@ export default function App() {
     navigateTo("/app");
     setBrief(null);
     setBriefId(null);
+    setSuggestions("");
     setProblemText("");
     setErrorMessage(null);
     setView("workspace");
@@ -249,7 +241,7 @@ export default function App() {
     try {
       await signInWithGoogle();
     } catch (err) {
-      console.error("Sign in failed:", err);
+      setNotice(signInProblem(err));
     }
   };
 
@@ -266,6 +258,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--void)] text-[var(--ink)] antialiased relative selection:bg-[#9FE3C2]/20 selection:text-[#9FE3C2]">
+      {notice && <div role="alert" className="notice"><p>{notice}</p><button onClick={() => setNotice(null)}>Close</button></div>}
       {view !== "landing" && <>
       {/* Background ambient field across the whole app */}
       <div className="field" aria-hidden="true">
@@ -336,7 +329,7 @@ export default function App() {
               <div className="py-24 flex flex-col items-center justify-center gap-4 text-center">
                 <div className="w-8 h-8 border-2 border-[var(--foam)] border-t-transparent rounded-full animate-spin" />
                 <p className="font-mono text-xs uppercase tracking-wider text-[var(--mute)]">
-                  Retrieving Pathfinder brief...
+                  Opening the brief
                 </p>
               </div>
             )}
@@ -351,10 +344,10 @@ export default function App() {
                     <Compass className="w-6 h-6 text-[var(--foam)]" />
                   </div>
                   <h2 className="text-xl font-display font-medium text-[var(--ink)]">
-                    This brief could not be found
+                    We cannot open this brief
                   </h2>
                   <p className="text-sm text-[var(--mute)] font-light leading-relaxed">
-                    The brief link you requested does not exist or may have been removed.
+                    It may be private, or it may have been deleted. If a friend sent it, ask them to press Share and send the new link.
                   </p>
                   <div className="pt-2">
                     <button
@@ -362,7 +355,7 @@ export default function App() {
                       onClick={() => navigateTo("/")}
                       className="btn btn-primary text-xs"
                     >
-                      <span>Return to Home</span>
+                      <span>Go to the home page</span>
                       <span className="pip">
                         <svg viewBox="0 0 24 24">
                           <path d="M6 18 18 6M9 6h9v9" />
@@ -379,6 +372,12 @@ export default function App() {
                 brief={brief}
                 originalProblem={problemText}
                 briefId={briefId || undefined}
+                suggestions={suggestions}
+                shared={copies.shared}
+                saved={copies.saved}
+                signedIn={!!user}
+                onShare={handleShare}
+                onSignIn={handleSignIn}
                 onReset={handleReset}
                 onRefine={handleRefine}
               />

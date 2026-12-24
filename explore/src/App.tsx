@@ -7,6 +7,7 @@ import { ComparePage } from "./pages/ComparePage";
 import { MissionsPage } from "./pages/MissionsPage";
 import { PickPage } from "./pages/PickPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
+import { ClimatePage, CountryPage } from "./pages/CountryPage";
 import { ProjectsPage } from "./pages/ProjectsPage";
 import { ProblemPage } from "./pages/ProblemPage";
 import { SourcesPage } from "./pages/SourcesPage";
@@ -18,11 +19,12 @@ import { isProblem } from "./panels/Ui";
 const MapPage = lazy(() => import("./scene/MapPage"));
 const CapturePage = lazy(() => import("./scene/CapturePage"));
 
-const KNOWN = [...PAGES.map(([k]) => k as string), "pick", "privacy", "review"];
-const fromHash = () => { const h = location.hash.slice(1); return KNOWN.includes(h) || isProblem(h) ? h : h ? "lost" : "map"; };
+const KNOWN = [...PAGES.map(([k]) => k as string), "sources", "climate", "pick", "privacy", "review"];
+const fromHash = () => { const h = location.hash.slice(1).split("/")[0]; return KNOWN.includes(h) || isProblem(h) ? h : h ? "lost" : "map"; };
+const linkedCountry = () => /^#country\/([A-Z]{3})$/.exec(location.hash)?.[1] ?? "";
 const isCapture = () => new URLSearchParams(location.search).get("capture") === "1" || location.hash === "#capture";
 const go = (h: string) => { location.hash = h; };
-const TITLES: Record<string, string> = { map: "Map", projects: "Take action", chart: "Numbers", compare: "Compare", missions: "Missions", wall: "Wall", sources: "Sources", pick: "Pick one", privacy: "Privacy", review: "Review", lost: "Page not found" };
+const TITLES: Record<string, string> = { map: "Map", country: "Your country", climate: "Climate", projects: "Take action", chart: "Numbers", compare: "Compare", missions: "Missions", wall: "Wall", sources: "Sources", pick: "Pick one", privacy: "Privacy", review: "Review", lost: "Page not found" };
 
 export function hasWebGL(): boolean {
   try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") ?? c.getContext("webgl")); } catch { return false; }
@@ -35,14 +37,14 @@ class Guard extends Component<{ fallback: ReactNode; children: ReactNode }, { ba
 
 export function App() {
   const [data, setData] = useState<Dataset | null>(null), [error, setError] = useState(false);
-  const [page, setPage] = useState(fromHash), [capture, setCapture] = useState(isCapture);
+  const [page, setPage] = useState(fromHash), [capture, setCapture] = useState(isCapture), [linked, setLinked] = useState(linkedCountry);
   const [compare, setCompare] = useState<string[]>(["water", "sanitation"]), [pick, setPick] = useState<string | null>(null);
   const webgl = useMemo(hasWebGL, []), first = useRef(true);
   const load = useCallback(() => { setError(false); fetch(DATA_URL).then((r) => (r.ok ? r.json() : Promise.reject())).then(setData).catch(() => setError(true)); }, []);
 
   useEffect(() => {
     track("page_view"); load();
-    const onHash = () => { setPage(fromHash()); setCapture(isCapture()); };
+    const onHash = () => { setPage(fromHash()); setLinked(linkedCountry()); setCapture(isCapture()); };
     addEventListener("hashchange", onHash);
     return () => removeEventListener("hashchange", onHash);
   }, []);
@@ -71,6 +73,8 @@ export function App() {
       {page === "map" && (webgl ? <Guard fallback={flat}><Suspense fallback={<Loader />}><MapPage data={data} onPick={choose} onCompare={addCompare} /></Suspense></Guard> : flat)}
       {problem && <ProblemPage key={problem.id} p={problem} data={data} onPick={() => choose(problem.id)} onCompare={() => addCompare(problem.id)} />}
       {page === "projects" && <ProjectsPage />}
+      {page === "country" && <CountryPage linked={linked} />}
+      {page === "climate" && <ClimatePage />}
       {page === "chart" && <ChartPage data={data} onOpen={openProblem} />}
       {page === "compare" && <ComparePage data={data} ids={compare} setIds={setCompare} onOpen={openProblem} />}
       {page === "missions" && <MissionsPage data={data} />}

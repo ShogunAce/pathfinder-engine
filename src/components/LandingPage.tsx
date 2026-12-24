@@ -297,6 +297,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 Get Started
               </button>
             </div>
+            <a href="/explore/#country" className="hover:text-[var(--ink)]">Your country</a>
+            <a href="/explore/#privacy" className="hover:text-[var(--ink)]">Privacy and rules</a>
             <a href="https://www.skool.com/ai-solutions-strategies-7773" target="_blank" rel="noreferrer" className="hover:text-[var(--ink)]">
               Innovators of Tomorrow
             </a>

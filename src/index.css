@@ -777,3 +777,9 @@ input::placeholder {
 #projects { scroll-margin-top: 1rem; padding-top: clamp(5rem, 8vw, 8rem); }
 .brief-projects h2, .load-projects h2 { font-family: var(--font-display); font-weight: 450; font-size: 1.5rem; letter-spacing: -0.02em; margin: 0 0 0.4rem; }
 .brief-projects > p, .load-projects > p { color: var(--mute); margin: 0 0 1.2rem; }
+
+.notice { position: fixed; z-index: 70; left: 50%; bottom: calc(1.2rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(34rem, calc(100% - 2rem)); display: flex; gap: 1rem; align-items: center; justify-content: space-between; padding: 1rem 1.2rem; border-radius: 1rem; background: #1b2a38; border: 1px solid rgba(159, 208, 255, 0.35); } .notice p { margin: 0; } .notice button { min-height: 2.75rem; text-decoration: underline; }
+.brief-note { padding: 1.1rem 1.3rem; border-radius: 1rem; background: #122332; display: grid; gap: 0.7rem; justify-items: start; } .brief-note p { margin: 0; color: #c6d3dc; max-width: 62ch; } .brief-note b { color: #fff; } .brief-note a { color: var(--sky); text-decoration: underline; text-underline-offset: 0.2em; } .brief-note .bad { color: #ffc9c9; }
+.brief-note button { min-height: 2.75rem; padding: 0.4rem 1.2rem; border-radius: 99px; background: #A9E7CD; color: #06140F; font-weight: 600; }
+.quiet-note { background: none; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; } .quiet-note button { background: rgba(159, 208, 255, 0.08); color: #fff; border: 1px solid rgba(159, 208, 255, 0.32); font-weight: 500; }
+.brief-projects a { color: var(--sky); text-decoration: underline; }

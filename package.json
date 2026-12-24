@@ -1,7 +1,7 @@
 {
   "name": "pathfinder-engine",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
@@ -12,6 +12,7 @@
     "lint": "tsc --noEmit && tsc --noEmit -p explore",
     "explore:data": "cd explore && tsx scripts/fetch-data.ts",
     "explore:data:live": "cd explore && tsx scripts/fetch-data.ts --live",
+    "explore:places:live": "cd explore && tsx scripts/fetch-places.ts",
     "explore:share": "cd explore && tsx scripts/share-pages.ts",
     "test": "cd explore && vitest run",
     "test:rules": "cd explore && firebase emulators:exec --only firestore --project demo-wall --config firebase.emul.json \"vitest run --config vitest.rules.config.ts\""
@@ -37,7 +38,7 @@
     "react-dom": "^19.0.1",
     "three": "^0.188.0",
     "three-stdlib": "^2.36.1",
-    "vite": "^6.2.3"
+    "vite": "^6.4.0"
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "^5.0.2",
@@ -52,8 +53,14 @@
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",
-    "vite": "^6.2.3",
-    "vitest": "^3.2.7",
+    "vite": "^6.4.0",
+    "vitest": "^5.1.2",
     "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.7"
   }
 }
