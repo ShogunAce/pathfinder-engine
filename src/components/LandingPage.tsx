@@ -241,7 +241,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 Turn a problem you care about into{" "}
                 <span className="serif grad">your first real move</span>.
               </h1>
-              <p className="lede text-base sm:text-lg leading-relaxed">
+              <p className="lede text-base sm:text-lg leading-relaxed lg:!max-w-[25rem] xl:!max-w-[29rem]">
                 Bring your own problem, or find one on the map. Pathfinder Engine returns a
                 clear brief and real, matched ways to get involved this week.
               </p>

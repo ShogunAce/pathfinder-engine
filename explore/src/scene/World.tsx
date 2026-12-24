@@ -207,7 +207,7 @@ function StoryRig({ stop }: { stop: Stop }) {
   const still = useMemo(() => matchMedia("(prefers-reduced-motion: reduce)").matches, []);
   const tall = size.width < 900;
   // Keeps the subject clear of the text: right of it on wide screens, above it on phones.
-  useEffect(() => { (camera as THREE.PerspectiveCamera).setViewOffset(size.width, size.height, tall ? 0 : -size.width * 0.19, tall ? size.height * 0.2 : 0, size.width, size.height); invalidate(); }, [size.width, size.height]);
+  useEffect(() => { (camera as THREE.PerspectiveCamera).setViewOffset(size.width, size.height, tall ? 0 : -size.width * (size.width < 1360 ? 0.25 : 0.2), tall ? size.height * 0.2 : 0, size.width, size.height); invalidate(); }, [size.width, size.height]);
   useEffect(() => invalidate(), [stop]);
   useFrame((_, dt) => {
     const far = tall ? Math.min(1.9, 1.05 / (size.width / size.height)) : Math.max(1, 1.6 / (size.width / size.height));
