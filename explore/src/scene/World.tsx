@@ -1,6 +1,6 @@
 import { OrbitControls } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useMemo, useRef, type RefObject } from "react";
+import { Suspense, useEffect, useMemo, useRef, type RefObject } from "react";
 import * as THREE from "three";
 import type { OrbitControls as Controls } from "three-stdlib";
 import { THEMES } from "../lib/format";
@@ -20,13 +20,13 @@ export const anchors = (log: boolean): Anchor[] => ([
   { id: "ax", at: [0, 0, D / 2 + 1.35], text: "Right: less aid per person", kind: "axis" },
   ...CHANGE.ticks.filter((t) => t !== 0).map((t) => ({ id: `c${t}`, at: [-W / 2 - 0.5, 0, floorZ(t)] as [number, number, number], text: `${t}%`, kind: "tick" as const })),
   { id: "c0", at: [-W / 2 - 0.9, 0, floorZ(0)], text: "No change", kind: "tick" },
-  { id: "cz", at: [W / 2 + 1.5, 0, -2.1], text: "Back: slower progress", kind: "axis" },
+  { id: "cz", at: [W / 2 + 2.4, 0, -D / 2 + 0.6], text: "Back: slower progress", kind: "axis" },
   ...(log ? HEIGHT_TICKS.log : HEIGHT_TICKS.linear).map((t) => ({ id: `h${t}`, at: [-W / 2 - 0.35, heightPos(t, log) * H, -D / 2] as [number, number, number], text: t >= 1e9 ? `${t / 1e9} billion` : `${t / 1e6} million`, kind: "tick" as const })),
   { id: "corner", at: [W / 2 + 2.6, 0, -D / 2], text: "Look here first", kind: "corner" },
   { id: "shelf", at: [SHELF.x, 0, SHELF.z + 1.35], text: "No matching aid figure", kind: "shelf" },
 ] as Anchor[]).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
 
-function Floor({ log }: { log: boolean }) {
+function Floor({ log, shelf }: { log: boolean; shelf: boolean }) {
   const lines = useMemo(() => {
     const v: number[] = [];
     for (const t of AID.ticks) v.push(floorX(t), 0, -D / 2, floorX(t), 0, D / 2);
@@ -55,7 +55,7 @@ function Floor({ log }: { log: boolean }) {
       <lineSegments><bufferGeometry><bufferAttribute attach="attributes-position" args={[lines, 3]} /></bufferGeometry><lineBasicMaterial color="#2b4053" /></lineSegments>
       <lineSegments key={String(log)}><bufferGeometry><bufferAttribute attach="attributes-position" args={[wall, 3]} /></bufferGeometry><lineBasicMaterial color="#22354a" /></lineSegments>
       <lineSegments><bufferGeometry><bufferAttribute attach="attributes-position" args={[zero, 3]} /></bufferGeometry><lineBasicMaterial color="#a9bbc8" /></lineSegments>
-      <mesh position={[SHELF.x, -0.1, SHELF.z]}><boxGeometry args={[2, 0.16, 2]} /><meshStandardMaterial color="#1a2836" roughness={0.9} /></mesh>
+      {shelf && <mesh position={[SHELF.x, -0.1, SHELF.z]}><boxGeometry args={[2, 0.16, 2]} /><meshStandardMaterial color="#1a2836" roughness={0.9} /></mesh>}
     </group>
   );
 }
@@ -110,7 +110,7 @@ function Pillar({ p, log, dim, active, onOpen }: { p: Problem; log: boolean; dim
       <group ref={body} scale-y={target}>
         <mesh position-y={0.5}><boxGeometry args={[0.62, 1, 0.62]} /><meshStandardMaterial key={String(dim)} color={color} map={shade} emissive={color} emissiveMap={shade} emissiveIntensity={active ? 0.55 : 0.2} roughness={0.42} metalness={0.12} transparent={dim} opacity={o} /></mesh>
       </group>
-      <mesh ref={cap} position-y={target}><boxGeometry args={[0.66, 0.05, 0.66]} /><meshStandardMaterial key={String(dim)} color={color} emissive={color} emissiveIntensity={active ? 1 : 0.6} roughness={0.3} transparent={dim} opacity={o} /></mesh>
+      <mesh ref={cap} position-y={target}><boxGeometry args={[0.66, 0.05, 0.66]} /><meshStandardMaterial key={String(dim)} color={color} emissive={color} emissiveIntensity={active ? 0.8 : 0.28} roughness={0.3} transparent={dim} opacity={o} /></mesh>
       <mesh rotation-x={-Math.PI / 2} position-y={0.008}><ringGeometry args={[0.5, active ? 0.62 : 0.54, 40]} /><meshBasicMaterial key={String(dim)} color={active ? "#ffffff" : color} transparent opacity={dim ? 0.12 : 0.9} depthWrite={false} /></mesh>
       <mesh {...tap} position-y={Math.max(0.5, target / 2)}><boxGeometry args={[0.95, Math.max(1, target), 0.95]} /><meshBasicMaterial transparent opacity={0} depthWrite={false} /></mesh>
     </group>
@@ -230,7 +230,7 @@ export function World({ items, log, theme, active, layer, fixed, onOpen, resetKe
       <color attach="background" args={["#05070A"]} />
       <hemisphereLight args={["#cfe6f5", "#0b1a28", 1.5]} />
       <directionalLight position={[-6, 12, 9]} intensity={2.2} />
-      <Stars /><Earth calm={!stop} /><Floor log={log} /><Astronaut />
+      <Stars /><Suspense fallback={null}><Earth calm={!stop} /></Suspense><Floor log={log} shelf={items.some((p) => !p.aid)} /><Astronaut />
       {items.map((p) => <Pillar key={p.id} p={p} log={log} dim={(theme !== null && p.theme !== theme) || (focus !== null && !focus.includes(p.id))} active={active === p.id} onOpen={onOpen} />)}
       {stop ? <StoryRig stop={stop} /> : clock ? <FlightRig clock={clock} /> : <OrbitRig resetKey={resetKey} shift={shift} />}
       <LabelSync layer={layer} items={items} log={log} fixed={fixed} clip={!!clock || !!stop} />

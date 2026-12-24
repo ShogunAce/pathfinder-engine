@@ -65,3 +65,11 @@ CRS now lives at `sdmx.oecd.org/dcd-public/`, not `/public/`. Query: donor ALLD 
 - The visitor still presses the button. Opening a link never spends an AI request.
 - The wall stays in its own Firebase project, because its rules are tested and Pathfinder's accounts are separate.
 - Without 3D support the landing page shows Pathfinder's original globe.
+
+## Landing refresh (24 December 2026)
+
+- Page size grows with the screen, by width and height together. The owner's ultrawide monitor showed the old fixed sizes shrinking into the middle.
+- Earth uses real coastlines from Natural Earth 1:50m (public domain). Land color, relief and clouds are painted scenery, not data.
+- The landing page shows one axis label at a time, so a label cannot cross a pillar.
+- Removed sample results such as "3 openings found near you", because no real search produced them.
+- "Open source" became "Open-source investigation", which is what the brief builder actually searches.

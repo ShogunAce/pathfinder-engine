@@ -22,7 +22,7 @@ export default function MapPage({ data, onPick, onCompare }: { data: Dataset; on
     <main tabIndex={-1} className={`map ${open ? "with-panel" : ""}`}>
       <div className="stage">
         <Canvas frameloop="demand" dpr={[1, 1.75]} camera={{ fov: 40, near: 0.5, far: 420 }} gl={{ antialias: true, powerPreference: "high-performance" }} aria-hidden="true">
-          <World items={data.problems} log={log} theme={theme} active={open} layer={layer} fixed={fixed} onOpen={onOpen} resetKey={resetKey} shift={guide && wide ? 165 : 0} />
+          <World items={data.problems} log={log} theme={theme} active={open} layer={layer} fixed={fixed} onOpen={onOpen} resetKey={resetKey} shift={guide && wide ? 10 * parseFloat(getComputedStyle(document.documentElement).fontSize) : 0} />
         </Canvas>
         <Labels layer={layer} items={data.problems} theme={theme} active={open} fixed={fixed} onOpen={onOpen} />
       </div>
