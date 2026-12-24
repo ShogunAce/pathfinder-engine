@@ -115,3 +115,9 @@ Ace (Cole Slay), Cole Slay Holdings. Solo build.
 ## License
 
 Built for the AI Builders Hackathon 2026.
+
+## Projects people can join
+
+`explore/data/projects.json` lists real projects run by other groups (Zooniverse, SciStarter, Missing Maps and more). A person opened and read each page on its `checked` date. The server asks Zooniverse and the Humanitarian OpenStreetMap Team for progress every six hours at `/api/projects/status`, and the site hides any project they report as finished. Other links have no such check, so reopen them by hand now and then.
+
+Saved projects and the draft problem stay in the visitor's browser. No login or database is used for them.

@@ -1,0 +1,790 @@
+[
+ {
+  "id": "crowd-the-tap",
+  "action": "Find out what your water pipes are made of",
+  "name": "Crowd the Tap",
+  "org": "SciStarter",
+  "url": "https://scistarter.org/crowd-the-tap",
+  "problems": [
+   "water"
+  ],
+  "how": "home",
+  "where": "United States",
+  "helps": "Nobody has a full list of the pipes that bring water into US homes. Yours goes into a national inventory that shows where testing and new pipes are needed first.",
+  "steps": [
+   "Make a free SciStarter account.",
+   "Find the pipe where water enters your home.",
+   "Test it with the penny and magnet, then send in what you found."
+  ],
+  "time": "About half an hour",
+  "needs": "A penny and a magnet",
+  "note": null,
+  "live": null,
+  "source": "https://scistarter.org/crowd-the-tap",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "freshwater-watch",
+  "action": "Test a river or pond near you",
+  "name": "FreshWater Watch",
+  "org": "Earthwatch Europe",
+  "url": "https://www.freshwaterwatch.org/pages/get-involved",
+  "problems": [
+   "water"
+  ],
+  "how": "outside",
+  "where": "Groups worldwide, single people in the UK",
+  "helps": "Your readings join an open set of water quality data that is used to protect and restore rivers and lakes.",
+  "steps": [
+   "Open the Get involved page and choose community or individual.",
+   "Follow the steps for a test kit, or look for a WaterBlitz event.",
+   "Test the same spot each month."
+  ],
+  "time": "About half an hour a month",
+  "needs": "A test kit from the project",
+  "note": "Groups get their kits through a paid package. WaterBlitz events are one-time.",
+  "live": null,
+  "source": "https://scistarter.org/freshwater-watch-1",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "crowdwater",
+  "action": "Report the water level of a stream",
+  "name": "CrowdWater",
+  "org": "University of Zurich",
+  "url": "https://crowdwater.ch/en/app-2/",
+  "problems": [
+   "water",
+   "climate"
+  ],
+  "how": "outside",
+  "where": "Worldwide",
+  "helps": "Many streams have no gauge at all. Reports from people help scientists predict floods and droughts in places with little data.",
+  "steps": [
+   "Get the free CrowdWater app.",
+   "Photograph a stream and place the virtual ruler on the picture.",
+   "Go back later and report if the level changed."
+  ],
+  "time": null,
+  "needs": "A phone",
+  "note": null,
+  "live": null,
+  "source": "https://crowdwater.ch/en/start/",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "eyeonwater",
+  "action": "Match the color of a lake, river or sea",
+  "name": "EyeOnWater",
+  "org": "EyeOnWater",
+  "url": "https://www.eyeonwater.org/",
+  "problems": [
+   "water",
+   "ocean"
+  ],
+  "how": "outside",
+  "where": "Worldwide",
+  "helps": "Water color hints at how much algae and other life is in it. Scientists compare your match with records that go back over 100 years.",
+  "steps": [
+   "Get the free EyeOnWater app.",
+   "Take a photo of the water.",
+   "Match the color on the scale and send it."
+  ],
+  "time": null,
+  "needs": "A phone",
+  "note": null,
+  "live": null,
+  "source": "https://www.eyeonwater.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "missing-maps",
+  "action": "Map a place that health teams need to reach",
+  "name": "Missing Maps",
+  "org": "Missing Maps",
+  "url": "https://www.missingmaps.org/",
+  "problems": [
+   "sanitation",
+   "vaccines",
+   "tb"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "Vaccination drives, clinics and toilets all need to know where people live. One of its maps supports tuberculosis screening.",
+  "steps": [
+   "Make a free OpenStreetMap account.",
+   "Pick a current project on the site.",
+   "Trace what you see in the satellite photo."
+  ],
+  "time": null,
+  "needs": "A computer with a mouse helps",
+  "note": null,
+  "live": null,
+  "source": "https://www.missingmaps.org/blog",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "toilet-map",
+  "action": "Put a missing public toilet on the map",
+  "name": "The Toilet Map",
+  "org": "Public Convenience",
+  "url": "https://www.toiletmap.org.uk/",
+  "problems": [
+   "sanitation"
+  ],
+  "how": "home",
+  "where": "United Kingdom",
+  "helps": "It is the largest list of public toilets in the UK, with over 14,000. Anyone can add one, fix one or remove one that has closed.",
+  "steps": [
+   "Open the map and find your area.",
+   "Check the toilets you know about.",
+   "Add what is missing or fix what is wrong."
+  ],
+  "time": null,
+  "needs": null,
+  "note": "This one covers the UK, not the low and middle income countries counted on our map.",
+  "live": null,
+  "source": "https://www.toiletmap.org.uk/about",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "chad-mapping",
+  "action": "Trace homes so doctors can reach hungry children",
+  "name": "Buildings in Wadi Fira, Chad",
+  "org": "Missing Maps and Doctors Without Borders",
+  "url": "https://tasks.hotosm.org/projects/71220",
+  "problems": [
+   "hunger"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "Medical teams use the map to plan for the months when hunger and malaria hit children hardest.",
+  "steps": [
+   "Make a free OpenStreetMap account.",
+   "Open the project and pick a square.",
+   "Trace the buildings you see in the satellite photo, then submit."
+  ],
+  "time": null,
+  "needs": "A computer with a mouse helps",
+  "note": "Marked easy by the project.",
+  "live": {
+   "hot": 71220
+  },
+  "source": "https://tasks.hotosm.org/projects/71220",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "madagascar-roads",
+  "action": "Trace roads so medical teams can get through",
+  "name": "Roads in Fagnimbogna, Madagascar",
+  "org": "Missing Maps and Doctors Without Borders",
+  "url": "https://tasks.hotosm.org/projects/70923",
+  "problems": [
+   "hunger",
+   "climate"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "Extreme weather has damaged farming here. Teams caring for children with malnutrition need to know which roads exist.",
+  "steps": [
+   "Make a free OpenStreetMap account.",
+   "Read the short instructions on the project page.",
+   "Pick a square and trace its roads."
+  ],
+  "time": null,
+  "needs": "A computer with a mouse helps",
+  "note": "Marked moderate. Try an easy one first if you are new.",
+  "live": {
+   "hot": 70923
+  },
+  "source": "https://tasks.hotosm.org/projects/70923",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "freerice",
+  "action": "Answer quiz questions to raise money for food",
+  "name": "Freerice",
+  "org": "UN World Food Programme",
+  "url": "https://freerice.com/",
+  "problems": [
+   "hunger"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "Sponsors pay for each right answer: the value of 10 grains of rice. The money goes to the World Food Programme.",
+  "steps": [
+   "Open Freerice and press Play the game.",
+   "Pick a subject you want to learn.",
+   "Keep answering."
+  ],
+  "time": null,
+  "needs": null,
+  "note": null,
+  "live": null,
+  "source": "https://www.wfpusa.org/freerice/",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "africa-rainfall",
+  "action": "Lend your computer to rain forecasts for farmers",
+  "name": "Africa Rainfall Project",
+  "org": "World Community Grid",
+  "url": "https://www.worldcommunitygrid.org/research/arp1/overview.s",
+  "problems": [
+   "hunger",
+   "climate"
+  ],
+  "how": "home",
+  "where": "Worldwide",
+  "helps": "Most farming in sub-Saharan Africa depends on rain. Your computer runs small pieces of a storm simulation while you are not using it.",
+  "steps": [
+   "Join World Community Grid.",
+   "Install its free program.",
+   "Choose the Africa Rainfall Project and leave it running."
+  ],
+  "time": null,
+  "needs": "A computer you can install software on",
+  "note": null,
+  "live": null,
+  "source": "https://www.worldcommunitygrid.org/research/arp1/overview.s",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "mapyourgrid",
+  "action": "Trace one power line on the world map",
+  "name": "MapYourGrid",
+  "org": "Open Energy Transition",
+  "url": "https://mapyourgrid.org/starter-kit/",
+  "problems": [
+   "electricity"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "Planners cannot extend a grid nobody has mapped. Your line becomes open data that anyone can use.",
+  "steps": [
+   "Open the starter kit and choose the iD version, which needs no install.",
+   "Pick a Good First Line.",
+   "Trace it from tower to tower and save."
+  ],
+  "time": null,
+  "needs": "A computer",
+  "note": null,
+  "live": null,
+  "source": "https://mapyourgrid.org/starter-kit/",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "mapswipe",
+  "action": "Swipe through satellite photos to find villages",
+  "name": "MapSwipe",
+  "org": "Missing Maps partners",
+  "url": "https://mapswipe.org/en/",
+  "problems": [
+   "vaccines",
+   "poverty"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "Your swipes show mappers where to look. MapSwipe has been used to plan a vaccination campaign in South Sudan.",
+  "steps": [
+   "Open MapSwipe on the web or get the app.",
+   "Do the short tutorial.",
+   "Swipe through your first set of photos."
+  ],
+  "time": null,
+  "needs": null,
+  "note": null,
+  "live": null,
+  "source": "https://mapswipe.org/en/data/",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "noma-nigeria",
+  "action": "Map villages cut off from care",
+  "name": "Buildings in Sabon Birni, Nigeria",
+  "org": "Missing Maps and Doctors Without Borders",
+  "url": "https://tasks.hotosm.org/projects/11612",
+  "problems": [
+   "poverty"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "Noma is a disease that strikes people living in poverty and can kill within weeks if it is not treated. The map helps teams find villages that are far from care.",
+  "steps": [
+   "Make a free OpenStreetMap account.",
+   "Open the project and pick a square.",
+   "Trace the buildings and submit."
+  ],
+  "time": null,
+  "needs": "A computer with a mouse helps",
+  "note": "Marked moderate.",
+  "live": {
+   "hot": 11612
+  },
+  "source": "https://tasks.hotosm.org/projects/11612",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "kano-nigeria",
+  "action": "Trace buildings so aid can be planned",
+  "name": "Buildings in Kano, Nigeria",
+  "org": "Humanitarian OpenStreetMap Team",
+  "url": "https://tasks.hotosm.org/projects/57856",
+  "problems": [
+   "poverty"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "Aid teams start with a base map of where people live. This area is still mostly blank.",
+  "steps": [
+   "Make a free OpenStreetMap account.",
+   "Pick a square.",
+   "Trace each building you can see and submit."
+  ],
+  "time": null,
+  "needs": "A computer with a mouse helps",
+  "note": "Marked easy by the project.",
+  "live": {
+   "hot": 57856
+  },
+  "source": "https://tasks.hotosm.org/projects/57856",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "results",
+  "action": "Ask lawmakers to fund the fight",
+  "name": "RESULTS",
+  "org": "RESULTS",
+  "url": "https://results.org/volunteer/",
+  "problems": [
+   "hiv",
+   "tb",
+   "vaccines",
+   "poverty"
+  ],
+  "how": "team",
+  "where": "United States",
+  "helps": "Volunteers speak with members of Congress about the Global Fund to Fight AIDS, TB and Malaria, the vaccine alliance Gavi, and poverty in the US and abroad.",
+  "steps": [
+   "Register for the one-hour online orientation.",
+   "Pick the issue you care about.",
+   "Write or call with the group's help."
+  ],
+  "time": "One-hour orientation to start",
+  "needs": null,
+  "note": "This is a group that takes positions on laws. Read its views and decide if you agree.",
+  "live": null,
+  "source": "https://results.org/issues/",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "twb",
+  "action": "Translate health information",
+  "name": "Translators without Borders",
+  "org": "CLEAR Global",
+  "url": "https://translatorswithoutborders.org/meet-the-twb-community/",
+  "problems": [
+   "hiv",
+   "tb",
+   "vaccines"
+  ],
+  "how": "home",
+  "where": "Online",
+  "helps": "Health advice only works in a language people speak. Volunteers translate, check, subtitle and record it for aid groups.",
+  "steps": [
+   "Apply to join the community.",
+   "List the languages you know well.",
+   "Pick a task from the platform."
+  ],
+  "time": null,
+  "needs": "Two languages you know well",
+  "note": "Health is one of several topics. You may not get an HIV or TB task.",
+  "live": null,
+  "source": "https://translatorswithoutborders.org/meet-the-twb-community/",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "eterna",
+  "action": "Solve puzzles that shape new medicines",
+  "name": "Eterna",
+  "org": "Eterna",
+  "url": "https://eternagame.org/",
+  "problems": [
+   "vaccines"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "Players design RNA, and scientists test designs in a real lab. During the pandemic, players helped design a more stable COVID-19 vaccine.",
+  "steps": [
+   "Press Play now.",
+   "Work through the first puzzles to learn the rules.",
+   "Move up to lab challenges."
+  ],
+  "time": null,
+  "needs": null,
+  "note": "The lab challenge changes. The current one may not be about vaccines.",
+  "live": null,
+  "source": "https://eternagame.org/",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "storyweaver",
+  "action": "Translate a children's book",
+  "name": "StoryWeaver",
+  "org": "Pratham Books",
+  "url": "https://storyweaver.org.in/en/translate",
+  "problems": [
+   "school"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "Children learn to read best in a language they speak at home. Your version is free for anyone to read or print.",
+  "steps": [
+   "Pick the languages you will translate from and to.",
+   "Choose a Level 1 book.",
+   "Translate it page by page and publish."
+  ],
+  "time": "Often under 20 minutes for a Level 1 book",
+  "needs": "Two languages you know well",
+  "note": null,
+  "live": null,
+  "source": "https://storyweaver.org.in/v0/blog_posts/438",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "oppia",
+  "action": "Help build free lessons",
+  "name": "Oppia",
+  "org": "Oppia Foundation",
+  "url": "https://www.oppia.org/volunteer",
+  "problems": [
+   "school"
+  ],
+  "how": "team",
+  "where": "Online",
+  "helps": "Oppia makes free lessons for students who have few other ways to learn. It needs people for outreach, software, and art and design.",
+  "steps": [
+   "Read the volunteer openings.",
+   "Choose the team that fits you.",
+   "Apply."
+  ],
+  "time": "At least 5 hours a week",
+  "needs": null,
+  "note": "This is a real commitment, with team meetings.",
+  "live": null,
+  "source": "https://www.oppia.org/volunteer",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "mlab",
+  "action": "Test your internet speed for public data",
+  "name": "M-Lab Speed Test",
+  "org": "Measurement Lab",
+  "url": "https://speed.measurementlab.net/",
+  "problems": [
+   "offline"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "Your result joins the largest open collection of internet speed data. Researchers use it to show where connections are poor.",
+  "steps": [
+   "Read the data policy.",
+   "Press Begin.",
+   "Run it again from another place, like a library."
+  ],
+  "time": null,
+  "needs": null,
+  "note": "Your IP address is published with the result.",
+  "live": null,
+  "source": "https://speed.measurementlab.net/",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "ooni",
+  "action": "Check which websites are blocked where you live",
+  "name": "OONI Probe",
+  "org": "OONI",
+  "url": "https://ooni.org/install/",
+  "problems": [
+   "offline"
+  ],
+  "how": "home",
+  "where": "Worldwide",
+  "helps": "Some people are offline because sites are blocked, not because there is no signal. Tests build a public record of that.",
+  "steps": [
+   "Read the risks page before you start.",
+   "Install OONI Probe on a phone or computer.",
+   "Run a test."
+  ],
+  "time": null,
+  "needs": "A phone or computer you can install on",
+  "note": "In some countries this can be risky. Results are public. Read the risks first.",
+  "live": null,
+  "source": "https://ooni.org/install/",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "weather-africa",
+  "action": "Rescue old weather records from across Africa",
+  "name": "Weather Archive Africa",
+  "org": "Zooniverse",
+  "url": "https://www.zooniverse.org/projects/healion90/weather-archive-africa",
+  "problems": [
+   "climate"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "Africa has far fewer weather records online than Europe or North America. Years of readings sit on paper, and typing them in helps climate science.",
+  "steps": [
+   "Open the project and choose a task.",
+   "Read the short tutorial.",
+   "Copy what you see on the scanned form."
+  ],
+  "time": null,
+  "needs": null,
+  "note": null,
+  "live": {
+   "zooniverse": "healion90/weather-archive-africa"
+  },
+  "source": "https://www.zooniverse.org/projects/healion90/weather-archive-africa",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "redata",
+  "action": "Type in weather readings from the 1800s",
+  "name": "ReData",
+  "org": "Zooniverse, Meteonetwork",
+  "url": "https://www.zooniverse.org/projects/meteonetwork/redata",
+  "problems": [
+   "climate"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "These Italian records from 1879 to 1940 could be lost. Once typed in, they show how the climate has changed.",
+  "steps": [
+   "Pick a city and year.",
+   "Read the short tutorial.",
+   "Copy the numbers from the page."
+  ],
+  "time": null,
+  "needs": null,
+  "note": null,
+  "live": {
+   "zooniverse": "meteonetwork/redata"
+  },
+  "source": "https://www.zooniverse.org/projects/meteonetwork/redata",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "plankton",
+  "action": "Name the tiny animals that feed the ocean",
+  "name": "Plankton Portal",
+  "org": "Zooniverse",
+  "url": "https://www.zooniverse.org/projects/kelseyswieca/plankton-portal",
+  "problems": [
+   "ocean"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "Plankton feed much of the sea and move carbon from the air into deep water. Knowing where they live shows how healthy an ocean is.",
+  "steps": [
+   "Open the project and press the task button.",
+   "Mark each animal in the photo.",
+   "Match it to the guide."
+  ],
+  "time": null,
+  "needs": null,
+  "note": null,
+  "live": {
+   "zooniverse": "kelseyswieca/plankton-portal"
+  },
+  "source": "https://www.zooniverse.org/projects/kelseyswieca/plankton-portal",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "oceaneyes",
+  "action": "Count fish from cameras on the seafloor",
+  "name": "OceanEYEs",
+  "org": "Zooniverse, NOAA",
+  "url": "https://www.zooniverse.org/projects/benjamin-dot-richards/oceaneyes",
+  "problems": [
+   "ocean"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "The counts improve the data used to manage a fishery in Hawaii, so fewer fish are taken than the sea can replace.",
+  "steps": [
+   "Open the project.",
+   "Look at the seafloor photo.",
+   "Mark each fish you can see."
+  ],
+  "time": null,
+  "needs": null,
+  "note": null,
+  "live": {
+   "zooniverse": "benjamin-dot-richards/oceaneyes"
+  },
+  "source": "https://www.zooniverse.org/projects/benjamin-dot-richards/oceaneyes",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "beluga",
+  "action": "Spot young and old beluga whales",
+  "name": "Beluga Bits",
+  "org": "Zooniverse, Assiniboine Park Zoo",
+  "url": "https://www.zooniverse.org/projects/stephenresearch/beluga-bits",
+  "problems": [
+   "ocean",
+   "wildlife"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "Photos from underwater cameras in Manitoba show which whales travel together.",
+  "steps": [
+   "Choose a task.",
+   "Look at the whale in the photo.",
+   "Answer a few questions about it."
+  ],
+  "time": null,
+  "needs": null,
+  "note": null,
+  "live": {
+   "zooniverse": "stephenresearch/beluga-bits"
+  },
+  "source": "https://www.zooniverse.org/projects/stephenresearch/beluga-bits",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "chimp-and-see",
+  "action": "Watch hidden cameras in African forests",
+  "name": "Chimp&See",
+  "org": "Zooniverse, Max Planck Institute",
+  "url": "https://www.zooniverse.org/projects/sassydumbledore/chimp-and-see",
+  "problems": [
+   "wildlife"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "Your notes tell scientists where chimpanzees and other animals live and how their groups differ.",
+  "steps": [
+   "Choose a task.",
+   "Watch a short video.",
+   "Say which animals you saw."
+  ],
+  "time": null,
+  "needs": null,
+  "note": null,
+  "live": {
+   "zooniverse": "sassydumbledore/chimp-and-see"
+  },
+  "source": "https://www.zooniverse.org/projects/sassydumbledore/chimp-and-see",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "penguin-watch",
+  "action": "Count penguins, chicks and eggs",
+  "name": "Penguin Watch",
+  "org": "Zooniverse",
+  "url": "https://www.zooniverse.org/projects/penguintom79/penguin-watch",
+  "problems": [
+   "wildlife",
+   "climate"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "Some penguin colonies are shrinking. Counts from over 100 sites help find out why.",
+  "steps": [
+   "Choose a set of photos.",
+   "Click on each adult, chick and egg.",
+   "Move to the next photo."
+  ],
+  "time": null,
+  "needs": null,
+  "note": null,
+  "live": {
+   "zooniverse": "penguintom79/penguin-watch"
+  },
+  "source": "https://www.zooniverse.org/projects/penguintom79/penguin-watch",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "wildlife-recovery",
+  "action": "Find animals returning after wildfire",
+  "name": "Wildlife Recovery Count",
+  "org": "Zooniverse",
+  "url": "https://www.zooniverse.org/projects/drkellie/wildlife-recovery-count",
+  "problems": [
+   "wildlife",
+   "climate"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "Fires in 2019 and 2020 burned huge areas near Sydney. Camera photos show which small animals are coming back.",
+  "steps": [
+   "Choose an area that is not finished.",
+   "Look at the photo.",
+   "Name the animal, or say it is empty."
+  ],
+  "time": null,
+  "needs": null,
+  "note": null,
+  "live": {
+   "zooniverse": "drkellie/wildlife-recovery-count"
+  },
+  "source": "https://www.zooniverse.org/projects/drkellie/wildlife-recovery-count",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "ghana-trees",
+  "action": "Track fruit and leaves in a Ghana forest",
+  "name": "GhanaPhenoPulse",
+  "org": "Zooniverse",
+  "url": "https://www.zooniverse.org/projects/bofosubamfo/ghanaphenopulse",
+  "problems": [
+   "wildlife",
+   "climate"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "When trees leaf and fruit matters to the animals, and sometimes the people, who eat from them.",
+  "steps": [
+   "Choose leaves or fruit.",
+   "Look at the treetop photo.",
+   "Mark what you see."
+  ],
+  "time": null,
+  "needs": null,
+  "note": null,
+  "live": {
+   "zooniverse": "bofosubamfo/ghanaphenopulse"
+  },
+  "source": "https://www.zooniverse.org/projects/bofosubamfo/ghanaphenopulse",
+  "checked": "2026-12-24"
+ },
+ {
+  "id": "minor-planet",
+  "action": "Look for new asteroids",
+  "name": "The Daily Minor Planet",
+  "org": "Zooniverse, Catalina Sky Survey",
+  "url": "https://www.zooniverse.org/projects/fulsdavid/the-daily-minor-planet",
+  "problems": [
+   "space"
+  ],
+  "how": "browser",
+  "where": "Online",
+  "helps": "Every clear night brings more possible asteroids than the team can check. You decide which ones are real.",
+  "steps": [
+   "Open tonight's images.",
+   "Watch the dot move between frames.",
+   "Say if it looks real."
+  ],
+  "time": null,
+  "needs": null,
+  "note": null,
+  "live": {
+   "zooniverse": "fulsdavid/the-daily-minor-planet"
+  },
+  "source": "https://www.zooniverse.org/projects/fulsdavid/the-daily-minor-planet",
+  "checked": "2026-12-24"
+ }
+]

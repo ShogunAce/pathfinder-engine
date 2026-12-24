@@ -772,3 +772,8 @@ input::placeholder {
   .ways-in { columns: 1; } .who img { height: 70vw; } .who-copy { padding: 3rem var(--gut); }
 }
 @media (max-width: 560px) { .parts > div { grid-template-columns: 1fr; } }
+
+.index-change em { display: block; font-style: normal; color: var(--foam); }
+#projects { scroll-margin-top: 1rem; padding-top: clamp(5rem, 8vw, 8rem); }
+.brief-projects h2, .load-projects h2 { font-family: var(--font-display); font-weight: 450; font-size: 1.5rem; letter-spacing: -0.02em; margin: 0 0 0.4rem; }
+.brief-projects > p, .load-projects > p { color: var(--mute); margin: 0 0 1.2rem; }

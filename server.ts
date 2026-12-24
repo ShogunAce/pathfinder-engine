@@ -4,6 +4,7 @@ import fs from "fs";
 import dotenv from "dotenv";
 import compression from "compression";
 import { envNumber, limit } from "./server-limits.ts";
+import { projectStatus } from "./server-projects.ts";
 import { GoogleGenAI, Type } from "@google/genai";
 import { createServer as createViteServer } from "vite";
 import { PLATFORMS, buildGoogleSearchFallbackUrl } from "./src/data/platforms.ts";
@@ -227,6 +228,11 @@ async function startServer() {
   });
 
   // Generate brief endpoint
+  // How far along the outside projects are. One answer is shared by every visitor for six hours.
+  app.get("/api/projects/status", async (_req, res) => {
+    res.set("Cache-Control", "public, max-age=1800").json(await projectStatus());
+  });
+
   app.post("/api/generate-brief", briefLimit, async (req, res) => {
     try {
       const { problem } = req.body;

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import type { User } from "firebase/auth";
+import { ProjectFinder } from "../../explore/src/projects/Projects";
 import { BriefParts, ProblemIndex, WaysIn, WhoFor } from "./LandingSections.tsx";
 import { EarthGlobe } from "./EarthGlobe.tsx";
 import { Story } from "../../explore/src/scene/Story";
@@ -77,6 +78,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           {/* Desktop Nav Links */}
           <nav className="hidden md:flex items-center gap-5 text-xs sm:text-sm text-[var(--mute)]">
+            <button onClick={() => scrollToSection("projects")} className="hover:text-[var(--ink)] transition-colors">
+              Projects
+            </button>
             <a href="/explore/" className="hover:text-[var(--ink)] transition-colors">
               Explore problems
             </a>
@@ -86,17 +90,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             >
               What it does
             </button>
-            <button
-              onClick={() => scrollToSection("who")}
+            <button onClick={() => scrollToSection("pathways")}
               className="hover:text-[var(--ink)] transition-colors"
             >
-              Who it is for
-            </button>
-            <button
-              onClick={() => scrollToSection("pathways")}
-              className="hover:text-[var(--ink)] transition-colors"
-            >
-              Pathways
+              Where to go
             </button>
           </nav>
 
@@ -180,7 +177,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* Mobile Drawer Sheet */}
       {menuOpen && (
         <div className="fixed inset-0 z-40 bg-[var(--void)]/95 backdrop-blur-2xl flex flex-col justify-center items-center gap-6 p-8 md:hidden">
-          <a href="/explore/" className="text-2xl font-display font-medium text-zinc-200">
+          <button onClick={() => scrollToSection("projects")} className="text-2xl font-display font-medium text-zinc-200">
+              Projects
+            </button>
+            <a href="/explore/" className="text-2xl font-display font-medium text-zinc-200">
             Explore problems
           </a>
           <button
@@ -189,18 +189,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           >
             What it does
           </button>
-          <button
-            onClick={() => scrollToSection("who")}
+          <button onClick={() => scrollToSection("pathways")}
             className="text-2xl font-display font-medium text-zinc-200"
           >
-            Who it is for
-          </button>
-          <button
-            onClick={() => scrollToSection("pathways")}
-            className="text-2xl font-display font-medium text-zinc-200"
-          >
-            Pathways
-          </button>
+              Where to go
+            </button>
           <button
             onClick={() => {
               setMenuOpen(false);
@@ -231,32 +224,33 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <span className="serif grad">your first real move</span>.
               </h1>
               <p className="lede text-base sm:text-lg leading-relaxed lg:!max-w-[25rem] xl:!max-w-[29rem]">
-                Bring your own problem, or find one on the map. Pathfinder Engine returns a
-                clear brief and real, matched ways to get involved this week.
+                Join a real project in the next few minutes, or bring your own problem and get a
+                clear brief with a first step.
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <button id="btn-hero-get-started" onClick={onGetStarted} className="btn btn-primary btn-lg">
-                  <span>Get Started</span>
-                  <span className="pip">
-                    <svg viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9" /></svg>
-                  </span>
+                <button id="btn-hero-projects" onClick={() => scrollToSection("projects")} className="btn btn-primary btn-lg">
+                  <span>Find a project to join</span>
+                  <span className="pip"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" /></svg></span>
                 </button>
-                <a id="btn-hero-explore" href="/explore/" className="btn btn-ghost btn-hero-ghost">Explore the map</a>
+                <button id="btn-hero-get-started" onClick={onGetStarted} className="btn btn-ghost btn-hero-ghost">I have my own problem</button>
               </div>
             </div>
           }
           end={
             <div className="flex flex-wrap items-center gap-3 pt-7">
-              <a href="/explore/" className="btn btn-primary btn-lg">
-                <span>Explore the map</span>
-                <span className="pip">
-                  <svg viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9" /></svg>
-                </span>
-              </a>
-              <button onClick={onGetStarted} className="btn btn-ghost btn-hero-ghost">I have my own problem</button>
+              <button onClick={() => scrollToSection("projects")} className="btn btn-primary btn-lg"><span>Find a project to join</span><span className="pip"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" /></svg></span></button>
+              <a id="btn-story-explore" href="/explore/" className="btn btn-ghost btn-hero-ghost">Explore the map</a>
             </div>
           }
         />
+
+        <section id="projects" className="wrap band">
+          <div className="band-head">
+            <h2>Join something real today</h2>
+            <p>Other groups run these projects, and they need people. Finish the sentence, pick a card and start.</p>
+          </div>
+          <ProjectFinder />
+        </section>
 
         <ProblemIndex />
         <BriefParts onGetStarted={onGetStarted} />
@@ -268,10 +262,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <h2>The problem you keep thinking about is a good place to start.</h2>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button id="btn-bottom-get-started" onClick={onGetStarted} className="btn btn-primary btn-lg">
-              <span>Get Started</span>
+              <span>Write my problem</span>
               <span className="pip"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9" /></svg></span>
             </button>
-            <a href="/explore/" className="btn btn-ghost btn-hero-ghost">Explore the map</a>
+            <button onClick={() => scrollToSection("projects")} className="btn btn-ghost btn-hero-ghost">Find a project</button>
           </div>
         </section>
 
@@ -291,18 +285,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               >
                 What it does
               </button>
-              <button
-                onClick={() => scrollToSection("who")}
+              <button onClick={() => scrollToSection("pathways")}
                 className="hover:text-[var(--ink)] transition-colors"
               >
-                Who it is for
-              </button>
-              <button
-                onClick={() => scrollToSection("pathways")}
-                className="hover:text-[var(--ink)] transition-colors"
-              >
-                Pathways
-              </button>
+              Where to go
+            </button>
               <button
                 onClick={onGetStarted}
                 className="hover:text-[var(--ink)] transition-colors font-medium text-[var(--foam)]"

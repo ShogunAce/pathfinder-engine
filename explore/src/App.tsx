@@ -7,6 +7,7 @@ import { ComparePage } from "./pages/ComparePage";
 import { MissionsPage } from "./pages/MissionsPage";
 import { PickPage } from "./pages/PickPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
+import { ProjectsPage } from "./pages/ProjectsPage";
 import { ProblemPage } from "./pages/ProblemPage";
 import { SourcesPage } from "./pages/SourcesPage";
 import { ReviewPage, WallPage } from "./pages/WallPage";
@@ -21,7 +22,7 @@ const KNOWN = [...PAGES.map(([k]) => k as string), "pick", "privacy", "review"];
 const fromHash = () => { const h = location.hash.slice(1); return KNOWN.includes(h) || isProblem(h) ? h : h ? "lost" : "map"; };
 const isCapture = () => new URLSearchParams(location.search).get("capture") === "1" || location.hash === "#capture";
 const go = (h: string) => { location.hash = h; };
-const TITLES: Record<string, string> = { map: "Map", chart: "Numbers", compare: "Compare", missions: "Missions", wall: "Wall", sources: "Sources", pick: "Pick one", privacy: "Privacy", review: "Review", lost: "Page not found" };
+const TITLES: Record<string, string> = { map: "Map", projects: "Take action", chart: "Numbers", compare: "Compare", missions: "Missions", wall: "Wall", sources: "Sources", pick: "Pick one", privacy: "Privacy", review: "Review", lost: "Page not found" };
 
 export function hasWebGL(): boolean {
   try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") ?? c.getContext("webgl")); } catch { return false; }
@@ -69,6 +70,7 @@ export function App() {
       <Nav here={page} />
       {page === "map" && (webgl ? <Guard fallback={flat}><Suspense fallback={<Loader />}><MapPage data={data} onPick={choose} onCompare={addCompare} /></Suspense></Guard> : flat)}
       {problem && <ProblemPage key={problem.id} p={problem} data={data} onPick={() => choose(problem.id)} onCompare={() => addCompare(problem.id)} />}
+      {page === "projects" && <ProjectsPage />}
       {page === "chart" && <ChartPage data={data} onOpen={openProblem} />}
       {page === "compare" && <ComparePage data={data} ids={compare} setIds={setCompare} onOpen={openProblem} />}
       {page === "missions" && <MissionsPage data={data} />}

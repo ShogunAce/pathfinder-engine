@@ -23,7 +23,7 @@ export function Nav({ here }: { here: string }) {
         <a className="pick" href={isProblem(here) ? moveLink(here) : "/app"}><span className="wide-only">Find my first move</span><span className="phone-only">First move</span></a>
         <button className={`burger ${open ? "x" : ""}`} aria-expanded={open} aria-controls="menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}><i /><i /></button>
       </header>
-      <nav id="menu" className={`sheet ${open ? "on" : ""}`} aria-label="Main" inert={!open}>{links}<a href="#pick" style={{ "--i": 6 } as React.CSSProperties} onClick={() => setOpen(false)}>Post a pick</a></nav>
+      <nav id="menu" className={`sheet ${open ? "on" : ""}`} aria-label="Main" inert={!open}>{links}<a href="#pick" style={{ "--i": 7 } as React.CSSProperties} onClick={() => setOpen(false)}>Post a pick</a></nav>
     </>
   );
 }

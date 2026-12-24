@@ -17,6 +17,8 @@ import {
   MessageSquare,
 } from "lucide-react";
 import type { BriefResponse } from "../types.ts";
+import { causeOf } from "../../explore/src/lib/projects";
+import { ProjectsFor } from "../../explore/src/projects/Projects";
 import { SolutionAssistantPanel } from "./SolutionAssistantPanel.tsx";
 
 interface BriefViewProps {
@@ -34,6 +36,7 @@ export const BriefView: React.FC<BriefViewProps> = ({
   onRefine,
   briefId,
 }) => {
+  const causeId = causeOf(originalProblem);
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
   const [copiedSection, setCopiedSection] = useState<string | null>(null);
   const [copiedKeywords, setCopiedKeywords] = useState<number | null>(null);
@@ -170,12 +173,10 @@ ${brief.pathways
           <div className="flex items-center gap-2">
             <span className="eyebrow py-0.5 px-2.5 text-[10px]">
               <span className="dot" />
-              <span>Generated Brief</span>
+              <span>Your brief</span>
             </span>
-            <span className="text-xs text-[var(--faint)]">&bull;</span>
-            <span className="font-mono text-xs text-[var(--mute)]">Verified Pathways Loaded</span>
           </div>
-          <p className="text-sm sm:text-base text-[var(--ink)] line-clamp-1 italic max-w-xl font-light">
+          <p className="text-sm sm:text-base text-[var(--ink)] line-clamp-2 max-w-xl font-light">
             &ldquo;{originalProblem}&rdquo;
           </p>
         </div>
@@ -187,7 +188,7 @@ ${brief.pathways
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[var(--void)] bg-[var(--foam)] hover:bg-[#b0ecd0] transition shadow-md"
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Start Solving with AI</span>
+            <span>Plan it with AI</span>
           </button>
 
           {briefId && (
@@ -199,7 +200,7 @@ ${brief.pathways
               {copiedSection === "share" ? (
                 <>
                   <Check className="w-3.5 h-3.5 text-[var(--foam)]" />
-                  <span>Link Copied!</span>
+                  <span>Link copied</span>
                 </>
               ) : (
                 <>
@@ -218,12 +219,12 @@ ${brief.pathways
             {copiedSection === "full-brief" ? (
               <>
                 <Check className="w-3.5 h-3.5 text-[var(--foam)]" />
-                <span>Copied Brief</span>
+                <span>Copied</span>
               </>
             ) : (
               <>
                 <Copy className="w-3.5 h-3.5 text-zinc-400" />
-                <span>Copy Brief</span>
+                <span>Copy brief</span>
               </>
             )}
           </button>
@@ -234,154 +235,48 @@ ${brief.pathways
             className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-zinc-200 bg-white/5 border border-[var(--hair)] hover:bg-white/10 transition shadow-xs"
           >
             <RotateCcw className="w-3.5 h-3.5 text-zinc-400" />
-            <span>Edit Input</span>
+            <span>Edit my problem</span>
           </button>
         </div>
       </div>
 
       {/* Grid of the 6 Cards */}
       <div className="space-y-8">
-        {/* CARD 1: The Problem, Reframed */}
-        <section id="card-1-problem-reframed" className="bezel">
-          <div className="core p-6 sm:p-8 space-y-6">
-            <div className="flex items-start justify-between gap-4">
+        {/* CARD 5: Your First Move */}
+        <section id="card-5-first-move" className="bezel">
+          <div className="core p-6 sm:p-8 space-y-6 bg-gradient-to-br from-[#123048] to-[#08121C]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[var(--hair)] border border-[var(--hair-strong)] flex items-center justify-center text-[var(--foam)]">
-                  <Target className="w-4 h-4" />
+                <div className="w-9 h-9 rounded-full bg-[var(--foam)]/20 border border-[var(--foam)]/40 flex items-center justify-center text-[var(--foam)]">
+                  <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="font-mono text-xs text-[var(--sky)] uppercase tracking-wider block">
-                    Card 01
-                  </span>
-                  <h2 className="text-xl sm:text-2xl font-display font-medium text-[var(--ink)] tracking-tight">
-                    The Problem, Reframed
+                  <h2 className="text-xl sm:text-2xl font-display font-medium text-white tracking-tight">
+                    Your first move
                   </h2>
                 </div>
               </div>
-              <button
-                id="btn-copy-card-1"
-                onClick={() => handleCopyText(brief.problem_reframed.summary, "card-1")}
-                className="text-zinc-400 hover:text-zinc-200 p-1.5 rounded-full hover:bg-white/5 transition"
-                title="Copy reframed summary"
+
+              {/* Time Estimate Badge */}
+              <div
+                id="badge-first-move-time"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--foam)]/15 text-[var(--foam)] border border-[var(--foam)]/30 text-xs font-mono uppercase self-start sm:self-auto"
               >
-                {copiedSection === "card-1" ? (
-                  <Check className="w-4 h-4 text-[var(--foam)]" />
-                ) : (
-                  <Copy className="w-4 h-4" />
-                )}
-              </button>
-            </div>
-
-            <p className="text-base sm:text-lg text-[var(--ink)] leading-relaxed font-light">
-              {brief.problem_reframed.summary}
-            </p>
-
-            <div className="border-t border-[var(--hair)] pt-5">
-              <h3 className="font-mono text-xs text-[var(--mute)] uppercase tracking-wider mb-4">
-                Deconstructed Sub-Problems:
-              </h3>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {brief.problem_reframed.sub_problems.map((sub, i) => (
-                  <li
-                    key={i}
-                    id={`sub-problem-item-${i}`}
-                    className="flex items-start gap-3 text-sm text-zinc-300 bg-white/[0.03] rounded-xl p-3.5 border border-[var(--hair)]"
-                  >
-                    <span className="w-5 h-5 rounded-full bg-[var(--foam)]/20 text-[var(--foam)] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 border border-[var(--foam)]/30">
-                      {i + 1}
-                    </span>
-                    <span className="leading-snug">{sub}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* CARD 2: The Landscape */}
-        <section id="card-2-landscape" className="bezel">
-          <div className="core p-6 sm:p-8 space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-[var(--hair)] border border-[var(--hair-strong)] flex items-center justify-center text-[var(--sky)]">
-                <Users className="w-4 h-4" />
-              </div>
-              <div>
-                <span className="font-mono text-xs text-[var(--sky)] uppercase tracking-wider block">
-                  Card 02
-                </span>
-                <h2 className="text-xl sm:text-2xl font-display font-medium text-[var(--ink)] tracking-tight">
-                  The Landscape
-                </h2>
+                <Clock className="w-3.5 h-3.5 text-[var(--foam)]" />
+                <span>{brief.first_move.time_estimate}</span>
               </div>
             </div>
 
-            <p className="text-base text-[var(--ink)] leading-relaxed font-light">
-              {brief.landscape.summary}
-            </p>
-
-            <div className="border-t border-[var(--hair)] pt-5">
-              <h3 className="font-mono text-xs text-[var(--mute)] uppercase tracking-wider mb-4">
-                Who is already active on this:
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {brief.landscape.key_players.map((player, i) => (
-                  <div
-                    key={i}
-                    id={`key-player-card-${i}`}
-                    className="bg-white/[0.03] rounded-xl p-4 border border-[var(--hair)]"
-                  >
-                    <h4 className="font-semibold text-zinc-200 text-sm flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-[var(--sky)] shadow-[0_0_8px_var(--sky)]" />
-                      {player.name}
-                    </h4>
-                    <p className="text-xs sm:text-sm text-[var(--mute)] mt-2 leading-relaxed">
-                      {player.what_they_do}
-                    </p>
-                  </div>
-                ))}
+            <div className="space-y-4">
+              <div className="bg-white/[0.05] rounded-xl p-4 sm:p-5 border border-white/10">
+                <p className="text-base sm:text-lg font-medium text-white leading-snug">
+                  {brief.first_move.action}
+                </p>
               </div>
-            </div>
-          </div>
-        </section>
 
-        {/* CARD 3: The Real Gaps */}
-        <section id="card-3-real-gaps" className="bezel">
-          <div className="core p-6 sm:p-8 space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-[var(--hair)] border border-[var(--hair-strong)] flex items-center justify-center text-amber-400">
-                <Layers className="w-4 h-4" />
-              </div>
-              <div>
-                <span className="font-mono text-xs text-amber-400 uppercase tracking-wider block">
-                  Card 03
-                </span>
-                <h2 className="text-xl sm:text-2xl font-display font-medium text-[var(--ink)] tracking-tight">
-                  The Real Gaps
-                </h2>
-              </div>
-            </div>
-
-            <p className="text-base text-[var(--ink)] leading-relaxed font-light">
-              {brief.gaps.summary}
-            </p>
-
-            <div className="border-t border-[var(--hair)] pt-5">
-              <h3 className="font-mono text-xs text-[var(--mute)] uppercase tracking-wider mb-4">
-                Where a newcomer can actually matter:
-              </h3>
-              <div className="space-y-3">
-                {brief.gaps.openings.map((opening, i) => (
-                  <div
-                    key={i}
-                    id={`gap-opening-item-${i}`}
-                    className="flex items-start gap-3 p-3.5 rounded-xl bg-amber-500/[0.06] border border-amber-500/20 text-amber-200 text-sm"
-                  >
-                    <div className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
-                      &bull;
-                    </div>
-                    <span className="leading-snug">{opening}</span>
-                  </div>
-                ))}
+              <div className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-light">
+                <span className="font-semibold text-white">Why this first: </span>
+                {brief.first_move.why}
               </div>
             </div>
           </div>
@@ -396,22 +291,18 @@ ${brief.pathways
                   <Compass className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="font-mono text-xs text-[var(--foam)] uppercase tracking-wider block">
-                    Card 04 &bull; High Priority
-                  </span>
                   <h2 className="text-2xl sm:text-3xl font-display font-semibold text-[var(--ink)] tracking-tight">
-                    Your Pathways In
+                    Ways in
                   </h2>
                 </div>
               </div>
               <span className="text-xs font-mono tracking-wider uppercase text-[var(--foam)] bg-[var(--foam)]/10 px-3 py-1 rounded-full self-start sm:self-auto border border-[var(--foam)]/30">
-                {brief.pathways.length} Matched Openings
+                {brief.pathways.length} ways in
               </span>
             </div>
 
             <p className="text-sm sm:text-base text-[var(--mute)] font-light leading-relaxed">
-              These verified pathways link directly to live listings and repositories where your help is needed immediately.
-              Search keywords are included alongside each link for resilience.
+              AI found these by searching the web. Check that each one is still open. If a link is stale, search the site for the keywords beside it.
             </p>
 
             <div className="space-y-6 pt-2">
@@ -447,7 +338,7 @@ ${brief.pathways
                   <div className="bg-white/[0.04] rounded-xl p-3.5 border border-[var(--hair)] flex items-start gap-2.5 text-zinc-200">
                     <CheckCircle2 className="w-5 h-5 text-[var(--foam)] shrink-0 mt-0.5" />
                     <div className="text-xs sm:text-sm leading-relaxed">
-                      <span className="font-semibold text-white">Concrete First Step: </span>
+                      <span className="font-semibold text-white">First step: </span>
                       {pathway.first_step}
                     </div>
                   </div>
@@ -528,44 +419,147 @@ ${brief.pathways
           </div>
         </section>
 
-        {/* CARD 5: Your First Move */}
-        <section id="card-5-first-move" className="bezel">
-          <div className="core p-6 sm:p-8 space-y-6 bg-gradient-to-br from-[#123048] to-[#08121C]">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        {/* Checked projects: written by people, not by the AI */}
+        {causeId && (
+          <section className="brief-projects">
+            <h2>Projects we checked ourselves</h2>
+            <p>The AI did not write these. We opened each one before adding it.</p>
+            <ProjectsFor causeId={causeId} max={3} />
+          </section>
+        )}
+
+        {/* CARD 1: The problem, made clear */}
+        <section id="card-1-problem-reframed" className="bezel">
+          <div className="core p-6 sm:p-8 space-y-6">
+            <div className="flex items-start justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-[var(--foam)]/20 border border-[var(--foam)]/40 flex items-center justify-center text-[var(--foam)]">
-                  <Sparkles className="w-4 h-4" />
+                <div className="w-9 h-9 rounded-full bg-[var(--hair)] border border-[var(--hair-strong)] flex items-center justify-center text-[var(--foam)]">
+                  <Target className="w-4 h-4" />
                 </div>
                 <div>
-                  <span className="font-mono text-xs text-[var(--foam)] uppercase tracking-wider block">
-                    Card 05 &bull; Highest Leverage
-                  </span>
-                  <h2 className="text-xl sm:text-2xl font-display font-medium text-white tracking-tight">
-                    Your First Move
+                  <h2 className="text-xl sm:text-2xl font-display font-medium text-[var(--ink)] tracking-tight">
+                    The problem, made clear
                   </h2>
                 </div>
               </div>
-
-              {/* Time Estimate Badge */}
-              <div
-                id="badge-first-move-time"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--foam)]/15 text-[var(--foam)] border border-[var(--foam)]/30 text-xs font-mono uppercase self-start sm:self-auto"
+              <button
+                id="btn-copy-card-1"
+                onClick={() => handleCopyText(brief.problem_reframed.summary, "card-1")}
+                className="text-zinc-400 hover:text-zinc-200 p-1.5 rounded-full hover:bg-white/5 transition"
+                title="Copy reframed summary"
               >
-                <Clock className="w-3.5 h-3.5 text-[var(--foam)]" />
-                <span>{brief.first_move.time_estimate}</span>
+                {copiedSection === "card-1" ? (
+                  <Check className="w-4 h-4 text-[var(--foam)]" />
+                ) : (
+                  <Copy className="w-4 h-4" />
+                )}
+              </button>
+            </div>
+
+            <p className="text-base sm:text-lg text-[var(--ink)] leading-relaxed font-light">
+              {brief.problem_reframed.summary}
+            </p>
+
+            <div className="border-t border-[var(--hair)] pt-5">
+              <h3 className="font-mono text-xs text-[var(--mute)] uppercase tracking-wider mb-4">
+                The smaller problems inside it
+              </h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {brief.problem_reframed.sub_problems.map((sub, i) => (
+                  <li
+                    key={i}
+                    id={`sub-problem-item-${i}`}
+                    className="flex items-start gap-3 text-sm text-zinc-300 bg-white/[0.03] rounded-xl p-3.5 border border-[var(--hair)]"
+                  >
+                    <span className="w-5 h-5 rounded-full bg-[var(--foam)]/20 text-[var(--foam)] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 border border-[var(--foam)]/30">
+                      {i + 1}
+                    </span>
+                    <span className="leading-snug">{sub}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* CARD 2: The Landscape */}
+        <section id="card-2-landscape" className="bezel">
+          <div className="core p-6 sm:p-8 space-y-6">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-full bg-[var(--hair)] border border-[var(--hair-strong)] flex items-center justify-center text-[var(--sky)]">
+                <Users className="w-4 h-4" />
+              </div>
+              <div>
+                <h2 className="text-xl sm:text-2xl font-display font-medium text-[var(--ink)] tracking-tight">
+                  Who is already on it
+                </h2>
               </div>
             </div>
 
-            <div className="space-y-4">
-              <div className="bg-white/[0.05] rounded-xl p-4 sm:p-5 border border-white/10">
-                <p className="text-base sm:text-lg font-medium text-white leading-snug">
-                  {brief.first_move.action}
-                </p>
-              </div>
+            <p className="text-base text-[var(--ink)] leading-relaxed font-light">
+              {brief.landscape.summary}
+            </p>
 
-              <div className="text-xs sm:text-sm text-zinc-300 leading-relaxed font-light">
-                <span className="font-semibold text-white">Why this first: </span>
-                {brief.first_move.why}
+            <div className="border-t border-[var(--hair)] pt-5">
+              <h3 className="font-mono text-xs text-[var(--mute)] uppercase tracking-wider mb-4">
+                Groups the AI found
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {brief.landscape.key_players.map((player, i) => (
+                  <div
+                    key={i}
+                    id={`key-player-card-${i}`}
+                    className="bg-white/[0.03] rounded-xl p-4 border border-[var(--hair)]"
+                  >
+                    <h4 className="font-semibold text-zinc-200 text-sm flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-[var(--sky)] shadow-[0_0_8px_var(--sky)]" />
+                      {player.name}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-[var(--mute)] mt-2 leading-relaxed">
+                      {player.what_they_do}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CARD 3: The Real Gaps */}
+        <section id="card-3-real-gaps" className="bezel">
+          <div className="core p-6 sm:p-8 space-y-6">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-full bg-[var(--hair)] border border-[var(--hair-strong)] flex items-center justify-center text-amber-400">
+                <Layers className="w-4 h-4" />
+              </div>
+              <div>
+                <h2 className="text-xl sm:text-2xl font-display font-medium text-[var(--ink)] tracking-tight">
+                  Where a newcomer fits
+                </h2>
+              </div>
+            </div>
+
+            <p className="text-base text-[var(--ink)] leading-relaxed font-light">
+              {brief.gaps.summary}
+            </p>
+
+            <div className="border-t border-[var(--hair)] pt-5">
+              <h3 className="font-mono text-xs text-[var(--mute)] uppercase tracking-wider mb-4">
+                Openings
+              </h3>
+              <div className="space-y-3">
+                {brief.gaps.openings.map((opening, i) => (
+                  <div
+                    key={i}
+                    id={`gap-opening-item-${i}`}
+                    className="flex items-start gap-3 p-3.5 rounded-xl bg-amber-500/[0.06] border border-amber-500/20 text-amber-200 text-sm"
+                  >
+                    <div className="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                      &bull;
+                    </div>
+                    <span className="leading-snug">{opening}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -575,18 +569,13 @@ ${brief.pathways
         <section id="card-6-build-with-us" className="bezel">
           <div className="core p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="space-y-2 max-w-xl text-left">
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/5 border border-[var(--hair)] text-[var(--foam)] text-xs font-mono uppercase">
-                <span>Card 06</span>
-                <span>&bull;</span>
-                <span>Community Hub</span>
-              </div>
               <h2 className="text-2xl sm:text-3xl font-display font-medium tracking-tight text-white">
                 Build it with us.
               </h2>
               <p className="text-sm sm:text-base text-[var(--mute)] leading-relaxed font-light">
-                Don’t tackle complex problems in isolation. Join the{" "}
+                You do not have to do this alone. Join the{" "}
                 <strong className="text-white font-medium">Innovators of Tomorrow</strong>{" "}
-                community — a global network of makers, researchers, and newcomers building open solutions together.
+                community and work on it with other people.
               </p>
             </div>
 
@@ -618,7 +607,7 @@ ${brief.pathways
           className="btn btn-ghost text-sm"
         >
           <RotateCcw className="w-4 h-4 text-[var(--foam)]" />
-          <span>Analyze another problem or idea</span>
+          <span>Start with another problem</span>
         </button>
       </div>
 
@@ -627,7 +616,7 @@ ${brief.pathways
         <aside
           id="floating-assistant-widget"
           aria-label="AI Assistant Trigger"
-          className="fixed bottom-6 right-6 z-40"
+          className="fixed bottom-6 right-6 z-40 hidden lg:block"
         >
           <button
             id="btn-floating-open-assistant"

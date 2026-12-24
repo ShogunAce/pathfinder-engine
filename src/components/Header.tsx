@@ -43,7 +43,7 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="font-mono text-xs sm:text-sm tracking-wider uppercase font-semibold text-zinc-100 block">
                 Pathfinder Engine
               </span>
-              <span className="text-[10px] font-mono tracking-widest text-[var(--mute)] uppercase block -mt-0.5">
+              <span className="text-[10px] font-mono tracking-widest text-[var(--mute)] uppercase hidden sm:block -mt-0.5">
                 Problem Intelligence
               </span>
             </div>
@@ -55,12 +55,19 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Back to landing / overview */}
           <button
             id="btn-nav-overview"
+            aria-label="Home"
             onClick={onNavigateHome}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-[var(--mute)] hover:text-[var(--ink)] hover:bg-white/5 transition-colors border border-[var(--hair)]"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-[var(--mute)] hover:text-[var(--ink)] hover:bg-white/5 transition-colors border border-[var(--hair)]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Landing</span>
+            <span className="hidden sm:inline">Home</span>
           </button>
+          <a
+            href="/explore/#projects"
+            className="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium text-[var(--mute)] hover:text-[var(--ink)] hover:bg-white/5 transition-colors border border-[var(--hair)]"
+          >
+            Projects
+          </a>
           <a
             href="/explore/"
             className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium text-[var(--mute)] hover:text-[var(--ink)] hover:bg-white/5 transition-colors border border-[var(--hair)]"
@@ -160,7 +167,7 @@ export const Header: React.FC<HeaderProps> = ({
                   d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.36 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"
                 />
               </svg>
-              <span>Sign in</span>
+              <span className="whitespace-nowrap">Sign in</span>
             </button>
           )}
         </div>

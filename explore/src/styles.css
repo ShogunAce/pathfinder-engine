@@ -106,3 +106,9 @@ a.quiet { display: inline-flex; align-items: center; color: inherit; text-decora
 .numbers dd { font-family: var(--head); }
 .phone-only { display: none; }
 @media (max-width: 640px) { .phone-only { display: inline; } .wide-only { display: none; } .pick { font-size: 0.9375rem; padding: 0.5625rem 0.8125rem; } }
+
+/* Problem page: projects to join */
+.help-now { scroll-margin-top: 6rem; } .help-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .8rem 3rem; margin-bottom: 1.6rem; } .help-head h2 { margin: 0; } .help-head p { margin: 0; max-width: 40ch; }
+.help-now > .row { margin-top: 1.4rem; } .panel .pj-line { width: 100%; margin-top: 1.1rem; }
+button.go { border: 0; cursor: pointer; padding-inline: 1.5rem; } .help-bar { display: none; }
+@media (max-width: 640px) { .go-top { display: none !important; } .help-bar { display: block; position: sticky; bottom: calc(.8rem + env(safe-area-inset-bottom)); z-index: 5; width: 100%; min-height: 3.25rem; margin-top: 2rem; border: 0; border-radius: 99px; background: #A9E7CD; color: #06140F; font: 600 1.05rem "Geist Variable", sans-serif; cursor: pointer; box-shadow: 0 .6rem 2rem rgb(3 8 14 / .7); } }

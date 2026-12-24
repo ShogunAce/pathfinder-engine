@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import React, { useDeferredValue, useEffect, useState } from "react";
+import { cause, causeOf } from "../../explore/src/lib/projects";
+import { ProjectsFor } from "../../explore/src/projects/Projects";
 import { MapPicks } from "./MapPicks.tsx";
 import { AlertCircle, RefreshCw } from "lucide-react";
 
@@ -8,6 +10,9 @@ interface LandingHeroProps {
   initialValue?: string;
   errorMessage?: string | null;
 }
+
+const DRAFT = "pathfinder-draft";
+const readDraft = () => { try { return localStorage.getItem(DRAFT) ?? ""; } catch { return ""; } };
 
 const EXAMPLE_PROBLEMS = [
   "I love dolphins and want to help scientists identify and track them from photos, but I don't have any research background.",
@@ -23,7 +28,10 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
   initialValue = "",
   errorMessage,
 }) => {
-  const [problem, setProblem] = useState(initialValue);
+  const [problem, setProblem] = useState(() => initialValue || readDraft());
+  const about = causeOf(useDeferredValue(problem));
+  // A refresh or a wrong turn should not lose what someone wrote.
+  useEffect(() => { try { localStorage.setItem(DRAFT, problem); } catch { /* private mode */ } }, [problem]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,21 +54,13 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
       className="w-full max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16"
     >
       <div className="flex flex-col items-center text-center space-y-6">
-        {/* Subtle pill tag */}
-        <div id="badge-platform-scope">
-          <span className="eyebrow">
-            <span className="dot" />
-            <span>Pathfinder Workspace &bull; Zero Credentials &bull; Active Openings</span>
-          </span>
-        </div>
 
         {/* Main Headline */}
         <h1
           id="hero-main-heading"
-          className="text-3xl sm:text-5xl font-display font-light tracking-tight text-[var(--ink)] max-w-3xl leading-[1.1]"
+          className="text-balance text-3xl sm:text-5xl font-display font-light tracking-tight text-[var(--ink)] max-w-3xl leading-[1.1]"
         >
-          Turn a problem you care about into{" "}
-          <span className="serif grad block sm:inline">your first real move</span>.
+          What problem do you want to work on?
         </h1>
 
         {/* Subhead */}
@@ -68,7 +68,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
           id="hero-subhead"
           className="lede text-base sm:text-lg text-[var(--mute)] max-w-2xl font-light leading-relaxed"
         >
-          Enter a messy real-world or planetary problem. We will reframe it, map who is working on it, pinpoint the openings, and connect you with live pathways.
+          Write it in your own words. You get back who is working on it, where you fit, and one thing to do first.
         </p>
 
         {/* Error message banner if any */}
@@ -112,8 +112,10 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
                 rows={4}
                 value={problem}
                 onChange={(e) => setProblem(e.target.value)}
-                placeholder="Describe a messy real-world problem, planetary challenge, or half-formed idea you've been thinking about..."
+                placeholder="What bothers you? Say it the way you would tell a friend."
                 disabled={isLoading}
+                aria-label="Your problem"
+                onKeyDown={(e) => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) handleSubmit(e); }}
                 style={{ color: "#F4F7FA" }}
                 className="w-full resize-none text-base sm:text-lg text-[#F4F7FA] placeholder:text-zinc-500 bg-transparent border-none focus:outline-none focus:ring-0 leading-relaxed font-light"
                 required
@@ -121,7 +123,7 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
 
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-[var(--hair)]">
                 <span className="text-xs text-[var(--mute)] font-light">
-                  Messy, unpolished thoughts welcome. No credentials required.
+                  Messy is fine. No degree needed.
                 </span>
 
                 <button
@@ -144,12 +146,20 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
           </div>
         </form>
 
+        {about && (
+          <section className="load-projects w-full pt-4 text-left">
+            <h2>Already open: projects about {cause(about).label}</h2>
+            <p>You can join one now and still get your brief.</p>
+            <ProjectsFor causeId={about} max={3} />
+          </section>
+        )}
+
         <MapPicks onPick={(text) => { setProblem(text); document.getElementById("problem-input-field")?.scrollIntoView({ block: "center", behavior: "smooth" }); }} disabled={isLoading} />
 
         {/* Example problem prompts */}
         <div id="example-prompts-container" className="w-full max-w-2xl pt-4 text-left">
           <p className="tag text-[11px] mb-3">
-            Or select an example to see it in action:
+            Or start from one of these
           </p>
           <div className="flex flex-col sm:flex-row flex-wrap gap-2.5">
             {EXAMPLE_PROBLEMS.map((example, idx) => (

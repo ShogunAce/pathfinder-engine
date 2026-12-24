@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { DATA_URL } from "../../explore/src/lib/site";
 import { change, money, people, THEMES } from "../../explore/src/lib/format";
+import { forCause } from "../../explore/src/lib/projects";
 import type { Problem } from "../../explore/src/lib/schema";
 import { PLATFORMS } from "../data/platforms.ts";
 import portrait from "../assets/images/changemaker.webp";
@@ -28,7 +29,7 @@ export const ProblemIndex: React.FC = () => {
               <b>{p.name}</b>
               <span className="index-people"><i aria-hidden="true" /><span><strong>{people(p.people)}</strong> {p.unitShort}, {p.peopleYear}</span></span>
               <span className="index-aid">{p.aid ? <><strong>{money(p.aid.perPerson)}</strong> aid each a year</> : "No matching aid figure"}</span>
-              <span className="index-change">{change(p)}</span>
+              <span className="index-change">{change(p)}<em>{forCause(p.id).length === 1 ? "1 project" : `${forCause(p.id).length} projects`} to join</em></span>
             </a>
           </li>
         ))}
