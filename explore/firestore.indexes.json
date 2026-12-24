@@ -1,0 +1,1 @@
+{ "indexes": [ { "collectionGroup": "picks", "queryScope": "COLLECTION", "fields": [ { "fieldPath": "status", "order": "ASCENDING" }, { "fieldPath": "at", "order": "DESCENDING" } ] } ], "fieldOverrides": [] }

@@ -20,10 +20,10 @@
   --gut: clamp(1.25rem, 5vw, 4.5rem);
   --maxw: 1360px;
 
-  --font-display: "Geist", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Geist Variable", "Geist", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 body {
@@ -35,6 +35,7 @@ body {
   font-size: 16px;
   line-height: 1.62;
   letter-spacing: -0.008em;
+  word-spacing: 0.07em;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -401,6 +402,13 @@ input::placeholder {
   border: 1px solid var(--hair-strong);
 }
 
+.btn-hero-ghost {
+  min-height: 3.4rem;
+  padding-inline: 1.6rem;
+  font-size: 1.02rem;
+  background: rgba(8, 14, 20, 0.86);
+}
+
 .btn-ghost:hover {
   transform: translateY(-2px);
   background: rgba(159, 208, 255, 0.1);
@@ -482,6 +490,16 @@ input::placeholder {
   flex: 0 0 auto;
   background: radial-gradient(circle at 32% 30%, #9FE3C2, #2F7FBF 60%, #12406B);
   box-shadow: 0 0 14px rgba(110, 180, 255, 0.55);
+}
+
+@media (max-width: 640px) {
+  .nav-pill { padding-left: 1rem; }
+}
+
+@media (max-width: 380px) {
+  .nav-pill { padding-left: 0.8rem; gap: 0.5rem; }
+  .nav-pill .font-mono { font-size: 11px; letter-spacing: 0.02em; }
+  .nav-pill .btn-primary { padding-inline: 0.8rem !important; }
 }
 
 /* Globe styles */

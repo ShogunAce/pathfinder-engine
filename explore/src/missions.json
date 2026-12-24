@@ -1,0 +1,290 @@
+[
+ {
+  "id": "poverty",
+  "questions": [
+   "What does one household near you spend on food, rent and transport in a normal week?",
+   "Which local program helps people with cash, and how long does it take to get it?",
+   "What is one cost that being poor makes higher?"
+  ],
+  "mission": {
+   "name": "The hidden cost list",
+   "objective": "Make a one-page list of five things that cost more when you have less money.",
+   "why": "People often blame choices. Showing the extra costs changes the conversation.",
+   "tools": [
+    "A notes app or paper",
+    "Any free AI chat to help you organize",
+    "Canva free plan or Google Docs"
+   ],
+   "steps": [
+    "Ask three people what costs them more because they are short on cash.",
+    "Write each cost as one plain sentence.",
+    "For each one, note who could remove it: a company, a city, a neighbor.",
+    "Lay the five out on one page.",
+    "Post it and ask which one people have lived through."
+   ],
+   "proof": "A picture of your one-page list",
+   "xp": 100,
+   "levelUp": "Pick one cost and find a group already working to remove it.",
+   "prompt": "I interviewed three people about things that cost more when you are short on money. Here are my notes: [paste]. Group them into five costs. One plain sentence each. Do not add facts I did not give you."
+  }
+ },
+ {
+  "id": "hunger",
+  "questions": [
+   "Where does good food get thrown away within a mile of you?",
+   "Who in your area already moves spare food, and what slows them down?",
+   "What would make asking for food help feel normal?"
+  ],
+  "mission": {
+   "name": "Map the spare food",
+   "objective": "Map five places near you with spare food and five that need it.",
+   "why": "Food is often close to hungry people. The missing piece is knowing who has it and when.",
+   "tools": [
+    "Google My Maps, free",
+    "A phone",
+    "Any free AI chat for the call script"
+   ],
+   "steps": [
+    "List shops, bakeries and schools that may have spare food.",
+    "List food banks and community fridges.",
+    "Call or visit two of each. Ask what they have or need, and when.",
+    "Pin all ten on a map with days and times.",
+    "Circle the one match that could start this week."
+   ],
+   "proof": "A screenshot of your map with the best match circled",
+   "xp": 150,
+   "levelUp": "Introduce the two places to each other and tell us what happened.",
+   "prompt": "Write a friendly 30-second phone script. I am mapping spare food in my area. I want to ask a shop what food is left over, on which days, and whether they already donate it."
+  }
+ },
+ {
+  "id": "water",
+  "questions": [
+   "How would a family know today that their water is unsafe?",
+   "Who fixes a broken pump or pipe, and who do they call?",
+   "What would a water test need to cost for people to use it every month?"
+  ],
+  "mission": {
+   "name": "Is my water safe?",
+   "objective": "Find your own water report and turn it into five sentences anyone can read.",
+   "why": "If you cannot understand your own water report, you can see the problem from the inside.",
+   "tools": [
+    "Your water company or city website",
+    "Any free AI chat to explain terms",
+    "A phone camera"
+   ],
+   "steps": [
+    "Find the latest water quality report for where you live. If there is none, write down who you asked.",
+    "Pick three things it tests for.",
+    "Write what each one is, the limit, and your result.",
+    "Cut it to five plain sentences.",
+    "Post it with a link to the report."
+   ],
+   "proof": "Your five sentences and the link, or proof that no report exists",
+   "xp": 100,
+   "levelUp": "Sketch a one-page report design that every town could use.",
+   "prompt": "Here is text from my local water quality report: [paste]. Explain these three items in plain words a 14-year-old can read: [items]. Use only numbers from the text. Say so if something is missing."
+  }
+ },
+ {
+  "id": "sanitation",
+  "questions": [
+   "Where can someone near you find a clean toilet at midnight?",
+   "What happens to toilet waste after it leaves a home without a sewer?",
+   "Who gets left out when a public toilet has steps, a fee or no lock?"
+  ],
+  "mission": {
+   "name": "The toilet walk",
+   "objective": "Rate five public toilets near you on access, cleanliness and safety.",
+   "why": "Most people never have to think about toilets. Checking a few shows how fast people get left out.",
+   "tools": [
+    "A phone",
+    "Google Sheets, free",
+    "Google My Maps, free"
+   ],
+   "steps": [
+    "Pick five public toilets you can reach in under an hour.",
+    "Rate each from 1 to 5: open hours, clean, safe, works for a wheelchair.",
+    "Never photograph people. Outside photos only.",
+    "Put the scores in a sheet.",
+    "Write one fix that would help the lowest scorer."
+   ],
+   "proof": "Your score sheet and your one fix",
+   "xp": 100,
+   "levelUp": "Send the fix to whoever runs the toilet and share the reply.",
+   "prompt": "I scored five public toilets from 1 to 5 on hours, cleanliness, safety and wheelchair access: [paste]. Which single change would help the most people? Give your reasoning in three sentences."
+  }
+ },
+ {
+  "id": "electricity",
+  "questions": [
+   "What would you give up first with only four hours of power a day?",
+   "What does a small solar kit cost where power is missing, and who can pay for it?",
+   "Who repairs a village system when it breaks?"
+  ],
+  "mission": {
+   "name": "One evening unplugged",
+   "objective": "Live one evening on a tiny power budget and design a kit around what you missed.",
+   "why": "You will design a better kit after an evening of needing one.",
+   "tools": [
+    "Pen and paper",
+    "A flashlight or lamp",
+    "Any free AI chat to check your math"
+   ],
+   "steps": [
+    "Pick a safe evening. Keep medical devices, heating and the fridge on.",
+    "Use only one light and one phone charge for three hours.",
+    "Write down each thing you missed and when.",
+    "Rank the top three.",
+    "Sketch a small power kit that covers those three."
+   ],
+   "proof": "Your ranked list and kit sketch",
+   "xp": 150,
+   "levelUp": "Add up the watt-hours your kit needs and price the parts.",
+   "prompt": "I want a small solar kit to run these three things: [list with hours of use]. Walk me through the watt-hours step by step. Ask me for any number you need instead of guessing."
+  }
+ },
+ {
+  "id": "tb",
+  "questions": [
+   "How far would someone travel for a TB test where you live?",
+   "What makes people stop treatment before it is done?",
+   "How do you talk about TB without shame?"
+  ],
+  "mission": {
+   "name": "Bust one TB myth",
+   "objective": "Make a short post that fixes one wrong belief about tuberculosis.",
+   "why": "TB can be cured, but shame and wrong ideas keep people from getting tested.",
+   "tools": [
+    "The World Health Organization tuberculosis page",
+    "Canva free plan or paper",
+    "A phone camera"
+   ],
+   "steps": [
+    "Ask three people what they know about TB.",
+    "Pick one belief that is wrong.",
+    "Find the correct fact on the World Health Organization site and save the link.",
+    "Make one image or a 30-second video: the myth, the fact, where to learn more.",
+    "Show it to one of the three and ask if it changed their mind."
+   ],
+   "proof": "Your post, the source link and what the person said",
+   "xp": 150,
+   "levelUp": "Make a second version in another language spoken near you, checked by a native speaker.",
+   "prompt": "Here is a TB fact from the World Health Organization: [paste with link]. Write three ways to say it in under 20 words, with no blame and no scare words. Do not add medical claims."
+  }
+ },
+ {
+  "id": "hiv",
+  "questions": [
+   "Where is the closest free HIV test to you, and is it easy to find online?",
+   "What words around HIV make people less likely to get tested?",
+   "What does someone need in the first week after a diagnosis?"
+  ],
+  "mission": {
+   "name": "The five-minute test finder",
+   "objective": "Time how long it takes to find a free HIV test near you, then make it faster.",
+   "why": "Many people look once. If the answer is hard to find, they stop.",
+   "tools": [
+    "A phone and a timer",
+    "A local health department website",
+    "Google Docs or Canva free plan"
+   ],
+   "steps": [
+    "Start a timer and look for a free, private HIV test near you.",
+    "Write down each step and each dead end.",
+    "Check the final answer on an official health site or by phone.",
+    "Make a one-screen guide: where, when, cost, what to bring.",
+    "Ask a friend to use it and time them."
+   ],
+   "proof": "Your two times and the guide",
+   "xp": 150,
+   "levelUp": "Offer the guide to a local clinic or school.",
+   "prompt": "Here are my notes on finding an HIV test near me: [paste]. Turn them into a one-screen guide with where, when, cost and what to bring. Use kind, plain words. Mark anything I have not confirmed."
+  }
+ },
+ {
+  "id": "vaccines",
+  "questions": [
+   "What makes a parent miss a second or third visit?",
+   "How does a clinic know which babies did not come back?",
+   "Who does a new parent trust most for health advice?"
+  ],
+  "mission": {
+   "name": "The missed visit",
+   "objective": "Map every step a parent takes to get one vaccine visit done.",
+   "why": "Babies often miss doses because a visit is hard, not because a parent said no.",
+   "tools": [
+    "Pen and paper or FigJam, free",
+    "One parent willing to talk for 15 minutes"
+   ],
+   "steps": [
+    "Ask a parent to walk you through their last vaccine visit.",
+    "Draw each step, from the reminder to getting home.",
+    "Mark each step that cost time, money or worry.",
+    "Circle the step most likely to make someone give up.",
+    "Write one small fix for that step."
+   ],
+   "proof": "A photo of your map with the weak step circled. Leave names out",
+   "xp": 150,
+   "levelUp": "Show the map to a nurse or health worker and add what they say.",
+   "prompt": "Here are the steps a parent took to get a child vaccinated: [paste]. List which steps cost time, money or worry. Suggest three small fixes for the hardest one. Do not give medical advice."
+  }
+ },
+ {
+  "id": "school",
+  "questions": [
+   "What would a child near you need to be in school tomorrow?",
+   "What do children miss first when school stops: lessons, meals or friends?",
+   "What can be taught well with one phone and no internet?"
+  ],
+  "mission": {
+   "name": "One lesson, no internet",
+   "objective": "Teach one small skill with a lesson that works on paper or by voice.",
+   "why": "A lesson that needs no internet can reach children that most apps never will.",
+   "tools": [
+    "Paper and pen",
+    "A phone voice recorder",
+    "Any free AI chat for ideas"
+   ],
+   "steps": [
+    "Pick one tiny skill, like adding by tens.",
+    "Plan a ten-minute lesson with no screen.",
+    "Teach it to one person. If it is a child, have their parent or guardian there.",
+    "Ask them to teach it back to you.",
+    "Fix the part where they got stuck."
+   ],
+   "proof": "A photo of your lesson page and one thing you changed",
+   "xp": 150,
+   "levelUp": "Record it as a three-minute audio lesson and share the file.",
+   "prompt": "Help me plan a ten-minute lesson on [skill] for a [age]-year-old. No screens, no internet, only paper and household items. End with one question that shows whether they understood."
+  }
+ },
+ {
+  "id": "offline",
+  "questions": [
+   "Who do you know who is offline, and is it cost, skill or choice?",
+   "Which services near you now only work online?",
+   "What is the first thing worth learning online for someone who has never used it?"
+  ],
+  "mission": {
+   "name": "Bring one person online",
+   "objective": "Help one person do one useful thing online for the first time.",
+   "why": "The people closest to getting online often need a patient person more than a new device.",
+   "tools": [
+    "A phone or library computer",
+    "Paper for the steps"
+   ],
+   "steps": [
+    "Find someone who wants help with one online task.",
+    "Let them hold the device. You only talk.",
+    "Write down each place they got stuck.",
+    "Turn it into a one-page guide with large text.",
+    "Go back two days later and see if they can do it alone."
+   ],
+   "proof": "Your one-page guide and where they got stuck. Leave names out",
+   "xp": 200,
+   "levelUp": "Teach the same task to three people at a library or community center.",
+   "prompt": "Turn these notes into a one-page guide in large print for someone new to phones: [paste]. One action per step. Name buttons exactly as they appear. No tech words."
+  }
+ }
+]

@@ -1,0 +1,1670 @@
+{
+ "retrieved": "2026-12-23",
+ "worldBankUpdated": "2026-12-16",
+ "oecdRelease": "2026-12-18",
+ "problems": [
+  {
+   "id": "poverty",
+   "name": "Extreme poverty",
+   "short": "Poverty",
+   "theme": "income",
+   "unit": "people living on less than $3.00 a day",
+   "unitShort": "people",
+   "definition": "People whose household has less than $3.00 per person per day. The line is adjusted so it buys about the same things in every country.",
+   "misses": [
+    "Almost all aid touches poverty in some way, so no single aid figure fits. That is why this pillar stands on the shelf.",
+    "People just above the line can still be very poor.",
+    "Some countries run surveys years apart, and the gaps are modeled."
+   ],
+   "readMore": "https://ourworldindata.org/poverty",
+   "scope": "lmic",
+   "aidLabel": null,
+   "aidNote": null,
+   "sharedAid": [],
+   "people": 813488493.4,
+   "peopleYear": 2024,
+   "sharePct": 12.1,
+   "aid": null,
+   "change": {
+    "perYear": -3.6776055047922807,
+    "from": 2014,
+    "to": 2024
+   },
+   "trend": [
+    {
+     "year": 2013,
+     "share": 18.9,
+     "people": 1117983365.1
+    },
+    {
+     "year": 2014,
+     "share": 17.6,
+     "people": 1055302512.0000001
+    },
+    {
+     "year": 2015,
+     "share": 16.3,
+     "people": 990237273.9000001
+    },
+    {
+     "year": 2016,
+     "share": 15.2,
+     "people": 935400825.6
+    },
+    {
+     "year": 2017,
+     "share": 14.3,
+     "people": 891389842.2
+    },
+    {
+     "year": 2018,
+     "share": 13.4,
+     "people": 845722682.2
+    },
+    {
+     "year": 2019,
+     "share": 13,
+     "people": 830367486
+    },
+    {
+     "year": 2020,
+     "share": 13.8,
+     "people": 891542638.2
+    },
+    {
+     "year": 2021,
+     "share": 13.600000000000001,
+     "people": 887785179.2
+    },
+    {
+     "year": 2022,
+     "share": 13,
+     "people": 856780756
+    },
+    {
+     "year": 2023,
+     "share": 12.6,
+     "people": 838519844.4
+    },
+    {
+     "year": 2024,
+     "share": 12.1,
+     "people": 813488493.4
+    }
+   ],
+   "yearsMismatch": false,
+   "formula": "Published rate × matching population",
+   "sources": [
+    "SI.POV.DDAY",
+    "SP.POP.TOTL"
+   ]
+  },
+  {
+   "id": "hunger",
+   "name": "Hunger",
+   "short": "Hunger",
+   "theme": "food",
+   "unit": "people who do not get enough food energy",
+   "unitShort": "people",
+   "definition": "People whose usual meals do not give them enough energy for a normal, active life.",
+   "misses": [
+    "This is a model estimate, not a count of real people.",
+    "It measures calories only. Poor diets that lack vitamins are not in here.",
+    "Farming aid helps many people who are not hungry, so the aid figure is on the high side."
+   ],
+   "readMore": "https://ourworldindata.org/hunger-and-undernourishment",
+   "scope": "lmic",
+   "aidLabel": "Agriculture, food security, food aid and basic nutrition",
+   "aidNote": "Covers all farming aid as well as food aid.",
+   "sharedAid": [],
+   "people": 656306213.090025,
+   "peopleYear": 2024,
+   "sharePct": 9.7620375,
+   "aid": {
+    "perPerson": 25.13130313416301,
+    "yearlyUsd": 16493830390,
+    "from": 2023,
+    "to": 2025,
+    "priceYear": 2024,
+    "codes": [
+     {
+      "code": "311",
+      "name": "Agriculture",
+      "yearlyUsd": 8556712133.333333
+     },
+     {
+      "code": "43071",
+      "name": "Food security policy and administrative management",
+      "yearlyUsd": 374240073.3333333
+     },
+     {
+      "code": "43072",
+      "name": "Household food security programmes",
+      "yearlyUsd": 268601590
+     },
+     {
+      "code": "52010",
+      "name": "Food assistance",
+      "yearlyUsd": 983834103.3333334
+     },
+     {
+      "code": "72040",
+      "name": "Emergency food assistance",
+      "yearlyUsd": 5335279933.333333
+     },
+     {
+      "code": "12240",
+      "name": "Basic nutrition",
+      "yearlyUsd": 975162556.6666666
+     }
+    ],
+    "byYear": [
+     {
+      "year": 2021,
+      "usd": 18436572300
+     },
+     {
+      "year": 2022,
+      "usd": 20292006800
+     },
+     {
+      "year": 2023,
+      "usd": 18236040330
+     },
+     {
+      "year": 2024,
+      "usd": 17317281920
+     },
+     {
+      "year": 2025,
+      "usd": 13928168920
+     }
+    ]
+   },
+   "change": {
+    "perYear": 0.20481898244970598,
+    "from": 2014,
+    "to": 2024
+   },
+   "trend": [
+    {
+     "year": 2013,
+     "share": 9.6415646,
+     "people": 570323218.8538115
+    },
+    {
+     "year": 2014,
+     "share": 9.5643265,
+     "people": 573480555.740805
+    },
+    {
+     "year": 2015,
+     "share": 9.5588837,
+     "people": 580709382.6144261
+    },
+    {
+     "year": 2016,
+     "share": 9.4634996,
+     "people": 582379298.6121888
+    },
+    {
+     "year": 2017,
+     "share": 9.2107214,
+     "people": 574149894.7758156
+    },
+    {
+     "year": 2018,
+     "share": 9.1639459,
+     "people": 578369918.3644546
+    },
+    {
+     "year": 2019,
+     "share": 9.4999947,
+     "people": 606806670.4655634
+    },
+    {
+     "year": 2020,
+     "share": 10.006194,
+     "people": 646445550.5145661
+    },
+    {
+     "year": 2021,
+     "share": 10.434663,
+     "people": 681157291.2754861
+    },
+    {
+     "year": 2022,
+     "share": 10.402944,
+     "people": 685618632.688128
+    },
+    {
+     "year": 2023,
+     "share": 10.129088,
+     "people": 674082642.355072
+    },
+    {
+     "year": 2024,
+     "share": 9.7620375,
+     "people": 656306213.090025
+    }
+   ],
+   "yearsMismatch": false,
+   "formula": "Published rate × matching population",
+   "sources": [
+    "SN.ITK.DEFC.ZS",
+    "SP.POP.TOTL",
+    "OECD.CRS"
+   ]
+  },
+  {
+   "id": "water",
+   "name": "Unsafe drinking water",
+   "short": "Unsafe water",
+   "theme": "water",
+   "unit": "people without safely managed drinking water",
+   "unitShort": "people",
+   "definition": "People who do not have clean water at home, ready when they need it and free of germs and harmful chemicals.",
+   "misses": [
+    "Many of these people do have some water source. It is just far away, unreliable or not tested as safe.",
+    "Many countries do not report enough data, so groups are estimated from those that do.",
+    "The published figure for upper middle income countries drops in 2023 and partly recovers in 2024. Read that dip with care."
+   ],
+   "readMore": "https://ourworldindata.org/clean-water",
+   "scope": "lmic",
+   "aidLabel": "Drinking water supply, basic and large systems",
+   "aidNote": "Two of the four aid codes also pay for sanitation.",
+   "sharedAid": [
+    {
+     "code": "14020",
+     "with": "Poor sanitation"
+    },
+    {
+     "code": "14030",
+     "with": "Poor sanitation"
+    }
+   ],
+   "people": 2068892685.160653,
+   "peopleYear": 2024,
+   "sharePct": 30.7731474776105,
+   "aid": {
+    "perPerson": 2.0333268710229597,
+    "yearlyUsd": 4206735090,
+    "from": 2023,
+    "to": 2025,
+    "priceYear": 2024,
+    "codes": [
+     {
+      "code": "14020",
+      "name": "Water supply and sanitation - large systems",
+      "yearlyUsd": 1575010866.6666667
+     },
+     {
+      "code": "14021",
+      "name": "Water supply - large systems",
+      "yearlyUsd": 1536056633.3333333
+     },
+     {
+      "code": "14030",
+      "name": "Basic drinking water supply and basic sanitation",
+      "yearlyUsd": 603857513.3333334
+     },
+     {
+      "code": "14031",
+      "name": "Basic drinking water supply",
+      "yearlyUsd": 491810076.6666667
+     }
+    ],
+    "byYear": [
+     {
+      "year": 2021,
+      "usd": 3909897260
+     },
+     {
+      "year": 2022,
+      "usd": 4194796760
+     },
+     {
+      "year": 2023,
+      "usd": 4226124910
+     },
+     {
+      "year": 2024,
+      "usd": 4409906490
+     },
+     {
+      "year": 2025,
+      "usd": 3984173870
+     }
+    ]
+   },
+   "change": {
+    "perYear": -1.3649732319630514,
+    "from": 2014,
+    "to": 2024
+   },
+   "trend": [
+    {
+     "year": 2013,
+     "share": 35.96965673308445,
+     "people": 2127697238.5165594
+    },
+    {
+     "year": 2014,
+     "share": 35.30695389188888,
+     "people": 2117018029.5226836
+    },
+    {
+     "year": 2015,
+     "share": 34.638909531417724,
+     "people": 2104339840.596395
+    },
+    {
+     "year": 2016,
+     "share": 33.974540865824096,
+     "people": 2090777205.5020719
+    },
+    {
+     "year": 2017,
+     "share": 33.33317747270692,
+     "people": 2077822071.1017513
+    },
+    {
+     "year": 2018,
+     "share": 32.78096950863638,
+     "people": 2068926085.508461
+    },
+    {
+     "year": 2019,
+     "share": 32.2562726629214,
+     "people": 2060350804.4747777
+    },
+    {
+     "year": 2020,
+     "share": 31.756890067032934,
+     "people": 2051639249.20572
+    },
+    {
+     "year": 2021,
+     "share": 31.2699369053607,
+     "people": 2041249019.6088004
+    },
+    {
+     "year": 2022,
+     "share": 30.805835516077707,
+     "people": 2030295910.956829
+    },
+    {
+     "year": 2023,
+     "share": 32.92906500364475,
+     "people": 2191402754.9236045
+    },
+    {
+     "year": 2024,
+     "share": 30.7731474776105,
+     "people": 2068892685.160653
+    }
+   ],
+   "yearsMismatch": false,
+   "formula": "Published rate × population, added up across the low, lower middle and upper middle income groups",
+   "sources": [
+    "SH.H2O.SMDW.ZS",
+    "SP.POP.TOTL",
+    "OECD.CRS"
+   ]
+  },
+  {
+   "id": "sanitation",
+   "name": "Poor sanitation",
+   "short": "Poor sanitation",
+   "theme": "water",
+   "unit": "people without safely managed sanitation",
+   "unitShort": "people",
+   "definition": "People without a private toilet whose waste is safely stored, removed or treated.",
+   "misses": [
+    "Some of these people have a toilet, but the waste is not treated safely.",
+    "Many countries do not report enough data, so groups are estimated from those that do."
+   ],
+   "readMore": "https://ourworldindata.org/sanitation",
+   "scope": "lmic",
+   "aidLabel": "Sanitation, basic and large systems",
+   "aidNote": "Two of the four aid codes also pay for drinking water.",
+   "sharedAid": [
+    {
+     "code": "14020",
+     "with": "Unsafe drinking water"
+    },
+    {
+     "code": "14030",
+     "with": "Unsafe drinking water"
+    }
+   ],
+   "people": 3098733736.642439,
+   "peopleYear": 2024,
+   "sharePct": 46.09122114235719,
+   "aid": {
+    "perPerson": 1.1016785403766098,
+    "yearlyUsd": 3413808460,
+    "from": 2023,
+    "to": 2025,
+    "priceYear": 2024,
+    "codes": [
+     {
+      "code": "14020",
+      "name": "Water supply and sanitation - large systems",
+      "yearlyUsd": 1575010866.6666667
+     },
+     {
+      "code": "14022",
+      "name": "Sanitation - large systems",
+      "yearlyUsd": 958271293.3333334
+     },
+     {
+      "code": "14030",
+      "name": "Basic drinking water supply and basic sanitation",
+      "yearlyUsd": 603857513.3333334
+     },
+     {
+      "code": "14032",
+      "name": "Basic sanitation",
+      "yearlyUsd": 276668786.6666667
+     }
+    ],
+    "byYear": [
+     {
+      "year": 2021,
+      "usd": 3222443860
+     },
+     {
+      "year": 2022,
+      "usd": 3227623590
+     },
+     {
+      "year": 2023,
+      "usd": 3234135420
+     },
+     {
+      "year": 2024,
+      "usd": 3585619590
+     },
+     {
+      "year": 2025,
+      "usd": 3421670370
+     }
+    ]
+   },
+   "change": {
+    "perYear": -2.5707468965191715,
+    "from": 2014,
+    "to": 2024
+   },
+   "trend": [
+    {
+     "year": 2013,
+     "share": 61.45919927557642,
+     "people": 3635468905.0953712
+    },
+    {
+     "year": 2014,
+     "share": 59.80320810318969,
+     "people": 3585822502.995214
+    },
+    {
+     "year": 2015,
+     "share": 58.11065344104013,
+     "people": 3530265959.6762943
+    },
+    {
+     "year": 2016,
+     "share": 56.40115716575398,
+     "people": 3470900584.9942017
+    },
+    {
+     "year": 2017,
+     "share": 54.67615198944099,
+     "people": 3408235397.288352
+    },
+    {
+     "year": 2018,
+     "share": 52.95655834246868,
+     "people": 3342280798.760968
+    },
+    {
+     "year": 2019,
+     "share": 51.22995634048845,
+     "people": 3272283901.5638914
+    },
+    {
+     "year": 2020,
+     "share": 50.084985695335924,
+     "people": 3235717421.685769
+    },
+    {
+     "year": 2021,
+     "share": 48.95871534398151,
+     "people": 3195942799.6183805
+    },
+    {
+     "year": 2022,
+     "share": 47.85581278095385,
+     "people": 3153995318.6459475
+    },
+    {
+     "year": 2023,
+     "share": 46.93992121474016,
+     "people": 3123813951.4284115
+    },
+    {
+     "year": 2024,
+     "share": 46.09122114235719,
+     "people": 3098733736.642439
+    }
+   ],
+   "yearsMismatch": false,
+   "formula": "Published rate × population, added up across the low, lower middle and upper middle income groups",
+   "sources": [
+    "SH.STA.SMSS.ZS",
+    "SP.POP.TOTL",
+    "OECD.CRS"
+   ]
+  },
+  {
+   "id": "electricity",
+   "name": "No electricity",
+   "short": "No electricity",
+   "theme": "energy",
+   "unit": "people without access to electricity",
+   "unitShort": "people",
+   "definition": "People whose home has no electricity at all.",
+   "misses": [
+    "A home counts as connected even if the power is weak or often off.",
+    "Most of this aid builds power plants and national grids. Much of it does not reach homes without power."
+   ],
+   "readMore": "https://ourworldindata.org/energy-access",
+   "scope": "lmic",
+   "aidLabel": "Power generation and electricity grids",
+   "aidNote": "Leaves out energy policy, gas and heating aid.",
+   "sharedAid": [],
+   "people": 654938779.270892,
+   "peopleYear": 2024,
+   "sharePct": 9.741698,
+   "aid": {
+    "perPerson": 14.129737997245236,
+    "yearlyUsd": 9254113355.333334,
+    "from": 2023,
+    "to": 2025,
+    "priceYear": 2024,
+    "codes": [
+     {
+      "code": "232",
+      "name": "Energy generation, renewable sources",
+      "yearlyUsd": 4201992133.3333335
+     },
+     {
+      "code": "233",
+      "name": "Energy generation, non-renewable sources",
+      "yearlyUsd": 1264002166.6666667
+     },
+     {
+      "code": "234",
+      "name": "Hybrid energy plants",
+      "yearlyUsd": 99715043.33333333
+     },
+     {
+      "code": "235",
+      "name": "Nuclear energy plants",
+      "yearlyUsd": 153288206.66666666
+     },
+     {
+      "code": "23630",
+      "name": "Electric power transmission and distribution (centralised grids)",
+      "yearlyUsd": 3208494666.6666665
+     },
+     {
+      "code": "23631",
+      "name": "Electric power transmission and distribution (isolated mini-grids)",
+      "yearlyUsd": 326621138.6666667
+     }
+    ],
+    "byYear": [
+     {
+      "year": 2021,
+      "usd": 7364768524
+     },
+     {
+      "year": 2022,
+      "usd": 10082538487
+     },
+     {
+      "year": 2023,
+      "usd": 9204676826
+     },
+     {
+      "year": 2024,
+      "usd": 9145378890
+     },
+     {
+      "year": 2025,
+      "usd": 9412284350
+     }
+    ]
+   },
+   "change": {
+    "perYear": -5.3345429235955315,
+    "from": 2014,
+    "to": 2024
+   },
+   "trend": [
+    {
+     "year": 2013,
+     "share": 17.468895000000003,
+     "people": 1033329842.1523052
+    },
+    {
+     "year": 2014,
+     "share": 16.854633000000007,
+     "people": 1010610030.8942105
+    },
+    {
+     "year": 2015,
+     "share": 15.838818000000003,
+     "people": 962220120.1299542
+    },
+    {
+     "year": 2016,
+     "share": 14.475309999999993,
+     "people": 890803745.0536796
+    },
+    {
+     "year": 2017,
+     "share": 13.464298,
+     "people": 839296396.472292
+    },
+    {
+     "year": 2018,
+     "share": 12.390968999999998,
+     "people": 782039069.980377
+    },
+    {
+     "year": 2019,
+     "share": 11.99624,
+     "people": 766252896.17328
+    },
+    {
+     "year": 2020,
+     "share": 11.629829,
+     "people": 751339741.1938311
+    },
+    {
+     "year": 2021,
+     "share": 10.473168000000001,
+     "people": 683670833.0640961
+    },
+    {
+     "year": 2022,
+     "share": 10.532977000000002,
+     "people": 694188615.1531242
+    },
+    {
+     "year": 2023,
+     "share": 10.141481999999996,
+     "people": 674907453.0655078
+    },
+    {
+     "year": 2024,
+     "share": 9.741698,
+     "people": 654938779.270892
+    }
+   ],
+   "yearsMismatch": false,
+   "formula": "Published rate × matching population",
+   "sources": [
+    "EG.ELC.ACCS.ZS",
+    "SP.POP.TOTL",
+    "OECD.CRS"
+   ]
+  },
+  {
+   "id": "tb",
+   "name": "Tuberculosis",
+   "short": "Tuberculosis",
+   "theme": "health",
+   "unit": "new cases of tuberculosis a year",
+   "unitShort": "new cases a year",
+   "definition": "People who fall ill with tuberculosis (TB) in one year. TB is a lung disease that spreads through the air and can be cured.",
+   "misses": [
+    "This counts new cases in one year. It is not the same kind of number as people living with a problem every day.",
+    "Many cases are never diagnosed, so the number is an estimate.",
+    "It does not show how many people die."
+   ],
+   "readMore": "https://ourworldindata.org/tuberculosis",
+   "scope": "lmic",
+   "aidLabel": "Tuberculosis control",
+   "aidNote": null,
+   "sharedAid": [],
+   "people": 10555181.278,
+   "peopleYear": 2024,
+   "sharePct": 0.157,
+   "aid": {
+    "perPerson": 94.14952371034019,
+    "yearlyUsd": 993765290,
+    "from": 2023,
+    "to": 2025,
+    "priceYear": 2024,
+    "codes": [
+     {
+      "code": "12263",
+      "name": "Tuberculosis control",
+      "yearlyUsd": 993765290
+     }
+    ],
+    "byYear": [
+     {
+      "year": 2021,
+      "usd": 1036651900.0000001
+     },
+     {
+      "year": 2022,
+      "usd": 1329722600
+     },
+     {
+      "year": 2023,
+      "usd": 1139061400
+     },
+     {
+      "year": 2024,
+      "usd": 1104422900
+     },
+     {
+      "year": 2025,
+      "usd": 737811570
+     }
+    ]
+   },
+   "change": {
+    "perYear": -1.5207219185268572,
+    "from": 2014,
+    "to": 2024
+   },
+   "trend": [
+    {
+     "year": 2013,
+     "share": 0.187,
+     "people": 11061528.533
+    },
+    {
+     "year": 2014,
+     "share": 0.183,
+     "people": 10972747.71
+    },
+    {
+     "year": 2015,
+     "share": 0.179,
+     "people": 10874384.786999999
+    },
+    {
+     "year": 2016,
+     "share": 0.173,
+     "people": 10646338.343999999
+    },
+    {
+     "year": 2017,
+     "share": 0.168,
+     "people": 10472272.272
+    },
+    {
+     "year": 2018,
+     "share": 0.164,
+     "people": 10350635.811999999
+    },
+    {
+     "year": 2019,
+     "share": 0.16,
+     "people": 10219907.520000001
+    },
+    {
+     "year": 2020,
+     "share": 0.157,
+     "people": 10142912.623
+    },
+    {
+     "year": 2021,
+     "share": 0.157,
+     "people": 10248696.554
+    },
+    {
+     "year": 2022,
+     "share": 0.161,
+     "people": 10610900.132000001
+    },
+    {
+     "year": 2023,
+     "share": 0.16,
+     "people": 10647871.040000001
+    },
+    {
+     "year": 2024,
+     "share": 0.157,
+     "people": 10555181.278
+    }
+   ],
+   "yearsMismatch": false,
+   "formula": "Published rate × matching population",
+   "sources": [
+    "SH.TBS.INCD",
+    "SP.POP.TOTL",
+    "OECD.CRS"
+   ]
+  },
+  {
+   "id": "hiv",
+   "name": "HIV",
+   "short": "HIV",
+   "theme": "health",
+   "unit": "people living with HIV",
+   "unitShort": "people living with it",
+   "definition": "Adults and children who are living with HIV, a virus that attacks the body's defenses. Treatment lets people live long lives.",
+   "misses": [
+    "Read the trend with care. This share can rise because treatment keeps people alive, which is good news. It does not mean more people are catching HIV.",
+    "This is a world total that includes high income countries, because no complete total for low and middle income countries is published.",
+    "The aid code also covers other sexually transmitted infections."
+   ],
+   "readMore": "https://ourworldindata.org/hiv-aids",
+   "scope": "world",
+   "aidLabel": "HIV/AIDS and other sexually transmitted infections",
+   "aidNote": null,
+   "sharedAid": [],
+   "people": 40800000,
+   "peopleYear": 2024,
+   "sharePct": 0.501100369740838,
+   "aid": {
+    "perPerson": 203.6289836601307,
+    "yearlyUsd": 8308062533.333333,
+    "from": 2023,
+    "to": 2025,
+    "priceYear": 2024,
+    "codes": [
+     {
+      "code": "13040",
+      "name": "STD control including HIV/AIDS",
+      "yearlyUsd": 8308062533.333333
+     }
+    ],
+    "byYear": [
+     {
+      "year": 2021,
+      "usd": 8398204700
+     },
+     {
+      "year": 2022,
+      "usd": 10364551000
+     },
+     {
+      "year": 2023,
+      "usd": 7019583600
+     },
+     {
+      "year": 2024,
+      "usd": 10611911000
+     },
+     {
+      "year": 2025,
+      "usd": 7292693000
+     }
+    ]
+   },
+   "change": {
+    "perYear": 0.516080461408297,
+    "from": 2014,
+    "to": 2024
+   },
+   "trend": [
+    {
+     "year": 2013,
+     "share": 0.4720946113937378,
+     "people": 34300000
+    },
+    {
+     "year": 2014,
+     "share": 0.47595870049240785,
+     "people": 35000000
+    },
+    {
+     "year": 2015,
+     "share": 0.4797638239611874,
+     "people": 35700000
+    },
+    {
+     "year": 2016,
+     "share": 0.48350536715531306,
+     "people": 36400000
+    },
+    {
+     "year": 2017,
+     "share": 0.48726256900035275,
+     "people": 37100000
+    },
+    {
+     "year": 2018,
+     "share": 0.49114242821180315,
+     "people": 37800000
+    },
+    {
+     "year": 2019,
+     "share": 0.4937420382489099,
+     "people": 38400000
+    },
+    {
+     "year": 2020,
+     "share": 0.4952937859282961,
+     "people": 38900000
+    },
+    {
+     "year": 2021,
+     "share": 0.49874132840346264,
+     "people": 39500000
+    },
+    {
+     "year": 2022,
+     "share": 0.49941347704692535,
+     "people": 39900000
+    },
+    {
+     "year": 2023,
+     "share": 0.5009846580640822,
+     "people": 40400000
+    },
+    {
+     "year": 2024,
+     "share": 0.501100369740838,
+     "people": 40800000
+    }
+   ],
+   "yearsMismatch": false,
+   "formula": "Published count",
+   "sources": [
+    "SH.HIV.TOTL",
+    "SP.POP.TOTL",
+    "OECD.CRS"
+   ]
+  },
+  {
+   "id": "vaccines",
+   "name": "Missed vaccines",
+   "short": "Missed vaccines",
+   "theme": "health",
+   "unit": "babies a year who miss their DTP vaccines",
+   "unitShort": "babies a year",
+   "definition": "Babies who do not get all three doses of the vaccine against diphtheria, tetanus and whooping cough (DTP) by their first birthday.",
+   "misses": [
+    "DTP stands in for all childhood vaccines. A baby can get DTP and still miss others.",
+    "No aid code is only for vaccines. This one covers many infectious diseases, so the real vaccine figure per baby is lower.",
+    "National numbers hide neighborhoods where almost no child is vaccinated."
+   ],
+   "readMore": "https://ourworldindata.org/vaccination",
+   "scope": "lmic",
+   "aidLabel": "Infectious disease control (vaccines and much more)",
+   "aidNote": "This code also covers many other infectious diseases.",
+   "sharedAid": [],
+   "people": 18927976.224076863,
+   "peopleYear": 2024,
+   "sharePct": 16.274596000000003,
+   "aid": {
+    "perPerson": 165.02470362855746,
+    "yearlyUsd": 3123583666.6666665,
+    "from": 2023,
+    "to": 2025,
+    "priceYear": 2024,
+    "codes": [
+     {
+      "code": "12250",
+      "name": "Infectious disease control",
+      "yearlyUsd": 3123583666.6666665
+     }
+    ],
+    "byYear": [
+     {
+      "year": 2021,
+      "usd": 2154312000
+     },
+     {
+      "year": 2022,
+      "usd": 4031367700
+     },
+     {
+      "year": 2023,
+      "usd": 3795248300
+     },
+     {
+      "year": 2024,
+      "usd": 4033006300
+     },
+     {
+      "year": 2025,
+      "usd": 1542496400
+     }
+    ]
+   },
+   "change": {
+    "perYear": -0.20827828148829441,
+    "from": 2014,
+    "to": 2024
+   },
+   "trend": [
+    {
+     "year": 2013,
+     "share": 17.696557,
+     "people": 22034443.387517147
+    },
+    {
+     "year": 2014,
+     "share": 16.617475999999996,
+     "people": 20854453.49979526
+    },
+    {
+     "year": 2015,
+     "share": 16.428019000000006,
+     "people": 20296169.526039254
+    },
+    {
+     "year": 2016,
+     "share": 15.230936999999997,
+     "people": 19136726.487222385
+    },
+    {
+     "year": 2017,
+     "share": 15.162661999999997,
+     "people": 18781024.228032127
+    },
+    {
+     "year": 2018,
+     "share": 14.410158999999993,
+     "people": 17516979.55913841
+    },
+    {
+     "year": 2019,
+     "share": 14.180864999999997,
+     "people": 17091153.76132901
+    },
+    {
+     "year": 2020,
+     "share": 17.668306,
+     "people": 20734191.066600293
+    },
+    {
+     "year": 2021,
+     "share": 19.369684000000007,
+     "people": 22494930.32195623
+    },
+    {
+     "year": 2022,
+     "share": 16.002177000000003,
+     "people": 18472253.042056296
+    },
+    {
+     "year": 2023,
+     "share": 16.623551000000006,
+     "people": 19175273.130219996
+    },
+    {
+     "year": 2024,
+     "share": 16.274596000000003,
+     "people": 18927976.224076863
+    }
+   ],
+   "yearsMismatch": false,
+   "formula": "Published rate × babies who survive their first year (births minus infant deaths)",
+   "sources": [
+    "SH.IMM.IDPT",
+    "SP.DYN.CBRT.IN",
+    "SP.DYN.IMRT.IN",
+    "SP.POP.TOTL",
+    "OECD.CRS"
+   ]
+  },
+  {
+   "id": "school",
+   "name": "Out of school",
+   "short": "Out of school",
+   "theme": "learning",
+   "unit": "children of primary school age not in school",
+   "unitShort": "children",
+   "definition": "Children old enough for primary school who are not in primary or secondary school.",
+   "misses": [
+    "A child who is enrolled but learns very little is not counted here.",
+    "Teenagers out of school are not counted here.",
+    "Two income group labels look swapped in the World Bank file for this indicator. Our check caught it, and we used the row that adds up. See Sources."
+   ],
+   "readMore": "https://ourworldindata.org/global-education",
+   "scope": "lmic",
+   "aidLabel": "Basic education",
+   "aidNote": "Also covers early childhood, lower secondary and basic skills for adults.",
+   "sharedAid": [],
+   "people": 76460000,
+   "peopleYear": 2025,
+   "sharePct": 11.182181164309194,
+   "aid": {
+    "perPerson": 45.696303949777665,
+    "yearlyUsd": 3493939400,
+    "from": 2023,
+    "to": 2025,
+    "priceYear": 2024,
+    "codes": [
+     {
+      "code": "112",
+      "name": "Basic education",
+      "yearlyUsd": 3493939400
+     }
+    ],
+    "byYear": [
+     {
+      "year": 2021,
+      "usd": 3837473400
+     },
+     {
+      "year": 2022,
+      "usd": 3921636400
+     },
+     {
+      "year": 2023,
+      "usd": 4050678900
+     },
+     {
+      "year": 2024,
+      "usd": 3557085200
+     },
+     {
+      "year": 2025,
+      "usd": 2874054100
+     }
+    ]
+   },
+   "change": {
+    "perYear": -0.8940719897705174,
+    "from": 2015,
+    "to": 2025
+   },
+   "trend": [
+    {
+     "year": 2013,
+     "share": 12.533776372590744,
+     "people": 78200000
+    },
+    {
+     "year": 2014,
+     "share": 12.366102901267853,
+     "people": 78050000
+    },
+    {
+     "year": 2015,
+     "share": 12.23292177704223,
+     "people": 77960000
+    },
+    {
+     "year": 2016,
+     "share": 12.098367829950655,
+     "people": 77980000
+    },
+    {
+     "year": 2017,
+     "share": 11.842407707606508,
+     "people": 77950000
+    },
+    {
+     "year": 2018,
+     "share": 11.709344701918448,
+     "people": 77910000
+    },
+    {
+     "year": 2019,
+     "share": 11.564813716776639,
+     "people": 77880000
+    },
+    {
+     "year": 2020,
+     "share": 11.495355940906093,
+     "people": 77600000
+    },
+    {
+     "year": 2021,
+     "share": 11.288143701857882,
+     "people": 77170000
+    },
+    {
+     "year": 2022,
+     "share": 11.254195386637262,
+     "people": 77210000
+    },
+    {
+     "year": 2023,
+     "share": 11.26074885632996,
+     "people": 76890000
+    },
+    {
+     "year": 2024,
+     "share": 11.164099741342701,
+     "people": 76620000
+    },
+    {
+     "year": 2025,
+     "share": 11.182181164309194,
+     "people": 76460000
+    }
+   ],
+   "yearsMismatch": false,
+   "formula": "Published counts, added up across the low and middle income groups",
+   "sources": [
+    "SE.PRM.UNER",
+    "SE.PRM.UNER.ZS",
+    "SP.PRM.TOTL.IN",
+    "OECD.CRS"
+   ]
+  },
+  {
+   "id": "offline",
+   "name": "Offline",
+   "short": "Offline",
+   "theme": "connection",
+   "unit": "people not using the internet",
+   "unitShort": "people",
+   "definition": "People who have not used the internet in the last three months, on any device.",
+   "misses": [
+    "Some people are offline by choice, or are very young.",
+    "It does not show slow, costly or shared connections.",
+    "Most internet networks are paid for by private companies, which aid figures leave out."
+   ],
+   "readMore": "https://ourworldindata.org/internet",
+   "scope": "lmic",
+   "aidLabel": "Communications",
+   "aidNote": "Also covers radio, television and print media.",
+   "sharedAid": [],
+   "people": 2023961615,
+   "peopleYear": 2025,
+   "sharePct": 29.799999999999997,
+   "aid": {
+    "perPerson": 0.7157462651121804,
+    "yearlyUsd": 1448642966.6666667,
+    "from": 2023,
+    "to": 2025,
+    "priceYear": 2024,
+    "codes": [
+     {
+      "code": "220",
+      "name": "Communications",
+      "yearlyUsd": 1448642966.6666667
+     }
+    ],
+    "byYear": [
+     {
+      "year": 2021,
+      "usd": 875366790
+     },
+     {
+      "year": 2022,
+      "usd": 1260844900
+     },
+     {
+      "year": 2023,
+      "usd": 1275105600
+     },
+     {
+      "year": 2024,
+      "usd": 1556749700
+     },
+     {
+      "year": 2025,
+      "usd": 1514073600
+     }
+    ]
+   },
+   "change": {
+    "perYear": -7.999706076366209,
+    "from": 2015,
+    "to": 2025
+   },
+   "trend": [
+    {
+     "year": 2013,
+     "share": 73.6,
+     "people": 4353628342.4
+    },
+    {
+     "year": 2014,
+     "share": 71.3,
+     "people": 4275174381
+    },
+    {
+     "year": 2015,
+     "share": 68.6,
+     "people": 4167501655.7999997
+    },
+    {
+     "year": 2016,
+     "share": 64.9,
+     "people": 3993915367.2000003
+    },
+    {
+     "year": 2017,
+     "share": 61.8,
+     "people": 3852300157.2
+    },
+    {
+     "year": 2018,
+     "share": 58.4,
+     "people": 3685836167.2
+    },
+    {
+     "year": 2019,
+     "share": 53.5,
+     "people": 3417281577
+    },
+    {
+     "year": 2020,
+     "share": 45.9,
+     "people": 2965348340.1
+    },
+    {
+     "year": 2021,
+     "share": 41.6,
+     "people": 2715578195.2000003
+    },
+    {
+     "year": 2022,
+     "share": 37.5,
+     "people": 2471482950
+    },
+    {
+     "year": 2023,
+     "share": 34.400000000000006,
+     "people": 2289292273.6000004
+    },
+    {
+     "year": 2024,
+     "share": 31.900000000000006,
+     "people": 2144651482.6000004
+    },
+    {
+     "year": 2025,
+     "share": 29.799999999999997,
+     "people": 2023961615
+    }
+   ],
+   "yearsMismatch": false,
+   "formula": "Published rate × matching population",
+   "sources": [
+    "IT.NET.USER.ZS",
+    "SP.POP.TOTL",
+    "OECD.CRS"
+   ]
+  }
+ ],
+ "rejected": [
+  {
+   "id": "cooking",
+   "name": "Smoky cooking",
+   "theme": "energy",
+   "reason": "License unclear. The World Bank record says CC BY 4.0, but its own source note says non-commercial.",
+   "sources": [
+    "EG.CFT.ACCS.ZS"
+   ]
+  },
+  {
+   "id": "malaria",
+   "name": "Malaria",
+   "theme": "health",
+   "reason": "No count of people we may use. The open data is a rate per 1,000 people at risk, and the published case count has a non-commercial license.",
+   "sources": [
+    "SH.MLR.INCD.P3",
+    "WHO.GHO.MALARIA"
+   ]
+  }
+ ],
+ "licenses": [
+  {
+   "id": "SP.POP.TOTL",
+   "name": "Population, total",
+   "publisher": "World Bank, World Development Indicators",
+   "originalProducer": "UN Population Division, national statistical offices, Eurostat",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "dataUrl": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-23",
+   "status": "pass"
+  },
+  {
+   "id": "SI.POV.DDAY",
+   "name": "Poverty headcount ratio at $3.00 a day (2021 PPP)",
+   "publisher": "World Bank, World Development Indicators",
+   "originalProducer": "World Bank, Poverty and Inequality Platform",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "dataUrl": "https://data.worldbank.org/indicator/SI.POV.DDAY",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-23",
+   "status": "pass"
+  },
+  {
+   "id": "SN.ITK.DEFC.ZS",
+   "name": "Prevalence of undernourishment",
+   "publisher": "World Bank, World Development Indicators",
+   "originalProducer": "Food and Agriculture Organization of the UN (FAO)",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "dataUrl": "https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-23",
+   "status": "pass"
+  },
+  {
+   "id": "SH.H2O.SMDW.ZS",
+   "name": "People using safely managed drinking water services",
+   "publisher": "World Bank, World Development Indicators",
+   "originalProducer": "WHO/UNICEF Joint Monitoring Programme (JMP)",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "dataUrl": "https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-23",
+   "status": "pass"
+  },
+  {
+   "id": "SH.STA.SMSS.ZS",
+   "name": "People using safely managed sanitation services",
+   "publisher": "World Bank, World Development Indicators",
+   "originalProducer": "WHO/UNICEF Joint Monitoring Programme (JMP)",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "dataUrl": "https://data.worldbank.org/indicator/SH.STA.SMSS.ZS",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-23",
+   "status": "pass"
+  },
+  {
+   "id": "EG.ELC.ACCS.ZS",
+   "name": "Access to electricity",
+   "publisher": "World Bank, World Development Indicators",
+   "originalProducer": "World Bank, SDG 7.1.1 Electrification Dataset",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "dataUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-23",
+   "status": "pass",
+   "note": "An older World Bank record was reported as non-commercial. The record checked on this date says CC BY 4.0, with no conflicting note, and the World Bank produces this dataset itself. Its separate download page names no license."
+  },
+  {
+   "id": "SH.TBS.INCD",
+   "name": "Incidence of tuberculosis",
+   "publisher": "World Bank, World Development Indicators",
+   "originalProducer": "World Health Organization, Global Tuberculosis Report",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "dataUrl": "https://data.worldbank.org/indicator/SH.TBS.INCD",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-23",
+   "status": "pass"
+  },
+  {
+   "id": "SH.HIV.TOTL",
+   "name": "Adults and children living with HIV",
+   "publisher": "World Bank, World Development Indicators",
+   "originalProducer": "UNAIDS estimates",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "dataUrl": "https://data.worldbank.org/indicator/SH.HIV.TOTL",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-23",
+   "status": "pass"
+  },
+  {
+   "id": "SH.IMM.IDPT",
+   "name": "Immunization, DPT (children ages 12 to 23 months)",
+   "publisher": "World Bank, World Development Indicators",
+   "originalProducer": "WHO and UNICEF",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "dataUrl": "https://data.worldbank.org/indicator/SH.IMM.IDPT",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-23",
+   "status": "pass"
+  },
+  {
+   "id": "SP.DYN.CBRT.IN",
+   "name": "Birth rate, crude",
+   "publisher": "World Bank, World Development Indicators",
+   "originalProducer": "UN Population Division and national statistical offices",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "dataUrl": "https://data.worldbank.org/indicator/SP.DYN.CBRT.IN",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-23",
+   "status": "pass"
+  },
+  {
+   "id": "SP.DYN.IMRT.IN",
+   "name": "Mortality rate, infant",
+   "publisher": "World Bank, World Development Indicators",
+   "originalProducer": "UN Inter-agency Group for Child Mortality Estimation",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "dataUrl": "https://data.worldbank.org/indicator/SP.DYN.IMRT.IN",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-23",
+   "status": "pass"
+  },
+  {
+   "id": "SE.PRM.UNER",
+   "name": "Children out of school, primary",
+   "publisher": "World Bank, World Development Indicators",
+   "originalProducer": "UNESCO Institute for Statistics",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "dataUrl": "https://data.worldbank.org/indicator/SE.PRM.UNER",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-23",
+   "status": "pass"
+  },
+  {
+   "id": "SE.PRM.UNER.ZS",
+   "name": "Children out of school, share of primary school age",
+   "publisher": "World Bank, World Development Indicators",
+   "originalProducer": "UNESCO Institute for Statistics",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "dataUrl": "https://data.worldbank.org/indicator/SE.PRM.UNER.ZS",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-23",
+   "status": "pass"
+  },
+  {
+   "id": "SP.PRM.TOTL.IN",
+   "name": "School age population, primary education",
+   "publisher": "World Bank, World Development Indicators",
+   "originalProducer": "UNESCO Institute for Statistics",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "dataUrl": "https://data.worldbank.org/indicator/SP.PRM.TOTL.IN",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-23",
+   "status": "pass",
+   "note": "Used only to check the school figures."
+  },
+  {
+   "id": "IT.NET.USER.ZS",
+   "name": "Individuals using the Internet",
+   "publisher": "World Bank, World Development Indicators",
+   "originalProducer": "International Telecommunication Union (ITU)",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "dataUrl": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-23",
+   "status": "pass"
+  },
+  {
+   "id": "OECD.CRS",
+   "name": "Creditor Reporting System (CRS), official development assistance by purpose",
+   "publisher": "OECD",
+   "originalProducer": "Donor countries and agencies reporting to the OECD Development Assistance Committee",
+   "license": "OECD Terms and Conditions, Data section (any purpose, commercial use allowed, credit required)",
+   "licenseUrl": "https://www.oecd.org/en/about/terms-conditions.html",
+   "dataUrl": "https://data-explorer.oecd.org/",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-23",
+   "status": "pass"
+  },
+  {
+   "id": "EG.CFT.ACCS.ZS",
+   "name": "Access to clean fuels and technologies for cooking",
+   "publisher": "World Bank, World Development Indicators",
+   "originalProducer": "IEA, IRENA, UNSD, World Bank and WHO, Tracking SDG 7",
+   "license": "Conflicting: CC BY 4.0 on the record, CC BY-NC 3.0 IGO in its source note",
+   "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "dataUrl": "https://data.worldbank.org/indicator/EG.CFT.ACCS.ZS",
+   "commercialUse": "unclear",
+   "dateChecked": "2026-12-23",
+   "status": "fail",
+   "note": "The World Bank record says CC BY 4.0, but its own source note says Creative Commons Attribution NonCommercial 3.0 IGO. That is unclear, so it is not used."
+  },
+  {
+   "id": "SH.MLR.INCD.P3",
+   "name": "Incidence of malaria (per 1,000 population at risk)",
+   "publisher": "World Bank, World Development Indicators",
+   "originalProducer": "World Health Organization",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://datacatalog.worldbank.org/public-licenses#cc-by",
+   "dataUrl": "https://data.worldbank.org/indicator/SH.MLR.INCD.P3",
+   "commercialUse": "yes",
+   "dateChecked": "2026-12-23",
+   "status": "pass",
+   "note": "The license is fine. It is not used because no openly licensed count of people at risk was found to turn the rate into people."
+  },
+  {
+   "id": "WHO.GHO.MALARIA",
+   "name": "Estimated number of malaria cases",
+   "publisher": "World Health Organization, Global Health Observatory",
+   "originalProducer": "World Health Organization",
+   "license": "CC BY-NC-SA",
+   "licenseUrl": "https://www.who.int/about/policies/publishing/copyright",
+   "dataUrl": "https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/malaria-cases-deaths",
+   "commercialUse": "no",
+   "dateChecked": "2026-12-23",
+   "status": "fail",
+   "note": "License as recorded in the Our World in Data metadata for this WHO series."
+  }
+ ],
+ "crossChecks": [
+  {
+   "what": "SH.H2O.SMDW.ZS: three income groups added up, against world minus high income (2024)",
+   "ours": 2068892685.160653,
+   "other": 2084202056.4805636,
+   "diffPct": -0.7345435281722268
+  },
+  {
+   "what": "SH.STA.SMSS.ZS: three income groups added up, against world minus high income (2024)",
+   "ours": 3098733736.642439,
+   "other": 3157900535.9897685,
+   "diffPct": -1.8736118719706707
+  }
+ ]
+}

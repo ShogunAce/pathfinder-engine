@@ -50,6 +50,18 @@ Pathfinder Engine is a full-stack web application built and deployed entirely on
 - **Authentication:** Firebase Authentication with Sign in with Google. Sign-in is optional. The core experience and shareable briefs work with no account.
 - **Deployment:** Google Cloud Run, built with Cloud Build buildpacks from a GitHub repository. The container scales automatically and serves a public URL. The Gemini API key is held as a server-side secret and is never exposed to the client.
 
+## Explore: the Problem Map
+
+Not everyone arrives with a problem in mind. The Explore section, at `/explore/`, puts ten big human problems on one 3D map: how many people each one affects, how much international aid arrives for each person, and how fast things are improving. Every problem has its own page, a one-hour mission, and a **Find my first move** button that opens the brief builder with that problem filled in.
+
+- The numbers come from the World Bank and the OECD, not from AI. The build stops if a source has no verified open license.
+- Its code, data, tests and rules live in `explore/`. The landing page uses the same 3D scene.
+- The shared wall of picks uses its own small Firebase project, `problem-solver-map`. `explore/firestore.rules` belongs to that project. The root `firestore.rules` belongs to this one. Never deploy one to the other.
+
+## Limits on AI requests
+
+Each visitor gets 8 briefs and 40 assistant messages an hour. Each running copy of the server also stops at 300 briefs and 1,500 messages a day. Change these with `BRIEFS_PER_HOUR`, `CHATS_PER_HOUR`, `BRIEFS_PER_DAY_TOTAL` and `CHATS_PER_DAY_TOTAL`. Counts live in memory, so also set a budget alert in Google Cloud.
+
 ## How It Works
 
 Pathfinder Engine is a single-shot generative pipeline with an optional conversational follow-up. It is not an autonomous agent. One problem in, one structured brief out, and then a chat if the user wants to go deeper. This is a deliberate design choice: it keeps the core experience fast, predictable, and reliable to demonstrate live.

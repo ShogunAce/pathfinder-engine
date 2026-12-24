@@ -1,0 +1,411 @@
+{
+ "problems": [
+  {
+   "id": "poverty",
+   "name": "Extreme poverty",
+   "short": "Poverty",
+   "theme": "income",
+   "unit": "people living on less than $3.00 a day",
+   "unitShort": "people",
+   "scale": {
+    "kind": "rate",
+    "indicator": "SI.POV.DDAY",
+    "geo": "XO",
+    "per": 100,
+    "invert": false,
+    "base": "population"
+   },
+   "aidCodes": [],
+   "sources": [
+    "SI.POV.DDAY",
+    "SP.POP.TOTL"
+   ],
+   "definition": "People whose household has less than $3.00 per person per day. The line is adjusted so it buys about the same things in every country.",
+   "misses": [
+    "Almost all aid touches poverty in some way, so no single aid figure fits. That is why this pillar stands on the shelf.",
+    "People just above the line can still be very poor.",
+    "Some countries run surveys years apart, and the gaps are modeled."
+   ],
+   "readMore": "https://ourworldindata.org/poverty",
+   "aidLabel": null,
+   "aidNote": null,
+   "scope": "lmic",
+   "sharedAid": []
+  },
+  {
+   "id": "hunger",
+   "name": "Hunger",
+   "short": "Hunger",
+   "theme": "food",
+   "unit": "people who do not get enough food energy",
+   "unitShort": "people",
+   "scale": {
+    "kind": "rate",
+    "indicator": "SN.ITK.DEFC.ZS",
+    "geo": "XO",
+    "per": 100,
+    "invert": false,
+    "base": "population"
+   },
+   "aidCodes": [
+    "311",
+    "43071",
+    "43072",
+    "52010",
+    "72040",
+    "12240"
+   ],
+   "sources": [
+    "SN.ITK.DEFC.ZS",
+    "SP.POP.TOTL",
+    "OECD.CRS"
+   ],
+   "definition": "People whose usual meals do not give them enough energy for a normal, active life.",
+   "misses": [
+    "This is a model estimate, not a count of real people.",
+    "It measures calories only. Poor diets that lack vitamins are not in here.",
+    "Farming aid helps many people who are not hungry, so the aid figure is on the high side."
+   ],
+   "readMore": "https://ourworldindata.org/hunger-and-undernourishment",
+   "aidLabel": "Agriculture, food security, food aid and basic nutrition",
+   "aidNote": "Covers all farming aid as well as food aid.",
+   "scope": "lmic",
+   "sharedAid": []
+  },
+  {
+   "id": "water",
+   "name": "Unsafe drinking water",
+   "short": "Unsafe water",
+   "theme": "water",
+   "unit": "people without safely managed drinking water",
+   "unitShort": "people",
+   "scale": {
+    "kind": "groupRate",
+    "indicator": "SH.H2O.SMDW.ZS",
+    "geos": [
+     "XM",
+     "XN",
+     "XT"
+    ],
+    "per": 100,
+    "invert": true
+   },
+   "aidCodes": [
+    "14020",
+    "14021",
+    "14030",
+    "14031"
+   ],
+   "sources": [
+    "SH.H2O.SMDW.ZS",
+    "SP.POP.TOTL",
+    "OECD.CRS"
+   ],
+   "definition": "People who do not have clean water at home, ready when they need it and free of germs and harmful chemicals.",
+   "misses": [
+    "Many of these people do have some water source. It is just far away, unreliable or not tested as safe.",
+    "Many countries do not report enough data, so groups are estimated from those that do.",
+    "The published figure for upper middle income countries drops in 2023 and partly recovers in 2024. Read that dip with care."
+   ],
+   "readMore": "https://ourworldindata.org/clean-water",
+   "aidLabel": "Drinking water supply, basic and large systems",
+   "aidNote": "Two of the four aid codes also pay for sanitation.",
+   "scope": "lmic",
+   "sharedAid": [
+    {
+     "code": "14020",
+     "with": "Poor sanitation"
+    },
+    {
+     "code": "14030",
+     "with": "Poor sanitation"
+    }
+   ]
+  },
+  {
+   "id": "sanitation",
+   "name": "Poor sanitation",
+   "short": "Poor sanitation",
+   "theme": "water",
+   "unit": "people without safely managed sanitation",
+   "unitShort": "people",
+   "scale": {
+    "kind": "groupRate",
+    "indicator": "SH.STA.SMSS.ZS",
+    "geos": [
+     "XM",
+     "XN",
+     "XT"
+    ],
+    "per": 100,
+    "invert": true
+   },
+   "aidCodes": [
+    "14020",
+    "14022",
+    "14030",
+    "14032"
+   ],
+   "sources": [
+    "SH.STA.SMSS.ZS",
+    "SP.POP.TOTL",
+    "OECD.CRS"
+   ],
+   "definition": "People without a private toilet whose waste is safely stored, removed or treated.",
+   "misses": [
+    "Some of these people have a toilet, but the waste is not treated safely.",
+    "Many countries do not report enough data, so groups are estimated from those that do."
+   ],
+   "readMore": "https://ourworldindata.org/sanitation",
+   "aidLabel": "Sanitation, basic and large systems",
+   "aidNote": "Two of the four aid codes also pay for drinking water.",
+   "scope": "lmic",
+   "sharedAid": [
+    {
+     "code": "14020",
+     "with": "Unsafe drinking water"
+    },
+    {
+     "code": "14030",
+     "with": "Unsafe drinking water"
+    }
+   ]
+  },
+  {
+   "id": "electricity",
+   "name": "No electricity",
+   "short": "No electricity",
+   "theme": "energy",
+   "unit": "people without access to electricity",
+   "unitShort": "people",
+   "scale": {
+    "kind": "rate",
+    "indicator": "EG.ELC.ACCS.ZS",
+    "geo": "XO",
+    "per": 100,
+    "invert": true,
+    "base": "population"
+   },
+   "aidCodes": [
+    "232",
+    "233",
+    "234",
+    "235",
+    "23630",
+    "23631"
+   ],
+   "sources": [
+    "EG.ELC.ACCS.ZS",
+    "SP.POP.TOTL",
+    "OECD.CRS"
+   ],
+   "definition": "People whose home has no electricity at all.",
+   "misses": [
+    "A home counts as connected even if the power is weak or often off.",
+    "Most of this aid builds power plants and national grids. Much of it does not reach homes without power."
+   ],
+   "readMore": "https://ourworldindata.org/energy-access",
+   "aidLabel": "Power generation and electricity grids",
+   "aidNote": "Leaves out energy policy, gas and heating aid.",
+   "scope": "lmic",
+   "sharedAid": []
+  },
+  {
+   "id": "tb",
+   "name": "Tuberculosis",
+   "short": "Tuberculosis",
+   "theme": "health",
+   "unit": "new cases of tuberculosis a year",
+   "unitShort": "new cases a year",
+   "scale": {
+    "kind": "rate",
+    "indicator": "SH.TBS.INCD",
+    "geo": "XO",
+    "per": 100000,
+    "invert": false,
+    "base": "population"
+   },
+   "aidCodes": [
+    "12263"
+   ],
+   "sources": [
+    "SH.TBS.INCD",
+    "SP.POP.TOTL",
+    "OECD.CRS"
+   ],
+   "definition": "People who fall ill with tuberculosis (TB) in one year. TB is a lung disease that spreads through the air and can be cured.",
+   "misses": [
+    "This counts new cases in one year. It is not the same kind of number as people living with a problem every day.",
+    "Many cases are never diagnosed, so the number is an estimate.",
+    "It does not show how many people die."
+   ],
+   "readMore": "https://ourworldindata.org/tuberculosis",
+   "aidLabel": "Tuberculosis control",
+   "aidNote": null,
+   "scope": "lmic",
+   "sharedAid": []
+  },
+  {
+   "id": "hiv",
+   "name": "HIV",
+   "short": "HIV",
+   "theme": "health",
+   "unit": "people living with HIV",
+   "unitShort": "people living with it",
+   "scale": {
+    "kind": "count",
+    "indicator": "SH.HIV.TOTL",
+    "geo": "1W"
+   },
+   "aidCodes": [
+    "13040"
+   ],
+   "sources": [
+    "SH.HIV.TOTL",
+    "SP.POP.TOTL",
+    "OECD.CRS"
+   ],
+   "definition": "Adults and children who are living with HIV, a virus that attacks the body's defenses. Treatment lets people live long lives.",
+   "misses": [
+    "Read the trend with care. This share can rise because treatment keeps people alive, which is good news. It does not mean more people are catching HIV.",
+    "This is a world total that includes high income countries, because no complete total for low and middle income countries is published.",
+    "The aid code also covers other sexually transmitted infections."
+   ],
+   "readMore": "https://ourworldindata.org/hiv-aids",
+   "aidLabel": "HIV/AIDS and other sexually transmitted infections",
+   "aidNote": null,
+   "scope": "world",
+   "sharedAid": []
+  },
+  {
+   "id": "vaccines",
+   "name": "Missed vaccines",
+   "short": "Missed vaccines",
+   "theme": "health",
+   "unit": "babies a year who miss their DTP vaccines",
+   "unitShort": "babies a year",
+   "scale": {
+    "kind": "rate",
+    "indicator": "SH.IMM.IDPT",
+    "geo": "XO",
+    "per": 100,
+    "invert": true,
+    "base": "infants"
+   },
+   "aidCodes": [
+    "12250"
+   ],
+   "sources": [
+    "SH.IMM.IDPT",
+    "SP.DYN.CBRT.IN",
+    "SP.DYN.IMRT.IN",
+    "SP.POP.TOTL",
+    "OECD.CRS"
+   ],
+   "definition": "Babies who do not get all three doses of the vaccine against diphtheria, tetanus and whooping cough (DTP) by their first birthday.",
+   "misses": [
+    "DTP stands in for all childhood vaccines. A baby can get DTP and still miss others.",
+    "No aid code is only for vaccines. This one covers many infectious diseases, so the real vaccine figure per baby is lower.",
+    "National numbers hide neighborhoods where almost no child is vaccinated."
+   ],
+   "readMore": "https://ourworldindata.org/vaccination",
+   "aidLabel": "Infectious disease control (vaccines and much more)",
+   "aidNote": "This code also covers many other infectious diseases.",
+   "scope": "lmic",
+   "sharedAid": []
+  },
+  {
+   "id": "school",
+   "name": "Out of school",
+   "short": "Out of school",
+   "theme": "learning",
+   "unit": "children of primary school age not in school",
+   "unitShort": "children",
+   "scale": {
+    "kind": "groupCount",
+    "indicator": "SE.PRM.UNER",
+    "rateIndicator": "SE.PRM.UNER.ZS",
+    "geos": [
+     "XM",
+     "MIDDLE"
+    ]
+   },
+   "aidCodes": [
+    "112"
+   ],
+   "sources": [
+    "SE.PRM.UNER",
+    "SE.PRM.UNER.ZS",
+    "SP.PRM.TOTL.IN",
+    "OECD.CRS"
+   ],
+   "definition": "Children old enough for primary school who are not in primary or secondary school.",
+   "misses": [
+    "A child who is enrolled but learns very little is not counted here.",
+    "Teenagers out of school are not counted here.",
+    "Two income group labels look swapped in the World Bank file for this indicator. Our check caught it, and we used the row that adds up. See Sources."
+   ],
+   "readMore": "https://ourworldindata.org/global-education",
+   "aidLabel": "Basic education",
+   "aidNote": "Also covers early childhood, lower secondary and basic skills for adults.",
+   "scope": "lmic",
+   "sharedAid": []
+  },
+  {
+   "id": "offline",
+   "name": "Offline",
+   "short": "Offline",
+   "theme": "connection",
+   "unit": "people not using the internet",
+   "unitShort": "people",
+   "scale": {
+    "kind": "rate",
+    "indicator": "IT.NET.USER.ZS",
+    "geo": "XO",
+    "per": 100,
+    "invert": true,
+    "base": "population"
+   },
+   "aidCodes": [
+    "220"
+   ],
+   "sources": [
+    "IT.NET.USER.ZS",
+    "SP.POP.TOTL",
+    "OECD.CRS"
+   ],
+   "definition": "People who have not used the internet in the last three months, on any device.",
+   "misses": [
+    "Some people are offline by choice, or are very young.",
+    "It does not show slow, costly or shared connections.",
+    "Most internet networks are paid for by private companies, which aid figures leave out."
+   ],
+   "readMore": "https://ourworldindata.org/internet",
+   "aidLabel": "Communications",
+   "aidNote": "Also covers radio, television and print media.",
+   "scope": "lmic",
+   "sharedAid": []
+  }
+ ],
+ "rejected": [
+  {
+   "id": "cooking",
+   "name": "Smoky cooking",
+   "theme": "energy",
+   "reason": "License unclear. The World Bank record says CC BY 4.0, but its own source note says non-commercial.",
+   "sources": [
+    "EG.CFT.ACCS.ZS"
+   ]
+  },
+  {
+   "id": "malaria",
+   "name": "Malaria",
+   "theme": "health",
+   "reason": "No count of people we may use. The open data is a rate per 1,000 people at risk, and the published case count has a non-commercial license.",
+   "sources": [
+    "SH.MLR.INCD.P3",
+    "WHO.GHO.MALARIA"
+   ]
+  }
+ ]
+}

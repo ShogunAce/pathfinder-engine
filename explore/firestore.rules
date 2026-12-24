@@ -1,0 +1,41 @@
+rules_version = '2';
+// The shared wall. Nobody signs up: each device gets an anonymous id.
+// Every new or edited pick starts as "pending" and only the reviewer can show it.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function reviewer() {
+      return signedIn() && request.auth.token.email == 'ancestraldiaspora@gmail.com' && request.auth.token.email_verified == true;
+    }
+    function text(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+    function validPick(id) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['uid', 'problem', 'name', 'rating', 'idea', 'status', 'at'])
+        && d.keys().hasAll(['uid', 'problem', 'name', 'rating', 'idea', 'status', 'at'])
+        && d.uid == request.auth.uid
+        && d.problem in ['poverty', 'hunger', 'water', 'sanitation', 'electricity', 'tb', 'hiv', 'vaccines', 'school', 'offline']
+        && id == d.uid + '_' + d.problem
+        && text(d.name, 1, 30) && text(d.idea, 10, 400)
+        && d.rating is int && d.rating >= 1 && d.rating <= 5
+        && d.status == 'pending' && d.at == request.time;
+    }
+    match /picks/{id} {
+      allow read: if resource.data.status == 'shown' || (signedIn() && resource.data.uid == request.auth.uid) || reviewer();
+      allow create: if signedIn() && validPick(id);
+      allow update: if (signedIn() && resource.data.uid == request.auth.uid && validPick(id))
+        || (reviewer() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+            && request.resource.data.status in ['shown', 'hidden', 'pending']);
+      allow delete: if (signedIn() && resource.data.uid == request.auth.uid) || reviewer();
+
+      // "I would work on this too": one per device, on visible picks only. Holds no name or text.
+      match /crew/{uid} {
+        allow read: if true;
+        allow create: if signedIn() && uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time
+          && get(/databases/$(db)/documents/picks/$(id)).data.status == 'shown';
+        allow delete: if (signedIn() && uid == request.auth.uid) || reviewer();
+      }
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

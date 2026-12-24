@@ -1,0 +1,33 @@
+# Sources
+
+Written from `data/sources.json`. The build reads that file, not this one.
+
+| Dataset | Publisher and producer | License | Checked | Status |
+|---|---|---|---|---|
+| [Population, total](https://data.worldbank.org/indicator/SP.POP.TOTL) `SP.POP.TOTL` | World Bank, World Development Indicators. From UN Population Division, national statistical offices, Eurostat | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses#cc-by) | 2026-12-23 | pass |
+| [Poverty headcount ratio at $3.00 a day (2021 PPP)](https://data.worldbank.org/indicator/SI.POV.DDAY) `SI.POV.DDAY` | World Bank, World Development Indicators. From World Bank, Poverty and Inequality Platform | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses#cc-by) | 2026-12-23 | pass |
+| [Prevalence of undernourishment](https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS) `SN.ITK.DEFC.ZS` | World Bank, World Development Indicators. From Food and Agriculture Organization of the UN (FAO) | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses#cc-by) | 2026-12-23 | pass |
+| [People using safely managed drinking water services](https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS) `SH.H2O.SMDW.ZS` | World Bank, World Development Indicators. From WHO/UNICEF Joint Monitoring Programme (JMP) | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses#cc-by) | 2026-12-23 | pass |
+| [People using safely managed sanitation services](https://data.worldbank.org/indicator/SH.STA.SMSS.ZS) `SH.STA.SMSS.ZS` | World Bank, World Development Indicators. From WHO/UNICEF Joint Monitoring Programme (JMP) | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses#cc-by) | 2026-12-23 | pass |
+| [Access to electricity](https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS) `EG.ELC.ACCS.ZS` | World Bank, World Development Indicators. From World Bank, SDG 7.1.1 Electrification Dataset | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses#cc-by) | 2026-12-23 | pass |
+| [Incidence of tuberculosis](https://data.worldbank.org/indicator/SH.TBS.INCD) `SH.TBS.INCD` | World Bank, World Development Indicators. From World Health Organization, Global Tuberculosis Report | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses#cc-by) | 2026-12-23 | pass |
+| [Adults and children living with HIV](https://data.worldbank.org/indicator/SH.HIV.TOTL) `SH.HIV.TOTL` | World Bank, World Development Indicators. From UNAIDS estimates | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses#cc-by) | 2026-12-23 | pass |
+| [Immunization, DPT (children ages 12 to 23 months)](https://data.worldbank.org/indicator/SH.IMM.IDPT) `SH.IMM.IDPT` | World Bank, World Development Indicators. From WHO and UNICEF | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses#cc-by) | 2026-12-23 | pass |
+| [Birth rate, crude](https://data.worldbank.org/indicator/SP.DYN.CBRT.IN) `SP.DYN.CBRT.IN` | World Bank, World Development Indicators. From UN Population Division and national statistical offices | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses#cc-by) | 2026-12-23 | pass |
+| [Mortality rate, infant](https://data.worldbank.org/indicator/SP.DYN.IMRT.IN) `SP.DYN.IMRT.IN` | World Bank, World Development Indicators. From UN Inter-agency Group for Child Mortality Estimation | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses#cc-by) | 2026-12-23 | pass |
+| [Children out of school, primary](https://data.worldbank.org/indicator/SE.PRM.UNER) `SE.PRM.UNER` | World Bank, World Development Indicators. From UNESCO Institute for Statistics | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses#cc-by) | 2026-12-23 | pass |
+| [Children out of school, share of primary school age](https://data.worldbank.org/indicator/SE.PRM.UNER.ZS) `SE.PRM.UNER.ZS` | World Bank, World Development Indicators. From UNESCO Institute for Statistics | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses#cc-by) | 2026-12-23 | pass |
+| [School age population, primary education](https://data.worldbank.org/indicator/SP.PRM.TOTL.IN) `SP.PRM.TOTL.IN` | World Bank, World Development Indicators. From UNESCO Institute for Statistics | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses#cc-by) | 2026-12-23 | pass |
+| [Individuals using the Internet](https://data.worldbank.org/indicator/IT.NET.USER.ZS) `IT.NET.USER.ZS` | World Bank, World Development Indicators. From International Telecommunication Union (ITU) | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses#cc-by) | 2026-12-23 | pass |
+| [Creditor Reporting System (CRS), official development assistance by purpose](https://data-explorer.oecd.org/) `OECD.CRS` | OECD. From Donor countries and agencies reporting to the OECD Development Assistance Committee | [OECD Terms and Conditions, Data section (any purpose, commercial use allowed, credit required)](https://www.oecd.org/en/about/terms-conditions.html) | 2026-12-23 | pass |
+| [Access to clean fuels and technologies for cooking](https://data.worldbank.org/indicator/EG.CFT.ACCS.ZS) `EG.CFT.ACCS.ZS` | World Bank, World Development Indicators. From IEA, IRENA, UNSD, World Bank and WHO, Tracking SDG 7 | [Conflicting: CC BY 4.0 on the record, CC BY-NC 3.0 IGO in its source note](https://datacatalog.worldbank.org/public-licenses#cc-by) | 2026-12-23 | fail |
+| [Incidence of malaria (per 1,000 population at risk)](https://data.worldbank.org/indicator/SH.MLR.INCD.P3) `SH.MLR.INCD.P3` | World Bank, World Development Indicators. From World Health Organization | [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses#cc-by) | 2026-12-23 | pass |
+| [Estimated number of malaria cases](https://www.who.int/data/gho/data/themes/topics/topic-details/GHO/malaria-cases-deaths) `WHO.GHO.MALARIA` | World Health Organization, Global Health Observatory. From World Health Organization | [CC BY-NC-SA](https://www.who.int/about/policies/publishing/copyright) | 2026-12-23 | fail |
+
+## Notes
+
+- `EG.ELC.ACCS.ZS`: An older World Bank record was reported as non-commercial. The record checked on this date says CC BY 4.0, with no conflicting note, and the World Bank produces this dataset itself. Its separate download page names no license.
+- `SP.PRM.TOTL.IN`: Used only to check the school figures.
+- `EG.CFT.ACCS.ZS`: The World Bank record says CC BY 4.0, but its own source note says Creative Commons Attribution NonCommercial 3.0 IGO. That is unclear, so it is not used.
+- `SH.MLR.INCD.P3`: The license is fine. It is not used because no openly licensed count of people at risk was found to turn the rate into people.
+- `WHO.GHO.MALARIA`: License as recorded in the Our World in Data metadata for this WHO series.

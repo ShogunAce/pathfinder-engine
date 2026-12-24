@@ -1,0 +1,17 @@
+import { Canvas } from "@react-three/fiber";
+import { useMemo, useRef } from "react";
+import type { Problem } from "../lib/schema";
+import { Labels } from "./Labels";
+import type { Beat } from "./Story";
+import { anchors, World } from "./World";
+
+/** The 3D half of the landing story. Loaded after the words, so the page can be read right away. */
+export default function StoryScene({ items, beat, live, bare }: { items: Problem[]; beat: Beat; live: boolean; bare: boolean }) {
+  const layer = useRef<HTMLDivElement>(null), fixed = useMemo(() => anchors(false).filter((a) => beat.keep.includes(a.kind)), [beat]);
+  return <>
+    <Canvas frameloop={live ? "demand" : "never"} dpr={[1, 1.75]} camera={{ fov: 40, near: 0.5, far: 420 }}>
+      <World items={items} log={false} theme={null} active={null} layer={layer} fixed={fixed} stop={beat} focus={beat.focus} />
+    </Canvas>
+    <Labels layer={layer} items={items} theme={null} active={null} fixed={fixed} focus={bare ? [] : beat.focus} />
+  </>;
+}

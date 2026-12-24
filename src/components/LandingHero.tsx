@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { MapPicks } from "./MapPicks.tsx";
 import { AlertCircle, RefreshCw } from "lucide-react";
 
 interface LandingHeroProps {
@@ -142,6 +143,8 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
             </div>
           </div>
         </form>
+
+        <MapPicks onPick={(text) => { setProblem(text); document.getElementById("problem-input-field")?.scrollIntoView({ block: "center", behavior: "smooth" }); }} disabled={isLoading} />
 
         {/* Example problem prompts */}
         <div id="example-prompts-container" className="w-full max-w-2xl pt-4 text-left">

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { motion } from "motion/react";
 import type { User } from "firebase/auth";
 import { EarthGlobe } from "./EarthGlobe.tsx";
+import { Story } from "../../explore/src/scene/Story";
 import changemakerImg from "../assets/images/changemaker_portrait_1789523755481.jpg";
 import citizenScienceImg from "../assets/images/citizen_science_team_1789523766114.jpg";
 import {
@@ -44,7 +45,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   };
 
   return (
-    <div className="relative min-h-screen bg-[var(--void)] text-[var(--ink)] overflow-x-hidden">
+    <div className="relative min-h-screen bg-[var(--void)] text-[var(--ink)] overflow-x-clip">
       {/* Background ambient field */}
       <div className="field" aria-hidden="true">
         <div className="orb orb-a" />
@@ -83,6 +84,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           {/* Desktop Nav Links */}
           <nav className="hidden md:flex items-center gap-5 text-xs sm:text-sm text-[var(--mute)]">
+            <a href="/explore/" className="hover:text-[var(--ink)] transition-colors">
+              Explore problems
+            </a>
             <button
               onClick={() => scrollToSection("what")}
               className="hover:text-[var(--ink)] transition-colors"
@@ -158,10 +162,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <button
               id="btn-nav-get-started"
               onClick={onGetStarted}
-              className="btn btn-primary text-xs sm:text-sm"
+              className="btn btn-primary text-xs sm:text-sm max-sm:!px-4 max-sm:!py-2"
             >
-              <span>Get Started</span>
-              <span className="pip">
+              <span className="whitespace-nowrap">Get Started</span>
+              <span className="pip max-sm:!hidden">
                 <svg viewBox="0 0 24 24">
                   <path d="M6 18 18 6M9 6h9v9" />
                 </svg>
@@ -183,6 +187,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* Mobile Drawer Sheet */}
       {menuOpen && (
         <div className="fixed inset-0 z-40 bg-[var(--void)]/95 backdrop-blur-2xl flex flex-col justify-center items-center gap-6 p-8 md:hidden">
+          <a href="/explore/" className="text-2xl font-display font-medium text-zinc-200">
+            Explore problems
+          </a>
           <button
             onClick={() => scrollToSection("what")}
             className="text-2xl font-display font-medium text-zinc-200"
@@ -220,87 +227,47 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
       {/* MAIN SHELL */}
       <main className="shell">
-        {/* HERO */}
-        <section className="min-h-screen flex items-center pt-28 pb-16 wrap">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center w-full">
-            <div className="max-w-xl space-y-6">
-              <div>
-                <span className="eyebrow">
-                  <span className="dot" />
-                  <span>For the innovators of tomorrow</span>
-                </span>
-              </div>
-
+        {/* HERO: the problem map rises behind the headline, and scrolling teaches how to read it */}
+        <Story
+          wrap="wrap"
+          fallback={<EarthGlobe />}
+          hero={
+            <div className="space-y-6">
+              <span className="eyebrow max-sm:!hidden">
+                <span className="dot" />
+                <span>For the innovators of tomorrow</span>
+              </span>
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-light tracking-tight leading-[1.05] text-[var(--ink)]">
                 Turn a problem you care about into{" "}
-                <span className="serif grad block sm:inline">your first real move</span>.
+                <span className="serif grad">your first real move</span>.
               </h1>
-
-              <p className="lede text-base sm:text-lg text-[var(--mute)] leading-relaxed font-light">
-                Name any real world or planetary problem. Pathfinder Engine returns a clear
-                brief and real, matched ways to get involved this week, from citizen
-                science to hack for good, volunteering and open source.
+              <p className="lede text-base sm:text-lg leading-relaxed">
+                Bring your own problem, or find one on the map. Pathfinder Engine returns a
+                clear brief and real, matched ways to get involved this week.
               </p>
-
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <button
-                  id="btn-hero-get-started"
-                  onClick={onGetStarted}
-                  className="btn btn-primary btn-lg"
-                >
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <button id="btn-hero-get-started" onClick={onGetStarted} className="btn btn-primary btn-lg">
                   <span>Get Started</span>
                   <span className="pip">
-                    <svg viewBox="0 0 24 24">
-                      <path d="M6 18 18 6M9 6h9v9" />
-                    </svg>
+                    <svg viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9" /></svg>
                   </span>
                 </button>
-                <span className="mono text-[var(--mute)]">Free to explore</span>
-              </div>
-
-              {/* Hero metadata pillars */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-8 border-t border-[var(--hair)]">
-                <div>
-                  <strong className="block text-sm font-medium text-[var(--ink)]">
-                    Citizen science
-                  </strong>
-                  <span className="small block text-xs text-[var(--faint)]">
-                    Contribute real data
-                  </span>
-                </div>
-                <div>
-                  <strong className="block text-sm font-medium text-[var(--ink)]">
-                    Hack for good
-                  </strong>
-                  <span className="small block text-xs text-[var(--faint)]">
-                    Build with a team
-                  </span>
-                </div>
-                <div>
-                  <strong className="block text-sm font-medium text-[var(--ink)]">
-                    Volunteering
-                  </strong>
-                  <span className="small block text-xs text-[var(--faint)]">
-                    Show up locally
-                  </span>
-                </div>
-                <div>
-                  <strong className="block text-sm font-medium text-[var(--ink)]">
-                    Open source
-                  </strong>
-                  <span className="small block text-xs text-[var(--faint)]">
-                    Ship a first commit
-                  </span>
-                </div>
+                <a id="btn-hero-explore" href="/explore/" className="btn btn-ghost btn-hero-ghost">Explore the map</a>
               </div>
             </div>
-
-            {/* Procedural Canvas Earth Globe */}
-            <div className="flex justify-center items-center">
-              <EarthGlobe />
+          }
+          end={
+            <div className="flex flex-wrap items-center gap-3 pt-7">
+              <a href="/explore/" className="btn btn-primary btn-lg">
+                <span>Explore the map</span>
+                <span className="pip">
+                  <svg viewBox="0 0 24 24"><path d="M6 18 18 6M9 6h9v9" /></svg>
+                </span>
+              </a>
+              <button onClick={onGetStarted} className="btn btn-ghost btn-hero-ghost">I have my own problem</button>
             </div>
-          </div>
-        </section>
+          }
+        />
 
         {/* WHAT IT DOES */}
         <section id="what" className="py-24 wrap border-t border-[var(--hair)]">
@@ -345,11 +312,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 <div className="h-0.5 w-14 bg-gradient-to-r from-[var(--foam)] to-transparent" />
                 <div className="space-y-2.5">
                   <h3 className="text-xl font-display font-medium text-[var(--ink)]">
-                    Enter a problem
+                    Pick or name a problem
                   </h3>
                   <p className="text-sm text-[var(--mute)] leading-relaxed">
-                    Coral bleaching, food deserts, air quality on your street. Write it in
-                    your own words.
+                    Choose one from the map, or write your own: coral bleaching, food deserts,
+                    air quality on your street.
                   </p>
                 </div>
               </div>

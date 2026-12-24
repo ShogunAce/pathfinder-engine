@@ -2,6 +2,8 @@ import express from "express";
 import path from "path";
 import fs from "fs";
 import dotenv from "dotenv";
+import compression from "compression";
+import { envNumber, limit } from "./server-limits.ts";
 import { GoogleGenAI, Type } from "@google/genai";
 import { createServer as createViteServer } from "vite";
 import { PLATFORMS, buildGoogleSearchFallbackUrl } from "./src/data/platforms.ts";
@@ -209,7 +211,15 @@ async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
 
+  // Cloud Run adds the visitor's address as the last hop, so trust exactly one.
+  app.set("trust proxy", 1);
+  app.use(compression());
   app.use(express.json());
+
+  const briefLimit = limit({ what: "briefs", perHour: envNumber("BRIEFS_PER_HOUR", 8), perDayTotal: envNumber("BRIEFS_PER_DAY_TOTAL", 300) });
+  const chatLimit = limit({ what: "messages", perHour: envNumber("CHATS_PER_HOUR", 40), perDayTotal: envNumber("CHATS_PER_DAY_TOTAL", 1500) });
+  // The Explore section is its own page, so its address ends in a slash.
+  app.get(/^\/explore$/, (_req, res) => res.redirect(301, "/explore/"));
 
   // Health check endpoint
   app.get("/api/health", (_req, res) => {
@@ -217,11 +227,16 @@ async function startServer() {
   });
 
   // Generate brief endpoint
-  app.post("/api/generate-brief", async (req, res) => {
+  app.post("/api/generate-brief", briefLimit, async (req, res) => {
     try {
       const { problem } = req.body;
       if (!problem || typeof problem !== "string" || !problem.trim()) {
         res.status(400).json({ error: "Please enter a problem or idea to analyze." });
+        return;
+      }
+
+      if (problem.length > 5000) {
+        res.status(400).json({ error: "That is a lot of text. Please keep it under 5,000 characters." });
         return;
       }
 
@@ -519,12 +534,15 @@ CRITICAL PATHWAY INSTRUCTIONS:
   });
 
   // Assistant Chat API endpoint
-  app.post("/api/assistant-chat", async (req, res) => {
+  app.post("/api/assistant-chat", chatLimit, async (req, res) => {
     try {
       const { originalProblem, brief, history, message, contextMode, totalSavedBriefs } = req.body || {};
 
       if (!message || typeof message !== "string" || !message.trim()) {
         return res.status(400).json({ error: "Message is required." });
+      }
+      if (message.length > 5000) {
+        return res.status(400).json({ error: "Please keep each message under 5,000 characters." });
       }
 
       const ai = getGenAI();

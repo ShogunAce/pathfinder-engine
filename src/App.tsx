@@ -19,6 +19,9 @@ import {
   saveBrief,
   getBriefById,
 } from "./lib/firebase.ts";
+import { DATA_URL } from "../explore/src/lib/site";
+import { problemPrompt } from "../explore/src/lib/handoff";
+import type { Problem } from "../explore/src/lib/schema";
 import type { BriefResponse, GenerateBriefResponse } from "./types.ts";
 import { Compass, RotateCcw } from "lucide-react";
 
@@ -50,7 +53,7 @@ export default function App() {
 
   // Router handler based on pathname
   const handleRouteChange = useCallback(
-    async (pathname: string, currentUser?: User | null, isAuthDetermined = false) => {
+    async (pathname: string, currentUser?: User | null, isAuthDetermined = false, leave = false) => {
       setCurrentRoute(pathname);
 
       if (pathname.startsWith("/brief/")) {
@@ -94,12 +97,12 @@ export default function App() {
           setView("landing");
         }
       } else if (pathname === "/app" || pathname === "/tool") {
-        if (view !== "loading" && view !== "result") {
+        if (leave || (view !== "loading" && view !== "result")) {
           setView("workspace");
         }
       } else {
         // Default "/" -> Landing Page
-        if (view !== "loading" && view !== "result") {
+        if (leave || (view !== "loading" && view !== "result")) {
           setView("landing");
         }
       }
@@ -118,10 +121,25 @@ export default function App() {
     return () => unsubscribe();
   }, [handleRouteChange]);
 
+  // Arriving from the map: /app?explore=water fills the box with that problem. The visitor still presses the button.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("explore");
+    if (!id) return;
+    let on = true;
+    fetch(DATA_URL)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => {
+        const p = d.problems.find((x: Problem) => x.id === id);
+        if (on && p) setProblemText((t) => t || problemPrompt(p));
+      })
+      .catch(() => {});
+    return () => { on = false; };
+  }, []);
+
   // Handle browser back / forward navigation
   useEffect(() => {
     const onPopState = () => {
-      handleRouteChange(window.location.pathname, user, !authLoading);
+      handleRouteChange(window.location.pathname, user, !authLoading, true);
     };
 
     window.addEventListener("popstate", onPopState);
@@ -131,7 +149,8 @@ export default function App() {
   // Navigate helper
   const navigateTo = (path: string) => {
     window.history.pushState({}, "", path);
-    handleRouteChange(path, user, !authLoading);
+    handleRouteChange(path, user, !authLoading, true);
+    window.scrollTo(0, 0);
   };
 
   const handleGenerateBrief = async (problemInput: string) => {
@@ -160,7 +179,11 @@ export default function App() {
       // Persist to Firestore (available to ALL users, linked to UID if signed in)
       let savedId = "";
       try {
-        savedId = await saveBrief(problemInput, data.brief, user);
+        // A blocked or slow database must never hide a finished brief.
+        savedId = await Promise.race([
+          saveBrief(problemInput, data.brief, user),
+          new Promise<string>((_, no) => setTimeout(() => no(new Error("Saving took too long")), 6000)),
+        ]);
       } catch (saveErr) {
         console.warn("Could not persist brief to Firestore:", saveErr);
       }
@@ -243,6 +266,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--void)] text-[var(--ink)] antialiased relative selection:bg-[#9FE3C2]/20 selection:text-[#9FE3C2]">
+      {view !== "landing" && <>
       {/* Background ambient field across the whole app */}
       <div className="field" aria-hidden="true">
         <div className="orb orb-a" />
@@ -265,6 +289,7 @@ export default function App() {
           <rect width="100%" height="100%" filter="url(#app-gr)" />
         </svg>
       </div>
+      </>}
 
       {/* When on the landing page view, render LandingPage with its dedicated floating pill nav */}
       {view === "landing" ? (
@@ -297,6 +322,7 @@ export default function App() {
           <main className="flex-1 flex flex-col justify-start">
             {view === "workspace" && (
               <LandingHero
+                key={problemText}
                 onSubmit={handleGenerateBrief}
                 isLoading={isLoading}
                 initialValue={problemText}
